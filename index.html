@@ -402,7 +402,6 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .qx-co-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset: -2px; border-radius: 14px; }
 .qx-co-name { font-weight: 800; font-size: 16px; color: var(--ink); }
 .qx-co-n { font-size: 12.5px; color: var(--ink-muted); white-space: nowrap; }
-.qx-co-one { grid-column: 2 / -1; align-self: center; font-size: 13px; text-align: left; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .qx-co-n i { font-style: normal; display: inline-block; margin-left: 6px; transition: transform .2s; }
 .qx-co.open .qx-co-n i { transform: rotate(180deg); }
 .qx-thumbs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
@@ -8272,8 +8271,7 @@ function qxCoCard(co, id, open, tile) {
   return '<div class="qx-co' + (open ? ' open' : '') + '"><button type="button" class="qx-co-btn" data-id="' + id + '" aria-expanded="' + open + '">' +
     '<span class="qx-co-name">' + escHtml(co.name) + '</span><span class="qx-co-n">' + co.brands.length + '종<i>▾</i></span>' +
     '<span class="qx-thumbs">' + thumbs.map(function (b) { return '<span class="qx-thumb">' + (b.photo ? '<img src="' + escHtml(b.photo) + '" alt="" loading="lazy">' : escHtml(b.name.charAt(0))) + '</span>'; }).join('') +
-    (more > 0 ? '<span class="qx-thumb">+' + more + '</span>' : '') +
-    (co.brands.length === 1 ? '<span class="qx-co-one">' + escHtml(co.brands[0].name) + '</span>' : '') + '</span></button>' + // 1종 회사는 펼치지 않아도 이름이 보이게
+    (more > 0 ? '<span class="qx-thumb">+' + more + '</span>' : '') + '</span></button>' +
     '<div class="qx-co-body">' + (open ? qxTiles(co, tile) : '') + '</div></div>';
 }
 function qxTiles(co, tile) { return '<div class="qx-tiles">' + co.brands.map(function (b) { return tile(b, false); }).join('') + '</div>'; }
