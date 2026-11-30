@@ -402,6 +402,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .qx-co-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset: -2px; border-radius: 14px; }
 .qx-co-name { font-weight: 800; font-size: 16px; color: var(--ink); }
 .qx-co-n { font-size: 12.5px; color: var(--ink-muted); white-space: nowrap; }
+.qx-co-one { grid-column: 2 / -1; align-self: center; font-size: 13px; text-align: left; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .qx-co-n i { font-style: normal; display: inline-block; margin-left: 6px; transition: transform .2s; }
 .qx-co.open .qx-co-n i { transform: rotate(180deg); }
 .qx-thumbs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
@@ -1270,7 +1271,8 @@ document.addEventListener('DOMContentLoaded', function(){
         '화심주조 × 승리의 여신: 니케 협업 한정판 <b>화심: 화무십일홍</b>(50도) 1만 세트 판매',
         '<b>하이트진로</b> 테라와 참이슬을 배합한 기간 한정 캔소맥 <b>테라&amp;참이슬</b>(6도) 출시',
         '<b>진로</b> 산타·루돌프 두꺼비 커플 라벨 <b>2026 진로 윈터 에디션</b> 한정 출시',
-        '임창정이 고향 이천 쌀로 빚은 증류식 소주 <b>소주한잔</b> 자체 브랜드로 재출시'
+        '임창정이 고향 이천 쌀로 빚은 증류식 소주 <b>소주한잔</b> 자체 브랜드로 재출시',
+        '<b>토끼소주</b> 골드 원액을 추가 숙성한 46도 <b>루비</b>·<b>사파이어</b> 판매 시작'
     ]
   };
   window.BV_UPDATE = bvUpdate; // 메인 맨 위 전광판이 읽음
@@ -1535,7 +1537,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">백로</span></div><div class="idx-brand-meta"><span class="idx-abv">41도</span><span class="idx-year">2021</span></div><div class="idx-brand-kw">고구마 증류주, 고도수</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">제비원</span></div><div class="idx-brand-meta"><span class="idx-abv">41도</span><span class="idx-year">1994(이전)</span></div><div class="idx-brand-kw">금복주 계열 안동소주, 흑국 발효</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">오크젠</span></div><div class="idx-brand-meta"><span class="idx-abv">25도</span><span class="idx-year">2008</span></div><div class="idx-brand-kw">프랑스산 오크통 10년 숙성 원액 블렌딩</div></div>
-<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">오크젠(신)</span></div><div class="idx-brand-meta"><span class="idx-abv">16도</span><span class="idx-year">2025</span></div><div class="idx-brand-kw">2025.07 출시, 희석식+증류식 블렌딩</div></div>
+<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">희석식</span><span class="idx-brand-name">오크젠(신)</span></div><div class="idx-brand-meta"><span class="idx-abv">16도</span><span class="idx-year">2025</span></div><div class="idx-brand-kw">2025.07 출시, 희석식+증류식 블렌딩</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-b">희석식(단종)</span><span class="idx-brand-name">수퍼골드마일드</span></div><div class="idx-brand-meta"><span class="idx-abv">15도</span><span class="idx-year">1992</span></div><div class="idx-brand-kw">옛 프리미엄 라인</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-b">희석식(단종)</span><span class="idx-brand-name">금복골드</span></div><div class="idx-brand-meta"><span class="idx-abv">25도</span><span class="idx-year">1993</span></div><div class="idx-brand-kw">옛 프리미엄 라인</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-b">희석식(단종)</span><span class="idx-brand-name">참ISLAND</span></div><div class="idx-brand-meta"><span class="idx-abv">19.5도</span><span class="idx-year">2008</span></div><div class="idx-brand-kw">참소주 서브 라인</div></div>
@@ -1557,7 +1559,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">원소주 오리지널</span></div><div class="idx-brand-meta"><span class="idx-abv">22도</span><span class="idx-year">2022</span></div><div class="idx-brand-kw">2022.02 박재범 창업 첫 제품, 강원 원주 생산</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">원소주 스피릿</span></div><div class="idx-brand-meta"><span class="idx-abv">24도</span><span class="idx-year">2022</span></div><div class="idx-brand-kw">2022.07 GS25 입점, 편의점 유통 확대용 · 미국·일본·유럽 등 글로벌 프리미엄 시장 동시 공략</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">원소주 클래식</span></div><div class="idx-brand-meta"><span class="idx-abv">28도</span><span class="idx-year">2022</span></div><div class="idx-brand-kw">2022.12 정식 출시, 자체 개발 효모 사용</div></div>
-<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-t">플레이버</span><span class="idx-brand-name">원소주 환영30</span></div><div class="idx-brand-meta"><span class="idx-abv">30도</span><span class="idx-year">2025</span></div><div class="idx-brand-kw">2025.12.22 출시, 치악산 햇배 침출 한정판, 700ml</div></div>
+<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">원소주 환영30</span></div><div class="idx-brand-meta"><span class="idx-abv">30도</span><span class="idx-year">2025</span></div><div class="idx-brand-kw">2025.12.22 출시, 치악산 햇배 침출 한정판, 700ml</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">원소주 투고</span></div><div class="idx-brand-meta"><span class="idx-abv">17도</span><span class="idx-year">2023</span></div><div class="idx-brand-kw">2023.05 GS25 출시, 100ml 파우치형</div></div>
 </div>
 <div class="idx-card" style="order:11"><div class="idx-card-header">충북소주</div>
@@ -2859,6 +2861,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="spec tl-events">
 <div class="tl-event"><div class="tl-event-when">2025.09</div><div class="tl-event-what">'블랙껍 에디션' — 두꺼비 캐릭터 블랙껍의 엄지척·손하트 등 4종 라벨 한정판</div></div>
 <div class="tl-event"><div class="tl-event-when">2025.11</div><div class="tl-event-what">'겨울 에디션' — 눈 내린 소나무 아래 연을 날리는 블랙껍 라벨 한정판(375ml)</div></div>
+<div class="tl-event"><div class="tl-event-when">2026.11</div><div class="tl-event-what">'2026 겨울 에디션' — 눈 덮인 숲에서 겨울옷을 입은 블랙껍이 눈덩이를 굴리는 라벨 한정판(375ml·25도), 3병과 온더락잔 2개를 담은 선물세트도 판매</div></div>
 </div>
 </div>
 </div>
@@ -3167,7 +3170,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="ing">주정, 건조오미자, 정제수</div>
 </div>
 </div>
-<div class="rgH-card cat-distilled">
+<div class="rgH-card cat-diluted">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/kkulsaem-16.jpg" alt="꿀샘16 16도 375mL (판매처 이미지)" loading="lazy"><div class="rgH-year">2020.05(추정)</div><div class="rgH-name"><a href="brand/꿀샘16">꿀샘16</a></div><div class="rgH-badges"><span class="abv-badge">16도</span></div></div>
 <div class="rgH-right">
 <div class="det">경기 용인 술샘(2013년 설립, 가양주연구소 출신 신인건 대표)의 벌꿀 리큐르. 주정에 벌꿀과 생강을 더해 단맛을 줄인 16도, 375mL.</div>
@@ -3548,7 +3551,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="ing">젖산, 국, 효모, 쌀, 배, 정제수</div>
 </div>
 </div>
-<div class="rgH-card cat-distilled">
+<div class="rgH-card cat-diluted">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/doraeha-19.jpg" alt="도래하 19도 350mL (판매처 이미지)" loading="lazy"><div class="rgH-year">2021.12(추정)</div><div class="rgH-name"><a href="brand/도래하">도래하</a></div><div class="rgH-badges"><span class="abv-badge">19도</span></div></div>
 <div class="rgH-right">
 <div class="det">경기 화성 배혜정도가의 19도 증류주. 쌀 증류식 소주원액에 주정을 섞고 진향·감초향과 고수 향을 더해 허브 향이 남. 350mL.</div>
@@ -3664,7 +3667,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <details class="rgH2-group">
 <summary class="rgH2-head cat-distilled">제이1<span class="rgH2-count">1종</span><span class="rgH2-caret">▾</span></summary>
 <div class="rgH2-body">
-<div class="rgH-card cat-distilled">
+<div class="rgH-card cat-diluted">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/siega-maesil-22.jpg" alt="시에가 매실향 22도 500mL (판매처 이미지)" loading="lazy"><div class="rgH-year">2024.02(추정)</div><div class="rgH-name"><a href="brand/시에가">시에가</a></div><div class="rgH-badges"><span class="abv-badge">22도</span></div></div>
 <div class="rgH-right">
 <div class="det">경기 용인 제이1 농업회사법인이 국내산 쌀 100% 증류원액에 주정과 향을 더한 22도 리큐르. 배·계피·매실·자두·청사과·화채·박하·유자 향이 차례로 나왔고, 500mL 투명 병에 같은 라벨.</div>
@@ -3822,7 +3825,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="det">2026년 6월 10일 CU·GS25·세븐일레븐·이마트24 편의점 4사 동시 출시. 라거 맥주 450㎖에 선양 오크 소주 40㎖·오크통 6개월~10년 숙성 쌀 증류식 소주 원액 10㎖를 배합한 세계 최초 캔 소맥. 맥주는 세븐브로이맥주와 협업. 500㎖, 5.7도. 출시 5일 만에 30만 캔, 40일 만에 누적 100만 캔 판매를 넘겼고, 여름 성수기에 하루 10만 캔 규모로 생산을 늘림.</div>
 </div>
 </div>
-<div class="rgH-card cat-diluted">
+<div class="rgH-card cat-flavor">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/sunyang-peach-oolong-pet.jpg" alt="선양 피치우롱 640mL 페트 제품 사진 (판매처 이미지)" loading="lazy"><div class="rgH-year">2026.07.22</div><div class="rgH-name"><a href="brand/선양-피치우롱">선양 피치우롱</a></div><div class="rgH-badges"><span class="abv-badge">12도</span><span class="zs-badge">Zero</span></div></div>
 <div class="rgH-right">
 <div class="lbl">🔤 이름 유래</div>
@@ -3951,7 +3954,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 </div>
 <div class="rgH-card cat-distilled">
-<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/tokki-ruby.jpg" alt="토끼소주 루비 700mL 46도 라벨 (토끼소주 공식 사이트)" loading="lazy"><div class="rgH-year">2026.08(추정)</div><div class="rgH-name"><a href="brand/토끼소주-루비">토끼소주 루비</a></div><div class="rgH-badges"><span class="abv-badge">46도</span></div></div>
+<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/tokki-ruby.jpg" alt="토끼소주 루비 700mL 46도 라벨 (토끼소주 공식 사이트)" loading="lazy"><div class="rgH-year">2026.11</div><div class="rgH-name"><a href="brand/토끼소주-루비">토끼소주 루비</a></div><div class="rgH-badges"><span class="abv-badge">46도</span></div></div>
 <div class="rgH-right">
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety"><b>토끼소주</b> 브랜드 + <b>루비(Ruby)</b>, 숙성 라인을 보석 이름으로 구분.</div>
@@ -3960,7 +3963,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 </div>
 <div class="rgH-card cat-distilled">
-<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/tokki-sapphire.jpg" alt="토끼소주 사파이어 라벨 이미지 (토끼소주 공식 사이트)" loading="lazy"><div class="rgH-year">2026.08(추정)</div><div class="rgH-name"><a href="brand/토끼소주-사파이어">토끼소주 사파이어</a></div><div class="rgH-badges"><span class="abv-badge">46도</span></div></div>
+<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/tokki-sapphire.jpg" alt="토끼소주 사파이어 라벨 이미지 (토끼소주 공식 사이트)" loading="lazy"><div class="rgH-year">2026.11</div><div class="rgH-name"><a href="brand/토끼소주-사파이어">토끼소주 사파이어</a></div><div class="rgH-badges"><span class="abv-badge">46도</span></div></div>
 <div class="rgH-right">
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety"><b>토끼소주</b> 브랜드 + <b>사파이어(Sapphire)</b>, 숙성 라인을 보석 이름으로 구분.</div>
@@ -4139,7 +4142,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 </div>
 <div class="rgH-card cat-distilled">
-<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/juhyang-gidarim-41.jpg" alt="주향기다림 41도 1.5L 도자기 항아리 (판매처 이미지)" loading="lazy"><div class="rgH-name"><a href="brand/주향기다림">주향기다림</a></div><div class="rgH-badges"><span class="abv-badge">41도</span></div></div>
+<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/juhyang-gidarim-41.jpg" alt="주향기다림 41도 1.5L 도자기 항아리 (담을술공방 공식 이미지)" loading="lazy"><div class="rgH-name"><a href="brand/주향기다림">주향기다림</a></div><div class="rgH-badges"><span class="abv-badge">41도</span></div></div>
 <div class="rgH-right">
 <div class="det">담을술공방이 ‘최초의 자가숙성주’로 내놓은 41도 쌀 증류식 소주. 직접 빚은 1.5L 숙성 항아리에 담아 판매.</div>
 </div>
@@ -4380,7 +4383,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <details class="rgH2-group">
 <summary class="rgH2-head cat-distilled">명세주가<span class="rgH2-count">1종</span><span class="rgH2-caret">▾</span></summary>
 <div class="rgH2-body">
-<div class="rgH-card cat-distilled">
+<div class="rgH-card cat-diluted">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/hansiul-fresh-17.jpg" alt="한시울 프레시 17도 375mL (판매처 이미지)" loading="lazy"><div class="rgH-year">2025.01(추정)</div><div class="rgH-name"><a href="brand/한시울-프레시">한시울 프레시</a></div><div class="rgH-badges"><span class="abv-badge">17도</span></div></div>
 <div class="rgH-right">
 <div class="det">충북 청주 가덕면 백족산 자락의 명세주가가 낸 17도 소주. 쌀 증류원액에 주정을 더해 가볍게 만든 375mL 초록 소주병 크기 제품. 같은 회사의 '한시울' 증류식 소주는 17·25·40·53도와 오크 숙성 40도가 있음.</div>
@@ -4815,7 +4818,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <details class="rgH2-group">
 <summary class="rgH2-head cat-distilled">솔래원<span class="rgH2-count">1종</span><span class="rgH2-caret">▾</span></summary>
 <div class="rgH2-body">
-<div class="rgH-card cat-distilled">
+<div class="rgH-card cat-diluted">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/malgeun-gangwon.jpg" alt="맑은강원 19.5도 360mL (판매처 이미지)" loading="lazy"><div class="rgH-year">2013(이전)</div><div class="rgH-name"><a href="brand/맑은강원">맑은강원</a></div><div class="rgH-badges"><span class="abv-badge">19.5도</span></div></div>
 <div class="rgH-right">
 <div class="det">강원 양구 방산면(두타연 인근) 솔래원이 금강산에서 흘러내린 물로 빚는 19.5도 소주. 자연산 송이버섯 추출액을 향이 느껴지지 않을 만큼 소량 넣어 목넘김을 부드럽게 하고 저온 여과. 360mL.</div>
@@ -5429,7 +5432,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 </div>
 </div>
-<div class="rgH-card cat-distilled">
+<div class="rgH-card cat-diluted">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/neurin-maeul-169.jpg" alt="느린마을증류주 16.9도 330mL (판매처 이미지)" loading="lazy"><div class="rgH-year">2019.03(추정)</div><div class="rgH-name"><a href="brand/느린마을증류주">느린마을증류주</a></div><div class="rgH-badges"><span class="abv-badge">16.9도</span></div></div>
 <div class="rgH-right">
 <div class="det">배상면주가가 '느린마을' 막걸리 브랜드로 낸 16.9도 소주. 쌀 증류원액에 주정을 섞은 330mL 투명 병, 고창 공장에서 시작해 포천 공장에서도 생산.</div>
@@ -5481,7 +5484,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <details class="rgH2-group">
 <summary class="rgH2-head cat-distilled">고창서해안복분자주<span class="rgH2-count">1종</span><span class="rgH2-caret">▾</span></summary>
 <div class="rgH2-body">
-<div class="rgH-card cat-distilled">
+<div class="rgH-card cat-diluted">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/cheongjeong-gochang.jpg" alt="청정고창 16.7도 360mL (판매처 이미지)" loading="lazy"><div class="rgH-year">2018.04(추정)</div><div class="rgH-name"><a href="brand/청정고창">청정고창</a></div><div class="rgH-badges"><span class="abv-badge">16.7도</span></div></div>
 <div class="rgH-right">
 <div class="det">복분자로 알려진 전북 고창의 서해안복분자주 영농조합법인이 낸 소주. 10가지 꽃으로 빚었다는 16.7도, 360mL 초록 소주병.</div>
@@ -5812,7 +5815,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="ing">주정, 효소처리스테비아, 결정과당, 자일리톨, 글리신, 아스파라긴, 알라닌, 아르기닌, 구연산, 정제수, 먹는 해양심층수</div>
 </div>
 </div>
-<div class="rgH-card cat-diluted">
+<div class="rgH-card cat-distilled">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/jewang.jpg" alt="제왕 제품 사진 (금복주 공식 이미지)" loading="lazy"><div class="rgH-year">2015.09</div><div class="rgH-name"><a href="brand/제왕">제왕</a></div><div class="rgH-badges"><span class="abv-badge">25도</span></div></div>
 <div class="rgH-right">
 <div class="lbl">🔤 이름 유래</div>
@@ -5821,7 +5824,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="ing">고구마증류원액, 정제수, 쌀증류식소주원액</div>
 </div>
 </div>
-<div class="rgH-card cat-diluted">
+<div class="rgH-card cat-distilled">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/jewang21.jpg" alt="제왕21 제품 사진 (www.yna.co.kr)" loading="lazy"><div class="rgH-year">2017.07</div><div class="rgH-name"><a href="brand/제왕21">제왕21</a></div><div class="rgH-badges"><span class="abv-badge">21도</span></div></div>
 <div class="rgH-right">
 <div class="lbl">🔤 이름 유래</div>
@@ -5830,7 +5833,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="ing">정제수, 쌀증류식소주원액</div>
 </div>
 </div>
-<div class="rgH-card cat-diluted">
+<div class="rgH-card cat-distilled">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/jewang169.jpg" alt="제왕16.9 제품 사진 (www.yna.co.kr)" loading="lazy"><div class="rgH-year">2017.11.01</div><div class="rgH-name"><a href="brand/제왕16-9">제왕16.9</a></div><div class="rgH-badges"><span class="abv-badge">16.9도</span></div></div>
 <div class="rgH-right">
 <div class="lbl">🔤 이름 유래</div>
@@ -5862,7 +5865,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 </div>
 </div>
-<div class="rgH-card cat-diluted">
+<div class="rgH-card cat-distilled">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/baekro.jpg" alt="백로 제품 사진 (금복주 공식 이미지)" loading="lazy"><div class="rgH-year">2021.09</div><div class="rgH-name"><a href="brand/백로">백로</a></div><div class="rgH-badges"><span class="abv-badge">41도</span></div></div>
 <div class="rgH-right">
 <div class="lbl">🔤 이름 유래</div>
@@ -5896,7 +5899,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 </div>
 </div>
-<div class="rgH-card cat-diluted">
+<div class="rgH-card cat-distilled">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/oakzen.jpg" alt="오크젠 제품 사진 (금복주 공식 이미지)" loading="lazy"><div class="rgH-year">2008</div><div class="rgH-name"><a href="brand/오크젠">오크젠</a></div><div class="rgH-badges"><span class="abv-badge">25도</span></div></div>
 <div class="rgH-right">
 <div class="lbl">🔤 이름 유래</div>
@@ -6558,7 +6561,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="ing">효모, 오미자농축액, 백설탕, 정제수</div>
 </div>
 </div>
-<div class="rgH-card cat-distilled">
+<div class="rgH-card cat-diluted">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/sunhanjan-16.jpg" alt="순한잔 16도 360mL (판매처 이미지)" loading="lazy"><div class="rgH-year">2026.08(추정)</div><div class="rgH-name"><a href="brand/순한잔">순한잔</a></div><div class="rgH-badges"><span class="abv-badge">16도</span></div></div>
 <div class="rgH-right">
 <div class="det">경북 예천 착한농부의 16도 데일리 소주. 국내산 쌀 증류원액을 쓰고 인공 감미료를 넣지 않음. 360mL 투명 병.</div>
@@ -6802,7 +6805,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="ing">일반증류주, 과당, 사과향, 카라멜색소</div>
 </div>
 </div>
-<div class="rgH-card cat-distilled">
+<div class="rgH-card cat-diluted">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/begin19.jpg" alt="비긴나인틴 19도 375mL (판매처 이미지)" loading="lazy"><div class="rgH-year">2023.06(추정)</div><div class="rgH-name"><a href="brand/비긴나인틴">비긴나인틴</a></div><div class="rgH-badges"><span class="abv-badge">19도</span></div></div>
 <div class="rgH-right">
 <div class="det">한국애플리즈가 사과 와인 증류원액에 사과 농축액을 더해 만든 19도 사과 소주. 인공감미료 없이 375mL.</div>
@@ -7544,6 +7547,16 @@ document.addEventListener('DOMContentLoaded', function(){
 
 <div class="mfr-item">
 <span class="mfr-dot"></span>
+<span class="mfr-year">2009</span>
+<div class="mfr-card">
+<div class="mfr-head"><span class="mfr-name">순성왕매실영농조합</span><span class="mfr-region">충남 당진</span></div>
+<div class="mfr-brands">당진소주</div>
+<div class="mfr-note">2009년 당진 순성면 왕매실마을 농민들이 세운 영농조합. 매실 체험과 막걸리로 시작해 이웃 예산사과와인의 기술 지원으로 소주를 빚음.</div>
+</div>
+</div>
+
+<div class="mfr-item">
+<span class="mfr-dot"></span>
 <span class="mfr-year">2010</span>
 <div class="mfr-card">
 <div class="mfr-head"><span class="mfr-name">한국양조종합연구소</span><span class="mfr-region">경기 광명</span></div>
@@ -7824,6 +7837,16 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="mfr-head"><span class="mfr-name">강산주조</span><span class="mfr-region">충남 서천</span></div>
 <div class="mfr-brands">火(불)소주·화백</div>
 <div class="mfr-note">2017년 11월 설립. 한산소곡주 제조사로 출발해 증류식 소주를 함께 생산.</div>
+</div>
+</div>
+
+<div class="mfr-item">
+<span class="mfr-dot"></span>
+<span class="mfr-year">2017</span>
+<div class="mfr-card">
+<div class="mfr-head"><span class="mfr-name">서울양조장</span><span class="mfr-region">서울 방배동</span></div>
+<div class="mfr-brands">무유</div>
+<div class="mfr-note">한국가양주연구소(류인수 소장) 안에 2017년 교육용으로 세운 양조장. 2021년 막걸리 '서울'을 처음 내고 2026년 첫 증류주 무유를 냄.</div>
 </div>
 </div>
 
@@ -8239,7 +8262,8 @@ function qxCoCard(co, id, open, tile) {
   return '<div class="qx-co' + (open ? ' open' : '') + '"><button type="button" class="qx-co-btn" data-id="' + id + '" aria-expanded="' + open + '">' +
     '<span class="qx-co-name">' + escHtml(co.name) + '</span><span class="qx-co-n">' + co.brands.length + '종<i>▾</i></span>' +
     '<span class="qx-thumbs">' + thumbs.map(function (b) { return '<span class="qx-thumb">' + (b.photo ? '<img src="' + escHtml(b.photo) + '" alt="" loading="lazy">' : escHtml(b.name.charAt(0))) + '</span>'; }).join('') +
-    (more > 0 ? '<span class="qx-thumb">+' + more + '</span>' : '') + '</span></button>' +
+    (more > 0 ? '<span class="qx-thumb">+' + more + '</span>' : '') +
+    (co.brands.length === 1 ? '<span class="qx-co-one">' + escHtml(co.brands[0].name) + '</span>' : '') + '</span></button>' + // 1종 회사는 펼치지 않아도 이름이 보이게
     '<div class="qx-co-body">' + (open ? qxTiles(co, tile) : '') + '</div></div>';
 }
 function qxTiles(co, tile) { return '<div class="qx-tiles">' + co.brands.map(function (b) { return tile(b, false); }).join('') + '</div>'; }
@@ -8430,7 +8454,7 @@ function buildJumpNav(curId) {
     var all = rgBrands().filter(function (b) { return b.region === rid; });
     all.forEach(function (b) { (byName[b.co] || (byName[b.co] = cos[cos.push({ name: b.co, brands: [] }) - 1])).brands.push(b); });
     cos.forEach(function (co) { co.brands.sort(function (a, b) { return (parseInt(a.year, 10) || 9999) - (parseInt(b.year, 10) || 9999); }); });
-    cos.sort(function (a, b) { return b.brands.length - a.brands.length; });
+    cos.sort(function (a, b) { return b.brands.length - a.brands.length || a.name.localeCompare(b.name, 'ko'); }); // 같은 종 수는 가나다순
     totals[rid] = all.length;
 
     var box = document.createElement('div');
@@ -8880,9 +8904,17 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
   var plot = $('bxSpecPlot'), axis = $('bxSpecAxis'), tip = document.createElement('div');
   tip.className = 'bx-tip';
   document.body.appendChild(tip);
-  var specData = live.filter(function (b) { return !isNaN(b.abv); }).sort(function (a, b) { return a.cat < b.cat ? -1 : a.cat > b.cat ? 1 : 0; });
+  var specBase = live.filter(function (b) { return !isNaN(b.abv); });
+  // '25·40도'처럼 도수가 여럿인 카드는 도수마다 점 하나(같은 브랜드를 이어받아 도수만 바꿈). '54.1~58.6도' 같은 범위는 첫 값만
+  var specData = [];
+  specBase.forEach(function (b) {
+    var vs = b.abvText.indexOf('~') < 0 ? b.abvText.split('·').map(parseFloat).filter(function (v) { return !isNaN(v); }) : [];
+    if (vs.length < 2) { specData.push(b); return; }
+    vs.forEach(function (v) { var p = Object.create(b); p.abv = v; specData.push(p); });
+  });
+  specData.sort(function (a, b) { return a.cat < b.cat ? -1 : a.cat > b.cat ? 1 : 0; });
   Object.keys(CAT).forEach(function (k) {
-    var n = specData.filter(function (b) { return b.cat === k; }).length;
+    var n = specBase.filter(function (b) { return b.cat === k; }).length; // 칩 숫자는 브랜드 수
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'bx-chip';
@@ -9021,7 +9053,13 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('.region-detail').forEach(function (r) { var t = r.querySelector('.region-label-title'); REGION_TITLE[r.id.replace('region-', '')] = t ? t.textContent.trim() : ''; });
   var CATN = { diluted: '희석식', flavor: '과일·맛', distilled: '증류식', etc: '기타' };
   var brands = rgBrands();
-  brands.forEach(function (b) { b.key = (b.name + b.co).replace(/\s/g, ''); }); // 검색용(띄어쓰기 무시)
+  // 검색용: 이름+회사+빠른 찾기 키워드(원료·지역), 띄어쓰기·영문 대소문자 무시
+  var kwOf = {};
+  document.querySelectorAll('#tab-quickindex .idx-brand').forEach(function (el) {
+    var n = el.querySelector('.idx-brand-name'), k = el.querySelector('.idx-brand-kw');
+    if (n && k) kwOf[n.textContent.trim()] = k.textContent;
+  });
+  brands.forEach(function (b) { b.key = (b.name + b.co + (kwOf[b.name] || '')).replace(/\s/g, '').toLowerCase(); });
   var byName = {};
   brands.forEach(function (b) { byName[b.name] = b; });
   function openB(n) { if (window.openBrandInfo) window.openBrandInfo(n); }
@@ -9079,7 +9117,7 @@ document.addEventListener('DOMContentLoaded', function () {
     chips('cat', CAT);
     chips('reg', regionNav ? [['all', '전체']].concat(REG.slice(1)) : REG);
     $('sort').addEventListener('change', function () { st.sort = this.value; render(true); });
-    qIn.addEventListener('input', function () { st.q = qIn.value.replace(/\s/g, ''); render(true); });
+    qIn.addEventListener('input', function () { st.q = qIn.value.replace(/\s/g, '').toLowerCase(); render(true); });
     $('form').addEventListener('submit', function (e) {
       e.preventDefault(); qIn.blur();
       var hit = items.length === 1 ? items[0] : byName[qIn.value.trim()];
@@ -9122,7 +9160,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var cos = [];
         byCo = {};
         items.forEach(function (b) { (byCo[b.co] || (byCo[b.co] = cos[cos.push({ name: b.co, brands: [] }) - 1])).brands.push(b); });
-        cos.sort(function (a, b) { return b.brands.length - a.brands.length; });
+        cos.sort(function (a, b) { return b.brands.length - a.brands.length || a.name.localeCompare(b.name, 'ko'); }); // 같은 종 수는 가나다순
         var auto = !!(st.q || st.cat !== 'all');
         // 지역 화면 머리(.rx-head)와 같은 모양: 지역 이름(전체) | N곳 N종 — 대표 브랜드 줄은 없음
         var t = st.reg === 'all' ? '전체' : REGION_TITLE[st.reg];
@@ -9145,7 +9183,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     // 더 보기: 이미 보이는 카드는 그대로 두고 새 카드만 덧붙임(전체를 다시 그리면 사진이 다시 떠서 깜빡임)
     more.addEventListener('click', function () {
-      var from = shown; shown += pageSize();
+      var from = shown; shown += cols() * 6; // 첫 화면보다 크게(430종을 몇 번 만에 훑도록)
       grid.insertAdjacentHTML('beforeend', items.slice(from, shown).map(card).join(''));
       moreBtn(); fade(from);
     });
