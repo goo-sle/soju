@@ -303,6 +303,10 @@ def check_sync(text, brands):
             warns.append('출시연도 불일치: %s (지역 %s / 빠른 찾기 %s)' % (n, b['year'], year))
         if b['disc'] != disc:
             warns.append('단종 표시 불일치: %s (지역 %s / 빠른 찾기 %s)' % (n, b['disc'], disc))
+        lab = b['cat'].replace('(단종)', '')
+        # 팝업은 빠른 찾기 글자, 둘러보기 필터는 카드 클래스로 분류 → 둘이 다르면 화면마다 분류가 갈림
+        if lab in CAT_LABEL.values() and CAT_LABEL.get(b['cat_cls']) != lab:
+            warns.append('분류 불일치: %s (카드 %s / 빠른 찾기 %s)' % (n, CAT_LABEL.get(b['cat_cls'], b['cat_cls']), lab))
         if b['nested']:
             warns.append('카드 <div>/</div> 개수 어긋남(닫는 태그 누락으로 다음 카드가 안에 들어갔을 수 있음): ' + n)
     for w in warns:
