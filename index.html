@@ -212,8 +212,8 @@ tr             { page-break-inside: avoid; break-inside: avoid; }
   background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.5) 50%, transparent 62%); transform: translateX(-130%); }
 @media (hover: hover) { .fx-glaze:hover::after, :hover > .fx-glaze::after { transform: translateX(130%); transition: transform .9s var(--ease-ink); } }
 /* 누르는 순간 살짝 눌림 */
-.bx-chip, .bx-btn, .bh-pop button, .bh-all-btn, .region-jump-btn, .rv-card, .qx-tile, .bh-ph { transition-property: transform, box-shadow, background, border-color, color; transition-duration: .2s; }
-.bx-chip:active, .bx-btn:active, .bh-pop button:active, .bh-all-btn:active, .region-jump-btn:active, .rv-card:active, .qx-tile:active, .bh-card:active .bh-ph { transform: scale(.97); transition-duration: .08s; }
+.bx-chip, .bx-btn, .bh-pop button, .bh-all-btn, .rv-card, .qx-tile, .bh-ph { transition-property: transform, box-shadow, background, border-color, color; transition-duration: .2s; }
+.bx-chip:active, .bx-btn:active, .bh-pop button:active, .bh-all-btn:active, .rv-card:active, .qx-tile:active, .bh-card:active .bh-ph { transform: scale(.97); transition-duration: .08s; }
 /* 탭을 바꿀 때 화면이 부드럽게 */
 @keyframes fxTab { from { opacity: 0; } }
 .tab-panel.active { animation: fxTab .35s ease-out; }
@@ -316,6 +316,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .bx-legend .bx-chip { font-size: 13px; padding: 4px 11px; }
 .bx-legend .bx-chip[aria-pressed="true"] { background: var(--surface); color: var(--ink); border-color: var(--line); }
 .bx-legend .bx-chip[aria-pressed="false"] { opacity: .4; }
+.bx-legend-note { align-self: center; margin-left: 4px; font-size: 12px; color: var(--ink-muted); }
 .bx-plot { position: relative; height: 260px; border-bottom: 1px solid var(--ink); }
 .bx-pt { position: absolute; padding: 0; border: 0; border-radius: 50%; cursor: var(--cur-p), pointer; transition: opacity .2s, transform .1s; }
 .bx-pt:focus-visible { transform: scale(1.8); z-index: 2; outline: none; }
@@ -445,13 +446,16 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .feedback-fab {
   position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); right: 20px; z-index: 1000;
   background: var(--brand); color: #fff; border: none; border-radius: 999px;
-  padding: 12px 18px; font-size: 14px; font-weight: 600; cursor: var(--cur-p), pointer;
+  height: 48px; min-width: 48px; padding: 0 15px; font-size: 14px; font-weight: 600; cursor: var(--cur-p), pointer;
   box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 25%, transparent);
-  display: flex; align-items: center; gap: 6px;
-  transition: transform .15s ease;
+  display: flex; align-items: center; justify-content: center; gap: 0;
+  transition: transform .15s ease, padding .25s var(--ease-ink), gap .25s var(--ease-ink);
 }
-@media (hover: hover) { .feedback-fab:hover { transform: scale(1.05); } }
-.feedback-fab:focus-visible { transform: scale(1.05); }
+/* 평소엔 동그란 아이콘(오른쪽 카드 글자를 덜 가림), 마우스·키보드 포커스 때만 글자가 펼쳐짐 */
+.feedback-fab .fab-txt { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .25s var(--ease-ink); }
+@media (hover: hover) { .feedback-fab:hover { padding: 0 18px; gap: 6px; } .feedback-fab:hover .fab-txt { max-width: 5em; } }
+.feedback-fab:focus-visible { padding: 0 18px; gap: 6px; }
+.feedback-fab:focus-visible .fab-txt { max-width: 5em; }
 /* 휴대폰: 카드·숫자를 덜 가리게 글자 없이 48px 동그란 버튼 */
 @media (max-width: 600px) { .feedback-fab { width: 48px; height: 48px; padding: 0; justify-content: center; box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 22%, transparent); } .feedback-fab .fab-txt { display: none; } .feedback-fab svg { width: 18px; height: 18px; } }
 .feedback-fab svg { width: 16px; height: 16px; flex-shrink: 0; }
@@ -886,7 +890,8 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .brandinfo-photo-pager { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; display: flex; gap: 6px; justify-content: center; align-items: center; background: var(--surface); }
 .brandinfo-photo-wrap:has(.brandinfo-photo-pager) .brandinfo-photo { height: calc(100% - 44px); }
 .brandinfo-main { position: relative; min-width: 0; padding: 26px 26px 24px; }
-.brandinfo-modal .method-modal-close { position: sticky; top: 12px; float: right; margin: -14px -12px 0 8px; z-index: 3; width: 36px; height: 36px; font-size: 16px; }
+/* 닫기는 팝업 맨 앞 자식: 높이를 차지하지 않고(margin-bottom 음수) 스크롤해도 오른쪽 위에 남음 — 휴대폰에선 사진 위 */
+.brandinfo-modal .method-modal-close { position: sticky; top: 12px; display: block; margin: 12px 12px -48px auto; z-index: 3; width: 36px; height: 36px; font-size: 16px; }
 .brandinfo-title { font-family: "Hahmlet", serif; font-weight: 500; font-size: 26px; line-height: 1.25; color: var(--brand); padding-right: 40px; }
 .brandinfo-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 18px; }
 .brandinfo-meta:empty { display: none; }
@@ -906,6 +911,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
   .brandinfo-photo { object-fit: contain; }
   .brandinfo-main { padding: 20px 18px 20px; }
   .brandinfo-title { font-size: 22px; }
+  .brandinfo-modal .method-modal-close { background: color-mix(in srgb, var(--surface) 88%, transparent); box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 18%, transparent); }
 }
 @media screen and (max-width: 640px) {
   .method-modal-close { width: 32px; height: 32px; }
@@ -1006,11 +1012,6 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
   .rv-rank .rv-card { grid-template-columns: 22px 64px minmax(0, 1fr); grid-template-areas: 'no name bar'; gap: 8px; }
   .rv-rank .rv-ph { display: none; }
 }
-.region-jump-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
-.region-jump-btn { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 700; font-family: inherit; cursor: var(--cur-p), pointer; }
-@media (hover: hover) { .region-jump-btn:hover { border-color: var(--brand); } }
-.region-jump-btn:focus-visible { border-color: var(--brand); }
-.region-jump-btn.current { background: var(--brand); border-color: var(--brand); color: var(--on-brand); cursor: default; }
 /* ── 지역 상세: 회사 카드·사진 타일(빠른 찾기 .qx-* 재사용). 원본 .rgH-card 목록은 화면에선 숨기고 인쇄 때만 ── */
 .kr-count { pointer-events: none; animation: krCountIn .4s ease-out .3s both; }
 @keyframes krCountIn { from { opacity: 0; } to { opacity: 1; } }
@@ -1036,9 +1037,6 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
   .rv-head .bh-all-wrap { order: 1; } .rv-head .region-stats { order: 2; flex-basis: 100%; } /* 버튼은 제목 줄 끝, 숫자는 아래 줄 */
   .rx-head { grid-template-columns: 1fr; padding: 18px 20px; }
   .rx-title { grid-row: auto; border-right: 0; padding-right: 0; font-size: 30px; }
-}
-@media print {
-  .region-jump-nav { display: none !important; }
 }
 @media print {
   .kr-map-nav-wrap { display: none !important; }
@@ -1265,18 +1263,23 @@ document.addEventListener('DOMContentLoaded', function(){
 (function () {
   // 이번 달 에디션은 bvUpdate, 지난 달들은 bvUpdatePast(최신순) — 새 달이 되면 지금 bvUpdate를 bvUpdatePast 맨 앞으로 옮기고 bvUpdate를 새로 채움
   var bvUpdate = {
-    label: '26.11', items: [
-        '방송인 탁재훈이 개발에 참여한 쌀 증류식 소주 <b>탁소주19</b>(19도) GS25 출시',
-        '화심주조 × 승리의 여신: 니케 협업 한정판 <b>화심: 화무십일홍</b>(50도) 1만 세트 판매',
-        '<b>하이트진로</b> 테라와 참이슬을 배합한 기간 한정 캔소맥 <b>테라&amp;참이슬</b>(6도) 출시',
-        '<b>진로</b> 산타·루돌프 두꺼비 커플 라벨 <b>2026 진로 윈터 에디션</b> 한정 출시',
-        '임창정이 고향 이천 쌀로 빚은 증류식 소주 <b>소주한잔</b> 자체 브랜드로 재출시',
-        '<b>토끼소주</b> 골드 원액을 추가 숙성한 46도 <b>루비</b>·<b>사파이어</b> 판매 시작'
+    label: '26.12', items: [
+        '<b>하이트진로</b> 설경 속 겨울옷 블랙껍 라벨 <b>일품진로 겨울 에디션</b>(25도) 한정 판매',
+        '와인 수입사 나라셀라의 첫 안동 증류식 소주 <b>나라25</b>(25도) 판매 시작'
     ]
   };
   window.BV_UPDATE = bvUpdate; // 메인 맨 위 전광판이 읽음
   // 지난 달 소식 기록(화면엔 안 씀)
   var bvUpdatePast = [
+    { label: '26.11', items: [
+        '방송인 탁재훈이 개발에 참여한 쌀 증류식 소주 <b>탁소주19</b>(19도) GS25 출시',
+        '화심주조 × 승리의 여신: 니케 협업 한정판 <b>화심: 화무십일홍</b>(50도) 1만 세트 판매',
+        '<b>하이트진로</b> 테라와 참이슬을 배합한 기간 한정 캔소맥 <b>테라&amp;참이슬</b>(6도) 출시',
+        '<b>진로</b> 산타·루돌프 두꺼비 커플 라벨 <b>2026 진로 윈터 에디션</b> 한정 출시',
+        '임창정이 고향 이천 쌀로 빚은 증류식 소주 <b>소주한잔</b> 자체 브랜드로 재출시',
+        '<b>토끼소주</b> 골드 원액을 추가 숙성한 46도 <b>루비</b>·<b>사파이어</b> 판매 시작',
+        '아산배를 고알코올로 발효해 한 번 증류한 배 증류주 <b>이로</b>(45도) 첫 출시'
+    ] },
     { label: '26.10', items: [
         '<b>대선</b> 부산 북항 상어 \'부캉이 에디션\' 한정 라벨 출시',
         '<b>진로</b> 10년 숙성 원액·제로슈거 복분자주 \'진로 복분자\'(12도) 한정 출시',
@@ -1326,7 +1329,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 <section class="bh-find" id="bhFind" aria-label="전체 소주">
 <div class="bh-bar">
-<label class="bh-sort"><span class="sr-only">정렬</span><select data-f="sort" id="bhMainSort">
+<label class="bh-sort"><span class="sr-only">정렬</span><select data-f="sort" id="bhMainSort" autocomplete="off">
 <option value="pick">추천순</option><option value="new">최근 출시순</option><option value="low">도수 낮은순</option><option value="high">도수 높은순</option><option value="name">이름순</option>
 </select></label>
 </div>
@@ -1952,6 +1955,12 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="idx-card" style="order:110"><div class="idx-card-header">섬진강의봄</div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">섬진강바람</span></div><div class="idx-brand-meta"><span class="idx-abv">20·24·40도</span><span class="idx-year">2024</span></div><div class="idx-brand-kw">광양 매실 증류주, 오크</div></div>
 </div>
+<div class="idx-card" style="order:112"><div class="idx-card-header">아산증류소</div>
+<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">이로</span></div><div class="idx-brand-meta"><span class="idx-abv">45도</span><span class="idx-year">2026</span></div><div class="idx-brand-kw">아산배 증류주, 梨露, 오드비, 브랜디</div></div>
+</div>
+<div class="idx-card" style="order:111"><div class="idx-card-header">소주스토리</div>
+<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">나라25</span></div><div class="idx-brand-meta"><span class="idx-abv">25도</span><span class="idx-year">2026</span></div><div class="idx-brand-kw">나라셀라, 나라소주, NARA, 안동소주, 풍산증류소, 영호진미</div></div>
+</div>
 <div class="idx-card" style="order:109"><div class="idx-card-header">문경주조</div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">문희오크</span></div><div class="idx-brand-meta"><span class="idx-abv">25·40·72도</span><span class="idx-year">2022</span></div><div class="idx-brand-kw">문경 오미자 오크 증류주</div></div>
 </div>
@@ -2156,7 +2165,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="bh-chips" data-f="cat" role="group" aria-label="종류"></div>
 <span class="bh-sep" aria-hidden="true"></span>
 <div class="bh-chips" data-f="reg" role="group" aria-label="지역"></div>
-<label class="bh-sort"><span class="sr-only">정렬</span><select data-f="sort" id="bhRegionSort">
+<label class="bh-sort"><span class="sr-only">정렬</span><select data-f="sort" id="bhRegionSort" autocomplete="off">
 <option value="pick">추천순</option><option value="new">최근 출시순</option><option value="low">도수 낮은순</option><option value="high">도수 높은순</option><option value="name">이름순</option>
 </select></label>
 </div>
@@ -4449,6 +4458,19 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="ety"><b>백 일</b> 동안 익힌다고 해서 백일주. 계룡산 자락 공주의 술.</div>
 <div class="det">진달래·오미자·황국화·솔잎을 넣어 찹쌀로 빚는 충남 공주의 궁중술. 조선 인조가 연평부원군 이귀의 공을 치하해 제조법을 내렸다는 집안에서 15대 400여 년을 이어 왔고, 식품명인 제4호 이성우 명인이 어머니 지복남 님에게서 물려받음. 백일주를 증류해 벌꿀을 더한 30·40도, 청자색 도자기 병.</div>
 <div class="ing">쌀, 찹쌀, 곡자, 진달래꽃, 국화꽃, 오미자, 솔잎, 벌꿀, 지하수</div>
+</div>
+</div>
+</div>
+</details>
+<details class="rgH2-group">
+<summary class="rgH2-head cat-distilled">아산증류소<span class="rgH2-count">1종</span><span class="rgH2-caret">▾</span></summary>
+<div class="rgH2-body">
+<div class="rgH-card cat-distilled">
+<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/asan-iro.jpg" alt="이로 45도 375mL와 아산배 (아산시 제공 이미지)" loading="lazy"><div class="rgH-year">2026.11</div><div class="rgH-name"><a href="brand/이로">이로</a></div><div class="rgH-badges"><span class="abv-badge">45도</span></div></div>
+<div class="rgH-right">
+<div class="lbl">🔤 이름 유래</div>
+<div class="ety">배 <b>梨</b>(이) + 이슬 <b>露</b>(로).</div>
+<div class="det">충남 아산의 아산증류소가 아산배로 만든 배 증류주(KOREAN PEAR Eau-de-Vie). 배 착즙액에 당을 더해 30브릭스로 발효한 고알코올 과실주를 한 번만 증류해 배의 향을 살림 — 국립식량과학원 브랜디 제조 기술 시범사업으로 개발. 375mL.</div>
 </div>
 </div>
 </div>
@@ -6886,6 +6908,19 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 </div>
 </details>
+<details class="rgH2-group">
+<summary class="rgH2-head cat-distilled">소주스토리<span class="rgH2-count">1종</span><span class="rgH2-caret">▾</span></summary>
+<div class="rgH2-body">
+<div class="rgH-card cat-distilled">
+<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/nara-25.jpg" alt="나라25 375mL 제품 사진 (나라셀라 보도자료)" loading="lazy"><div class="rgH-year">2026.12</div><div class="rgH-name"><a href="brand/나라25">나라25</a></div><div class="rgH-badges"><span class="abv-badge">25도</span></div></div>
+<div class="rgH-right">
+<div class="lbl">🔤 이름 유래</div>
+<div class="ety">와인 수입사 <b>나라</b>셀라의 전통주 브랜드 '나라소주' + 도수 <b>25</b>.</div>
+<div class="det">나라셀라 계열 소주스토리가 경북 안동 풍산증류소에서 국산 쌀 '영호진미'와 안동 지하 암반수, 자체 배양 효모로 저온 발효해 감압 증류한 증류식 소주. 쌀의 은은한 풍미에 사과·파인애플을 떠올리게 하는 향. 375mL. 2026년 11월 27일 첫 병입, 12월 1일 판매 시작. 상압 증류 '나라43'(2027 상반기)·오크통 숙성 '나라OAK'(2027 하반기) 출시 예정.</div>
+</div>
+</div>
+</div>
+</details>
 
 </div>
 <div class="region-detail" id="region-jeju">
@@ -8191,10 +8226,10 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 <div class="method-modal-overlay" id="brandInfoOverlay" role="dialog" aria-modal="true" aria-labelledby="brandInfoTitle">
 <div class="method-modal brandinfo-modal">
+<button class="method-modal-close" id="brandInfoClose" type="button" aria-label="닫기">✕</button>
 <div class="brandinfo-layout">
 <div class="brandinfo-photo-wrap" id="brandInfoPhotoWrap"></div>
 <div class="brandinfo-main">
-<button class="method-modal-close" id="brandInfoClose" type="button" aria-label="닫기">✕</button>
 <div class="brandinfo-title" id="brandInfoTitle"></div>
 <div class="brandinfo-meta" id="brandInfoMeta"></div>
 <div id="brandInfoBody"></div>
@@ -8205,7 +8240,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 <div class="footer">
   <div class="footer-info">
-    <span>소주도감<i class="footer-divider"></i>26.11 Edition</span>
+    <span>소주도감<i class="footer-divider"></i>26.12 Edition</span>
     <span><b>출처</b><i class="footer-divider"></i>나무위키·위키백과·한국경제매거진·브랜딩리드·각사 보도자료 종합</span>
     <span>© GooSle 2026 소주도감</span>
     <span class="footer-visits">어제 방문 <b id="statToday">-</b><i class="footer-divider"></i>전체 방문 <b id="statTotal">-</b></span>
@@ -8347,7 +8382,7 @@ function showTab(id, push) {
   document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === id || (inLib && b.dataset.tab === 'timeline')); });
   var libTabs = document.getElementById('libTabs');
   libTabs.hidden = !inLib;
-  document.getElementById('libIntro').hidden = !inLib;
+  document.getElementById('libIntro').hidden = id !== 'timeline'; // "100년 역사" 소개라 타임라인에만
   libTabs.querySelectorAll('.lib-tab').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === id ? 'true' : 'false'); });
   if (push === false || sameTab) history.replaceState({ tab: id }, '', location.pathname);
   else history.pushState({ tab: id }, '', location.pathname);
@@ -8372,6 +8407,7 @@ function setRegionIntroVisible(visible) {
   var regionStats = document.getElementById('regionStats');
   if (regionStats) regionStats.style.display = visible ? '' : 'none';
 }
+// id 'all' = 지도의 '전체 보기'(전국 검색 화면) — 지역 상세처럼 history에 남아 뒤로가기·새로고침이 이 화면으로 돌아옴
 function showRegion(id, push) {
   var state = { tab: 'region', region: id };
   if (push === false || (history.state || {}).region === id) history.replaceState(state, '', location.pathname);
@@ -8384,14 +8420,12 @@ function showRegion(id, push) {
   if (panel) {
     panel.classList.add('active');
     void panel.offsetWidth;
-    Array.prototype.forEach.call(panel.children, function (child) {
-      if (!child.classList.contains('region-jump-nav')) child.classList.add('bv-fade-in');
-    });
+    Array.prototype.forEach.call(panel.children, function (child) { child.classList.add('bv-fade-in'); });
     panel.querySelectorAll('.qx-co').forEach(function (c, i) { c.style.animationDelay = (0.1 + Math.min(i, 10) * 0.05) + 's'; c.classList.add('bv-fade-in'); });
   }
   setRegionIntroVisible(false);
   document.getElementById('tab-region').classList.add('bh-in-region'); // 지역 화면에서만 검색 줄
-  if (window.regionFinder) window.regionFinder.setRegion(id);
+  if (window.regionFinder) { if (id === 'all') window.regionFinder.showAll(); else window.regionFinder.setRegion(id); }
   if (push !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function showRegionMap() {
@@ -8437,18 +8471,6 @@ var REGIONS = [
   { id: 'gyeongsang', label: '경상' },
   { id: 'jeju', label: '제주' }
 ];
-function buildJumpNav(curId) {
-  var nav = document.createElement('div');
-  nav.className = 'region-jump-nav';
-  REGIONS.forEach(function (r) {
-    var btn = document.createElement('button');
-    btn.className = 'region-jump-btn' + (r.id === curId ? ' current' : '');
-    btn.textContent = r.label;
-    btn.onclick = function () { showRegion(r.id); };
-    nav.appendChild(btn);
-  });
-  return nav;
-}
 // 지역 상세 화면 — 편집팀 .rgH-card 목록을 읽어 회사 카드·사진 타일로 그림(빠른 찾기와 같은 모양)
 (function () {
   function txt(el) { return el ? el.textContent.trim() : ''; }
@@ -8935,6 +8957,8 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
     });
     $('bxSpecLegend').appendChild(btn);
   });
+  // 단종·수출용·기타를 빼고 그리므로 다른 메뉴의 전체 종 수와 다름 → 기준을 같이 표시
+  $('bxSpecLegend').insertAdjacentHTML('beforeend', '<span class="bx-legend-note">판매 중 ' + specBase.length + '종</span>');
   function showTip(b, el) {
     var r = el.getBoundingClientRect();
     tip.innerHTML = (b.photo ? '<img src="' + escHtml(b.photo) + '" alt="">' : '') + '<div><b>' + escHtml(b.name) + '</b><span>' + b.abv + '도 · ' + escHtml(b.co) + '</span></div>';
@@ -9215,13 +9239,10 @@ document.addEventListener('DOMContentLoaded', function () {
   window.regionFinder = regionF; // showRegion·showRegionMap이 지역에 따라 setRegion을 부름
   // 지도 화면 '전국 전체 보기' — 지역을 거치지 않고 바로 전체 화면으로
   var allBtn = document.getElementById('bhAllBtn');
-  allBtn.addEventListener('click', function () {
-    document.querySelectorAll('.region-detail').forEach(function (el) { el.classList.remove('active'); });
-    regionTab.classList.add('bh-in-region'); regionF.showAll();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-  var act = document.querySelector('.region-detail.active');
-  if (act) regionF.setRegion(act.id.replace('region-', '')); // 처음 열 때 이미 지역 화면이면(주소 #region-…) 맞춰 줌
+  allBtn.addEventListener('click', function () { showRegion('all'); });
+  // 처음 열 때 이미 지역 상세·전체 보기면(주소 #region-…, 새로고침) 맞춰 줌 — 초기화 IIFE가 이 스크립트보다 먼저 돌아 regionFinder가 없었음
+  var hs = history.state || {};
+  if (hs.tab === 'region' && hs.region) { if (hs.region === 'all') regionF.showAll(); else regionF.setRegion(hs.region); }
 
   // 대문: 많이 찾는 칩
   tickNumber(document.getElementById('bhTotal'), 0, brands.length, 1400);
@@ -9240,7 +9261,11 @@ document.addEventListener('DOMContentLoaded', function () {
   var once = '<span class="bh-news-set">' + news.join('') + '</span>';
   document.getElementById('bhNews').innerHTML = '<b class="bh-news-label">' + (month ? parseInt(month[1], 10) + '월' : bv.label) + ' 소식</b>' +
     '<span class="bh-news-view"><span class="bh-news-track">' + once + once.replace('<span class="bh-news-set">', '<span class="bh-news-set" aria-hidden="true">') + '</span></span>';
-  document.querySelector('.bh-news-track').style.animationDuration = Math.max(20, document.querySelector('.bh-news-set').scrollWidth / 70) + 's';
+  // 폭은 소주 찾기 탭이 보일 때 정해짐(숨은 탭이면 0) → 크기가 생기거나 바뀔 때마다 속도를 다시 맞춤
+  var newsSet = document.querySelector('.bh-news-set'), newsTrack = document.querySelector('.bh-news-track');
+  new ResizeObserver(function () {
+    if (newsSet.scrollWidth) newsTrack.style.animationDuration = Math.max(20, newsSet.scrollWidth / 70) + 's';
+  }).observe(newsSet);
 });
 </script>
 </body>
