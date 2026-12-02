@@ -449,8 +449,10 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
   height: 48px; min-width: 48px; padding: 0 15px; font-size: 14px; font-weight: 600; cursor: var(--cur-p), pointer;
   box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 25%, transparent);
   display: flex; align-items: center; justify-content: center; gap: 0;
-  transition: transform .15s ease, padding .25s var(--ease-ink), gap .25s var(--ease-ink);
+  transition: transform .15s ease, opacity .2s ease, padding .25s var(--ease-ink), gap .25s var(--ease-ink);
 }
+/* 스크롤하는 동안엔 아래로 숨어 오른쪽 카드 글자를 가리지 않음, 멈추면 다시 나옴 */
+.feedback-fab.fab-away { opacity: 0; transform: translateY(16px); pointer-events: none; }
 /* 평소엔 동그란 아이콘(오른쪽 카드 글자를 덜 가림), 마우스·키보드 포커스 때만 글자가 펼쳐짐 */
 .feedback-fab .fab-txt { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .25s var(--ease-ink); }
 @media (hover: hover) { .feedback-fab:hover { padding: 0 18px; gap: 6px; } .feedback-fab:hover .fab-txt { max-width: 5em; } }
@@ -8726,6 +8728,13 @@ revealOnView('.bv-highlight-phrase', 'play', 0.6);
     panel.classList.toggle('open');
     msg.textContent = '';
   });
+  var awayTimer;
+  window.addEventListener('scroll', function(){
+    if (panel.classList.contains('open') || document.activeElement === fab) return;
+    fab.classList.add('fab-away');
+    clearTimeout(awayTimer);
+    awayTimer = setTimeout(function(){ fab.classList.remove('fab-away'); }, 700);
+  }, { passive: true });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') panel.classList.remove('open'); });
   document.addEventListener('click', function(e){
     if (panel.classList.contains('open') && !panel.contains(e.target) && !fab.contains(e.target)) panel.classList.remove('open');
