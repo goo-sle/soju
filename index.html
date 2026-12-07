@@ -166,7 +166,7 @@ tr             { page-break-inside: avoid; break-inside: avoid; }
   width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line);
   background: var(--surface); color: var(--ink-muted); font-size: 11px; font-weight: 700; cursor: var(--cur-p), pointer;
 }
-.bv-update-page.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+.bv-update-page.active { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
 @media (pointer: coarse) { .bv-update-page { width: 28px; height: 28px; } }
 .bv-module { margin-top: 32px; }
 .bv-module h2 { font-weight: 500; font-size: clamp(22px,3vw,30px); letter-spacing: -.02em; color: var(--brand); margin-bottom: 14px; }
@@ -209,7 +209,7 @@ tr             { page-break-inside: avoid; break-inside: avoid; }
 /* 유약 광택: 마우스를 올리면 빛줄이 사선으로 한 번 지나감 */
 .fx-glaze { position: relative; overflow: hidden; }
 .fx-glaze::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2;
-  background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.5) 50%, transparent 62%); transform: translateX(-130%); }
+  background: linear-gradient(115deg, transparent 38%, color-mix(in srgb, var(--on-brand) 50%, transparent) 50%, transparent 62%); transform: translateX(-130%); }
 @media (hover: hover) { .fx-glaze:hover::after, :hover > .fx-glaze::after { transform: translateX(130%); transition: transform .9s var(--ease-ink); } }
 /* 누르는 순간 살짝 눌림 */
 .bx-chip, .bx-btn, .bh-pop button, .bh-all-btn, .rv-card, .qx-tile, .bh-ph { transition-property: transform, box-shadow, background, border-color, color; transition-duration: .2s; }
@@ -445,7 +445,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 /* ── FEEDBACK FAB ── */
 .feedback-fab {
   position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); right: 20px; z-index: 1000;
-  background: var(--brand); color: #fff; border: none; border-radius: 999px;
+  background: var(--brand); color: var(--on-brand); border: none; border-radius: 999px;
   height: 48px; min-width: 48px; padding: 0 15px; font-size: 14px; font-weight: 600; cursor: var(--cur-p), pointer;
   box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 25%, transparent);
   display: flex; align-items: center; justify-content: center; gap: 0;
@@ -484,7 +484,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 }
 .feedback-panel textarea { min-height: 80px; resize: vertical; }
 .feedback-panel button[type="submit"] {
-  width: 100%; background: var(--brand); color: #fff; border: none; border-radius: 8px;
+  width: 100%; background: var(--brand); color: var(--on-brand); border: none; border-radius: 8px;
   padding: 8px; font-size: 13px; font-weight: 600; cursor: var(--cur-p), pointer;
 }
 .feedback-panel .fb-msg { font-size: 12px; color: var(--ink-muted); margin-top: 6px; min-height: 14px; }
@@ -611,7 +611,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .region-stats b { font-family: "Hahmlet", serif; font-weight: 500; color: var(--brand); font-size: 24px; font-variant-numeric: tabular-nums; margin-right: 1px; }
 .tl-era-range {
   font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 12px; font-weight: 900; color: #fff; background: var(--brand);
+  font-size: 12px; font-weight: 900; color: var(--on-brand); background: var(--brand);
   padding: 4px 12px; border-radius: 999px; white-space: nowrap;
 }
 .tl-era-title { font-size: 16px; font-weight: 900; color: var(--ink); }
@@ -681,6 +681,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .mx-n { margin: 22px 0 12px; font-size: 13px; color: var(--ink-muted); }
 .mx-n b { font-family: "Hahmlet", serif; font-weight: 500; font-size: 22px; color: var(--brand); margin-right: 2px; }
 .mx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 1100px) { .mx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .mx-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-content: start; }
 .mx-year { font-family: "Hahmlet", serif; font-weight: 300; font-size: 30px; line-height: 1; color: var(--brand); letter-spacing: -.02em; }
 .mx-year small { font-family: "Pretendard Variable", sans-serif; font-size: 11px; color: var(--ink-muted); margin-left: 4px; letter-spacing: 0; }
@@ -800,10 +801,10 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 #regionTitle.rise, .region-stats.rise, .region-rep-list.rise, .region-rep-title.rise, .rep-group.rise { animation: krRegionRise .4s ease-out both; }
 /* 지역 색: 브랜드 수 순위대로 청화 6단계(--rv-fill, 아래 지역 카드 스크립트가 넣음) — 값이 비슷해도 칸마다 확실히 다르게 */
 .kr-region { fill: var(--rv-fill, var(--brand)); stroke-width: 4; }
-.kr-region.rv-on { filter: brightness(1.15) drop-shadow(0 4px 6px rgba(20,30,70,.35)); }
+.kr-region.rv-on { filter: brightness(1.15) drop-shadow(0 4px 6px color-mix(in srgb, var(--shade) 35%, transparent)); }
 .kr-region.rise { animation: krInk 1s var(--ease-ink) both; }
 @keyframes krInk { from { opacity: 1; transform: none; clip-path: circle(0% at 50% 50%); } to { opacity: 1; transform: none; clip-path: circle(100% at 50% 50%); } }
-.kr-label { font-size: 30px; font-weight: 900; fill: #fff; text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: color-mix(in srgb, var(--ink) 55%, transparent); stroke-width: 5px; stroke-linejoin: round; }
+.kr-label { font-size: 30px; font-weight: 900; fill: var(--on-brand); text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: color-mix(in srgb, var(--ink) 55%, transparent); stroke-width: 5px; stroke-linejoin: round; }
 .kr-label.rv-light { fill: var(--brand); stroke: var(--surface); }
 .region-detail { display: none; }
 .region-detail.active { display: block; }
@@ -946,14 +947,14 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .proc-name { font-size: 12.5px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
 .proc-desc { font-size: 11.5px; color: var(--ink); line-height: 1.5; }
 .proc-step.final .proc-card { background: var(--flow-color, var(--brand)); }
-.proc-step.final .proc-name, .proc-step.final .proc-desc { color: #fff; }
+.proc-step.final .proc-name, .proc-step.final .proc-desc { color: var(--on-brand); }
 .proc-step.final .proc-desc { opacity: .9; }
 .flow-b { --flow-color: color-mix(in srgb, var(--cat-diluted) 70%, var(--ink)); }
 .flow-d { --flow-color: color-mix(in srgb, var(--cat-distilled) 75%, var(--ink)); }
 @media screen and (max-width: 900px) {
   .proc-flow-cols { flex-direction: column; }
 }
-.kr-map-flex { display: flex; flex-wrap: wrap; gap: 24px 32px; align-items: center; justify-content: center; }
+.kr-map-flex { display: flex; flex-wrap: wrap; gap: 24px 32px; align-items: flex-start; justify-content: center; }
 .kr-map-col { flex: 1 1 360px; max-width: 520px; }
 /* 지역 카드: 대표 소주 원본(.region-rep-list)은 화면에선 숨기고 카드 사진 고르는 데만 씀. 카드 모양 2가지(색 블록·순위 막대) 필터로 전환 */
 .region-rep-list { display: none; }
@@ -988,7 +989,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .rv-block .rv-big small { font-family: "Pretendard Variable", sans-serif; font-size: 14px; font-weight: 600; margin-left: 2px; opacity: .85; }
 .rv-block .rv-n { display: block; font-size: 12.5px; font-weight: 700; opacity: .85; margin-top: 4px; }
 .rv-block .rv-ph { position: absolute; right: 10px; bottom: -14px; display: flex; gap: 4px; }
-.rv-block .rv-ph img { width: 34px; height: 64px; border-radius: 8px 8px 0 0; box-shadow: 0 4px 10px rgba(0,0,0,.25); }
+.rv-block .rv-ph img { width: 34px; height: 64px; border-radius: 8px 8px 0 0; box-shadow: 0 4px 10px color-mix(in srgb, var(--shade) 25%, transparent); }
 /* 순위 막대: 한 줄씩, 브랜드 수만큼 지역색 막대 */
 .rv-rank .rv-list { gap: 8px; }
 .rv-rank .rv-card { display: grid; grid-template-columns: 28px 84px minmax(0, 1fr) auto; grid-template-areas: 'no name bar ph'; align-items: center; gap: 12px; padding: 10px 14px; }
@@ -997,7 +998,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .rv-rank .rv-name { grid-area: name; font-weight: 800; font-size: 15px; }
 .rv-rank .rv-bar { display: block; grid-area: bar; position: relative; height: 30px; border-radius: 8px; background: var(--surface-soft); overflow: hidden; }
 .rv-rank .rv-bar span { position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--rv-fill); border-radius: 8px; }
-.rv-rank .rv-bar em { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 13px; font-weight: 700; color: var(--on-brand); text-shadow: 0 1px 2px rgba(0,0,0,.25); white-space: nowrap; }
+.rv-rank .rv-bar em { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 13px; font-weight: 700; color: var(--on-brand); text-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 25%, transparent); white-space: nowrap; }
 .rv-rank .rv-light .rv-bar em { color: var(--brand); text-shadow: none; }
 .rv-rank .rv-ph { grid-area: ph; display: flex; gap: 4px; }
 .rv-rank .rv-ph img { width: 30px; height: 40px; }
@@ -1169,7 +1170,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
   .bh-chip { font-size: 13px; padding: 7px 13px; }
   .bh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
   .bh-av { display: none; }
-  .bh-news-label { display: none; }
+  .bh-news-label span { display: none; }
 }
 </style>
 </head>
@@ -1267,7 +1268,8 @@ document.addEventListener('DOMContentLoaded', function(){
   var bvUpdate = {
     label: '26.12', items: [
         '<b>하이트진로</b> 설경 속 겨울옷 블랙껍 라벨 <b>일품진로 겨울 에디션</b>(25도) 한정 판매',
-        '와인 수입사 나라셀라의 첫 안동 증류식 소주 <b>나라25</b>(25도) 판매 시작'
+        '와인 수입사 나라셀라의 첫 안동 증류식 소주 <b>나라25</b>(25도) 판매 시작',
+        '<b>미음넷증류소</b> 버추얼 아이돌 싸이코드 협업 <b>파주25 싸이코드 에디션</b> 한정 예약 판매'
     ]
   };
   window.BV_UPDATE = bvUpdate; // 메인 맨 위 전광판이 읽음
@@ -1962,6 +1964,11 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 <div class="idx-card" style="order:111"><div class="idx-card-header">소주스토리</div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">나라25</span></div><div class="idx-brand-meta"><span class="idx-abv">25도</span><span class="idx-year">2026</span></div><div class="idx-brand-kw">나라셀라, 나라소주, NARA, 안동소주, 풍산증류소, 영호진미</div></div>
+</div>
+<div class="idx-card" style="order:113"><div class="idx-card-header">태안발효</div>
+<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">태안별주 25</span></div><div class="idx-brand-meta"><span class="idx-abv">25도</span><span class="idx-year">2022</span></div><div class="idx-brand-kw">충남 태안, 별주부 마을, 쌀 증류식 소주</div></div>
+<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">태안별주 40</span></div><div class="idx-brand-meta"><span class="idx-abv">40도</span><span class="idx-year">2022</span></div><div class="idx-brand-kw">충남 태안, 별주부 마을, 쌀 증류식 소주, 충남술 TOP10</div></div>
+<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">태안별주 52</span></div><div class="idx-brand-meta"><span class="idx-abv">52도</span><span class="idx-year">2022</span></div><div class="idx-brand-kw">충남 태안, 별주부 마을, 쌀 증류식 소주</div></div>
 </div>
 <div class="idx-card" style="order:109"><div class="idx-card-header">문경주조</div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">문희오크</span></div><div class="idx-brand-meta"><span class="idx-abv">25·40·72도</span><span class="idx-year">2022</span></div><div class="idx-brand-kw">문경 오미자 오크 증류주</div></div>
@@ -3274,6 +3281,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="ing">쌀증류식소주원액, 정제수</div>
 <div class="spec tl-events">
 <div class="tl-event"><div class="tl-event-when">2025.05</div><div class="tl-event-what">'미야코 블루 에디션'(500mL) — 일본 미야코지마의 바다를 담은 라벨</div></div>
+<div class="tl-event"><div class="tl-event-when">2026.11</div><div class="tl-event-what">'싸이코드 에디션' — 버추얼 아이돌 그룹 싸이코드 협업, 멤버 5명 일러스트 라벨. 11.30~12.06 예약 판매 한정</div></div>
 </div>
 </div>
 </div>
@@ -4477,6 +4485,32 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 </div>
 </details>
+<details class="rgH2-group">
+<summary class="rgH2-head cat-distilled">태안발효<span class="rgH2-count">3종</span><span class="rgH2-caret">▾</span></summary>
+<div class="rgH2-body">
+<div class="rgH-card cat-distilled">
+<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/taean-byeolju-25.jpg" alt="태안별주 25도 375mL와 잔 (태안발효 공식몰 이미지)" loading="lazy"><div class="rgH-year">2022.11</div><div class="rgH-name"><a href="brand/태안별주-25">태안별주 25</a></div><div class="rgH-badges"><span class="abv-badge">25도</span></div></div>
+<div class="rgH-right">
+<div class="det">충남 태안 별주부 마을의 태안발효가 국내산 쌀과 누룩으로 빚어 증류한 증류식 소주. 라벨에 별주부전의 자라 등에 탄 토끼를 그림. 250mL·375mL.</div>
+<div class="ing">정제수, 누룩, 찹쌀, 멥쌀</div>
+</div>
+</div>
+<div class="rgH-card cat-distilled">
+<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/taean-byeolju-40.jpg" alt="태안별주 40도 250mL와 잔 (태안발효 공식몰 이미지)" loading="lazy"><div class="rgH-year">2022.11</div><div class="rgH-name"><a href="brand/태안별주-40">태안별주 40</a></div><div class="rgH-badges"><span class="abv-badge">40도</span></div></div>
+<div class="rgH-right">
+<div class="det">충남 태안 별주부 마을의 태안발효가 국내산 쌀과 누룩으로 빚어 증류한 증류식 소주. 라벨에 별주부전의 자라 등에 탄 토끼를 그림. 250mL. 2025 충남술 TOP10 선정.</div>
+<div class="ing">정제수, 누룩, 찹쌀, 멥쌀</div>
+</div>
+</div>
+<div class="rgH-card cat-distilled">
+<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/taean-byeolju-52.jpg" alt="태안별주 52도 250mL와 잔 (태안발효 공식몰 이미지)" loading="lazy"><div class="rgH-year">2022.11</div><div class="rgH-name"><a href="brand/태안별주-52">태안별주 52</a></div><div class="rgH-badges"><span class="abv-badge">52도</span></div></div>
+<div class="rgH-right">
+<div class="det">충남 태안 별주부 마을의 태안발효가 국내산 쌀과 누룩으로 빚어 증류한 증류식 소주. 태안별주 가운데 가장 높은 도수. 라벨에 별주부전의 자라 등에 탄 토끼를 그림. 250mL.</div>
+<div class="ing">멥쌀, 정제수, 누룩, 찹쌀</div>
+</div>
+</div>
+</div>
+</details>
 
 </div>
 <div class="region-detail" id="region-gangwon">
@@ -4698,7 +4732,9 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="rgH-card cat-distilled">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/ugong-53.jpg" alt="우공 53도 720mL (판매처 이미지)" loading="lazy"><div class="rgH-year">2026.09</div><div class="rgH-name"><a href="brand/우공">우공</a></div><div class="rgH-badges"><span class="abv-badge">53도</span></div></div>
 <div class="rgH-right">
-<div class="det">모월이 제주 '생각하는 정원'(성범영 원장), 제주관광공사와 함께 2026년 9월 낸 협업 증류주. 원주 쌀 토토미로 빚어 상압 증류하고 오크통에서 2년 숙성. 53도, 720mL.</div>
+<div class="lbl">🔤 이름 유래</div>
+<div class="ety">고사 <b>우공이산</b>의 우공(愚公) — 어리석어 보일 만큼 한 가지 일에 매달려 끝내 산을 옮긴 노인 이야기.</div>
+<div class="det">모월이 제주 '생각하는 정원'(성범영 원장), 제주관광공사와 함께 2026년 9월 낸 협업 증류주. 원주 쌀 토토미로 빚어 상압 증류하고 오크통에서 2년 숙성, 색소를 넣지 않음. 53도, 720mL. 라벨에는 붓글씨 '愚公'과 생각하는 정원의 분재를 옮긴 소나무, 위스키 대신 '한국 전통 쌀 소주' 문구. 소비자가 22만 원(면세점 15만 원).</div>
 <div class="ing">정제수, 쌀, 누룩</div>
 </div>
 </div>
@@ -7908,6 +7944,16 @@ document.addEventListener('DOMContentLoaded', function(){
 
 <div class="mfr-item">
 <span class="mfr-dot"></span>
+<span class="mfr-year">2019</span>
+<div class="mfr-card">
+<div class="mfr-head"><span class="mfr-name">태안발효</span><span class="mfr-region">충남 태안</span></div>
+<div class="mfr-brands">태안별주 25·40·52</div>
+<div class="mfr-note">2019년 3월 허정원 대표가 태안군 소원면에 설립. 2021년 남면 별주부 마을에 양조장을 새로 짓고 농업회사법인으로 전환, 2022년 11월 증류식 소주 태안별주를 냄. 막걸리 태안백주·약주 태안법주도 빚음.</div>
+</div>
+</div>
+
+<div class="mfr-item">
+<span class="mfr-dot"></span>
 <span class="mfr-year">2020</span>
 <div class="mfr-card">
 <div class="mfr-head"><span class="mfr-name">화전일취(지시울양조장)</span><span class="mfr-region">강원 춘천</span></div>
@@ -9024,13 +9070,12 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
   // ④ 이름 유래 퀴즈 (소식·퀴즈 탭) — 유래 문장 속 브랜드 이름을 ○○로 가리고 같은 분류에서 보기 4개
   var quizPool = live.filter(function (b) { return b.ety.length > 30; });
   var score = 0, tries = 0;
+  // 유래 문장은 합성어 이름을 'A + B'로 풀어 쓰므로 낱말이 아니라 이름 속 2자 이상 조각을 긴 것부터 가림(붙은 가림은 ○○ 하나로)
   function maskEty(b) {
-    var words = b.name.replace(/[()]/g, ' ').split(/\s+/).reduce(function (acc, w) { return acc.concat([w, w.replace(/[\d.]+$/, '')]); }, [])
-      .filter(function (w, i, arr) { return w.length >= 2 && arr.indexOf(w) === i; })
-      .sort(function (p, q) { return q.length - p.length; });
-    var s = escHtml(b.ety);
-    words.forEach(function (w) { s = s.split(escHtml(w)).join('\u0000'); });
-    return s.replace(/\u0000/g, '<mark>○○</mark>');
+    var n = b.name.replace(/[\s()]/g, ''), subs = [], s = b.ety;
+    for (var i = 0; i < n.length; i++) for (var j = i + 2; j <= n.length; j++) subs.push(n.slice(i, j));
+    subs.sort(function (p, q) { return q.length - p.length; }).forEach(function (w) { if (s.indexOf(w) >= 0) s = s.split(w).join('\u0000'); });
+    return escHtml(s).replace(/\u0000+/g, '<mark>○○</mark>');
   }
   function renderQuiz() {
     var b = quizPool[Math.floor(Math.random() * quizPool.length)];
@@ -9268,7 +9313,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var month = /^\d{2}\.(\d{2})$/.exec(bv.label);
   // 전광판: 같은 목록을 두 번 이어 붙여 -50%까지 흘리면 끊김 없이 반복. 속도는 글자 길이에 맞춤(초당 약 70px)
   var once = '<span class="bh-news-set">' + news.join('') + '</span>';
-  document.getElementById('bhNews').innerHTML = '<b class="bh-news-label">' + (month ? parseInt(month[1], 10) + '월' : bv.label) + ' 소식</b>' +
+  document.getElementById('bhNews').innerHTML = '<b class="bh-news-label">' + (month ? parseInt(month[1], 10) + '월' : bv.label) + '<span> 소식</span></b>' +
     '<span class="bh-news-view"><span class="bh-news-track">' + once + once.replace('<span class="bh-news-set">', '<span class="bh-news-set" aria-hidden="true">') + '</span></span>';
   // 폭은 소주 찾기 탭이 보일 때 정해짐(숨은 탭이면 0) → 크기가 생기거나 바뀔 때마다 속도를 다시 맞춤
   var newsSet = document.querySelector('.bh-news-set'), newsTrack = document.querySelector('.bh-news-track');
