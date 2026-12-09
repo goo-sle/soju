@@ -1119,7 +1119,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .bh-more { text-align: center; margin-top: 28px; }
 .bh-empty { grid-column: 1 / -1; }
 /* 인쇄: 전광판·대문 병 사진·검색 줄·더 보기 같은 조작용 요소는 빼고 내용만 */
-@media print { .bh-news, .bh-hero-bg, .bh-search, .bh-pop, .bh-bar, .bh-more, .bh-rsearch, .bh-all-wrap { display: none !important; } .bh-hero { background: none; color: var(--ink); padding: 0; min-height: 0; display: block; } .bh-hero-title { color: var(--brand); } }
+@media print { .bh-news, .bh-hero-bg, .bh-search, .bh-pop, .bh-bar, .bh-more, .bh-rsearch, .bh-all-wrap { display: none !important; } .bh-hero { background: none; color: var(--ink); padding: 0; min-height: 0; display: block; } .bh-hero-title { color: var(--brand); } .bh-hero-sub { color: var(--muted); } }
 .bh-more button { appearance: none; font: inherit; font-weight: 700; font-size: 14px; padding: 12px 28px; border-radius: 999px; border: 0; background: var(--surface); color: var(--ink);
   box-shadow: inset 0 0 0 1px var(--line); cursor: var(--cur-p), pointer; }
 @media (hover: hover) { .bh-more button:hover { box-shadow: inset 0 0 0 1px var(--ink); } }
@@ -1322,7 +1322,7 @@ document.addEventListener('DOMContentLoaded', function(){
   new IntersectionObserver(function (es) { if (es[0].isIntersecting) v.play().catch(function () {}); else v.pause(); }).observe(v);
 })(document.currentScript.previousElementSibling);</script>
 <div class="bh-hero-txt">
-<h2 class="bh-hero-title" id="bhHeroTitle">한국의 소주, <span id="bhTotal">344</span>종을<br>한 곳에서</h2>
+<h2 class="bh-hero-title" id="bhHeroTitle">한국의 소주를<br>한 곳에서</h2>
 <p class="bh-hero-sub">이름·도수·제조사부터 이름에 담긴 이야기까지. 찾는 소주를 검색해 보세요.</p>
 <form class="bh-search" data-f="form" role="search">
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -1701,7 +1701,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">남한산성소주</span></div><div class="idx-brand-meta"><span class="idx-abv">40도</span><span class="idx-year">2001</span></div><div class="idx-brand-kw">경기 광주, 경기도 무형문화재 13호, 강석필→강환구 명인 계승</div></div>
 </div>
 <div class="idx-card" style="order:21"><div class="idx-card-header">한주양조</div>
-<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">한주</span></div><div class="idx-brand-meta"><span class="idx-abv">25·35도</span><span class="idx-year">2013</span></div><div class="idx-brand-kw">경기 안성, 이성자 명인(송절주 기능보유자)</div></div>
+<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">한주</span></div><div class="idx-brand-meta"><span class="idx-abv">25·35도</span><span class="idx-year">1994</span></div><div class="idx-brand-kw">경기 안성, 이성자 명인(송절주 기능보유자)</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">한주 명작</span></div><div class="idx-brand-meta"><span class="idx-abv">45도</span></div><div class="idx-brand-kw">45도 선물세트</div></div>
 </div>
 <div class="idx-card" style="order:22"><div class="idx-card-header">술샘</div>
@@ -2788,6 +2788,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety"><b>화요</b> 브랜드명 + 도수 <b>19</b> + <b>金(금)</b>을 결합. 목통 증류원액을 더한 프리미엄 저도주임을 금빛으로 표현.</div>
 <div class="det">2025년 6월 26일 출시. 375ml. 목통증류원액 10.9% 함유. 화요17(2010년) 이후 15년 만의 저도주 신제품.</div>
+<div class="ing">정제수, 쌀증류식소주원액</div>
 </div>
 </div>
 <div class="rgH-card cat-distilled">
@@ -2804,7 +2805,8 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="rgH-right">
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety"><b>X.P.</b> = Extra Premium 약자. 화요 라인업 중 최고급 제품임을 영문 약어로 표기.</div>
-<div class="det">화요41 원액을 오크통에 5년 이상 숙성한 황금빛 싱글 라이스 목통주. 국내 공식 사이트에도 정규 제품으로 소개(200·500·750ml). 한국 증류식 소주를 프리미엄 스피릿으로 포지셔닝해 글로벌 바·레스토랑 채널도 공략.</div>
+<div class="det">화요41 원액을 오크통에 5년 이상 숙성한 황금빛 싱글 라이스 목통주. 국내 공식 사이트에도 정규 제품으로 소개(200·500·750ml). 한국 증류식 소주를 프리미엄 스피릿으로 포지셔닝해 글로벌 바·레스토랑 채널도 공략. 2026년 국세청 K-술 어워즈 소주류 우수 주류 선정.</div>
+<div class="ing">증류원액(쌀), 정제수</div>
 </div>
 </div>
 </div>
@@ -3038,7 +3040,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="rgH-right">
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety"><b>문배주</b> 브랜드명 + 도수 <b>25</b>. 500ml 용량의 표준형 라인.</div>
-<div class="det">500ml. 제조사 문배주양조원(경기 김포), 이기춘 명인(4대째) 운영, 아들 이승용이 5대 전수자로 계승 중.</div>
+<div class="det">500ml. 제조사 문배주양조원(경기 김포), 이기춘 명인(4대째) 운영, 아들 이승용이 5대 전수자로 계승 중. 2026년 국세청 K-술 어워즈 소주류 우수 주류 선정.</div>
 <div class="ing">증류원액, 정제수</div>
 </div>
 </div>
@@ -3048,6 +3050,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety"><b>문배주</b> 브랜드명 + 도수 <b>40</b>. 조와 수수만 사용해 빚은 전통 주력 라인.</div>
 <div class="det">조+수수만 사용한 주력 라인. 아들 이승용 전수 중. 남북정상회담·한-아세안 정상회담 건배주 선정 이력.</div>
+<div class="ing">증류원액, 정제수</div>
 </div>
 </div>
 </div>
@@ -3117,6 +3120,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety">정월 첫 해일(亥日, 돼지날)에 빚기 시작해 매월 해일마다 세 번 덧술하는 <b>삼해주(三亥酒)</b> 제조법에서 유래. 이를 증류한 소주라 <b>삼해소주</b>.</div>
 <div class="det">고려시대 이규보의 《동국이상국집》에도 등장하는 천년 역사의 서울 마포 전통주. 서울시 무형문화재 제8호 이동복 옹의 뒤를 이은 아들 김택상 명인(식품명인 제69호)이 체험 공방 형태로 전승하다, 김현종 대표 합류로 2016년(일부 자료는 2017년) 주식회사 삼해소주 법인 설립·제조면허 취득 후 상업 생산 시작. 마시기까지 100일이 걸려 '백일주'로도 불림.</div>
+<div class="ing">정제수, 찹쌀, 멥쌀, 누룩</div>
 </div>
 </div>
 </div>
@@ -3141,11 +3145,12 @@ document.addEventListener('DOMContentLoaded', function(){
 <summary class="rgH2-head cat-distilled">한주양조<span class="rgH2-count">2종</span><span class="rgH2-caret">▾</span></summary>
 <div class="rgH2-body">
 <div class="rgH-card cat-distilled">
-<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/hanju25.jpg" alt="한주 25도 360mL 제품 사진 (판매처 이미지)" loading="lazy"><img class="rgH-photo" src="report/images/brands/hanju35.jpg" alt="한주 35도 500mL 제품 사진 (판매처 이미지)" loading="lazy"><div class="rgH-year">2013(이전)</div><div class="rgH-name"><a href="brand/한주">한주</a></div><div class="rgH-badges"><span class="abv-badge">25·35도</span></div></div>
+<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/hanju25.jpg" alt="한주 25도 360mL 제품 사진 (판매처 이미지)" loading="lazy"><img class="rgH-photo" src="report/images/brands/hanju35.jpg" alt="한주 35도 500mL 제품 사진 (판매처 이미지)" loading="lazy"><div class="rgH-year">1994</div><div class="rgH-name"><a href="brand/한주">한주</a></div><div class="rgH-badges"><span class="abv-badge">25·35도</span></div></div>
 <div class="rgH-right">
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety">땀을 내듯 증류시킨다는 뜻의 <b>한주(汗酒)</b>, 이슬같이 받아낸다는 의미의 <b>로주(露酒)</b>로도 불림.</div>
 <div class="det">경기 안성. 서울시 무형문화재 '송절주 기능보유자' 이성자 명인이 제조(1973년 시어머니 박아지 명인에게 전수받아 1996년 지정 계승). 국내산 쌀 원료.</div>
+<div class="ing">쌀증류식소주원액, 정제수</div>
 </div>
 </div>
 <div class="rgH-card cat-distilled">
@@ -3154,6 +3159,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety"><b>한주</b> + 고도수 선물판 <b>명작</b>.</div>
 <div class="det">쌀 증류원액 100%(누룩) 45도 소주, 500mL. 잔 2개를 곁들인 '명작' 세트로 판매.</div>
+<div class="ing">쌀증류식소주원액, 정제수</div>
 </div>
 </div>
 </div>
@@ -3266,7 +3272,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 </div>
 <div class="rgH-card cat-distilled">
-<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/paju19.jpg" alt="파주소주 파주(19도) 제품 사진 (미음넷증류소 공식몰)" loading="lazy"><div class="rgH-year">2023(이전)</div><div class="rgH-name"><a href="brand/파주">파주</a></div><div class="rgH-badges"><span class="abv-badge">19도</span></div></div>
+<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/paju19.jpg" alt="파주소주 파주(19도) 제품 사진 (미음넷증류소 공식몰)" loading="lazy"><div class="rgH-year">2023.04(추정)</div><div class="rgH-name"><a href="brand/파주">파주</a></div><div class="rgH-badges"><span class="abv-badge">19도</span></div></div>
 <div class="rgH-right">
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety">파주소주 시리즈의 첫 제품으로, 지명 <b>파주</b>만 이름으로 씀(도수 숫자 없음). 라벨 표기는 '파주 소주(PAJU SOJU)'.</div>
@@ -3360,6 +3366,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety">가수 성시경이 만든 주류 브랜드 <b>경(璄)</b>('옥빛 경'). 첫 제품은 <b>'First Batch'</b>라는 이름으로 출시.</div>
 <div class="det">국내산 쌀 100%를 2회 증류하고 비냉각여과 방식으로 빚은 51도 프리미엄 증류식 쌀소주. 생산은 제이1 농업회사법인(경기 용인)에서 이뤄짐. 2026년 9월 1일 정식 출시. IWSC(인터내셔널 와인&amp;스피릿 컴피티션) 실버(91점), SFWSC(샌프란시스코 월드 스피릿 컴피티션) 2026 실버 수상.</div>
+<div class="ing">정제수, 증류원액</div>
 </div>
 </div>
 </div>
@@ -3528,6 +3535,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety">제조사 <b>지평주조</b>와 양조장이 있는 경기 양평군 <b>지평면</b>에서 딴 이름.</div>
 <div class="det">막걸리 '지평'을 빚는 지평주조가 2025년 9월 내놓은 첫 증류식 소주. 쌀·보리·수수 세 곡물을 블렌딩해 증류했고, 2년간 증류 온도와 시간을 연구해 완성. 25도·375mL.</div>
+<div class="ing">정제수, 증류원액</div>
 </div>
 </div>
 </div>
@@ -3546,6 +3554,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="tl-event"><div class="tl-event-when">2023.05</div><div class="tl-event-what">세븐일레븐이 남은 재고만 팔고 판매 중단</div></div>
 <div class="tl-event"><div class="tl-event-when">2026.11</div><div class="tl-event-what">임창정 자체 브랜드로 재출시 — 원료를 경기 이천 쌀 100%로, 26도·44도·44도 오크</div></div>
 </div>
+<div class="ing">쌀, 정제수, 정제효소제, 조효소제, 효모</div>
 </div>
 </div>
 </div>
@@ -3574,6 +3583,8 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="rgH-card cat-diluted">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/doraeha-19.jpg" alt="도래하 19도 350mL (판매처 이미지)" loading="lazy"><div class="rgH-year">2021.12(추정)</div><div class="rgH-name"><a href="brand/도래하">도래하</a></div><div class="rgH-badges"><span class="abv-badge">19도</span></div></div>
 <div class="rgH-right">
+<div class="lbl">🔤 이름 유래</div>
+<div class="ety">넓은 강을 건너는 데 필요한 인내의 시간을 뜻하는 말. 술을 머금으면 드넓은 풀밭 옆 조용히 흐르는 강가에 있는 듯한 느낌을 담음.</div>
 <div class="det">경기 화성 배혜정도가의 19도 증류주. 쌀 증류식 소주원액에 주정을 섞고 진향·감초향과 고수 향을 더해 허브 향이 남. 350mL.</div>
 <div class="ing">정제수, 주정, 쌀증류식소주원액, 진향, 감초향, 천연향료(고수), 구연산, 아스파탐</div>
 </div>
@@ -7149,7 +7160,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="rgH-right">
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety"><b>허벅</b>은 제주 방언으로 <b>물을 길어 나르는 전통 항아리(옹기 항아리)</b>를 뜻함. 제주 여성들이 물을 길어 나르던 허벅의 이미지로 제주 전통·여성성·청정수 이미지를 동시에 표현. 제주 고유 언어가 이름이 된 사례. 병 외부에는 제주 서예가 소암 현중화 선생의 친필이 새겨짐.</div>
-<div class="det">1995년 1월 3일 첫 출시(0.72L). 100% 제주산 쌀·제주 화산암반수를 증류한 원주에 천연 유채꿀을 더해 오크통 3년 숙성. 제주 공장 직판·제주 한정 연 3만 병 생산. 2003년 남북평화축전, 2005년 남북 국방장관회담, 2009년 6월 한-아세안 특별정상회의(당시 만찬용으로는 도수가 높아 18도로 희석한 별도 버전 사용) 공식 만찬주로 채택. 2018 평창올림픽 남북대표단 오찬 건배주 선정. 1996년 제주 한일정상회담에서 하시모토 류타로 당시 일본 총리가 즐겨 마셔 "하시모토 술"이라는 별명을 얻기도 함. 2012년 11월 IWSC 한국 증류주 부문 최초 금상 수상.</div>
+<div class="det">1995년 1월 3일 첫 출시(0.72L). 100% 제주산 쌀·제주 화산암반수를 증류한 원주에 천연 유채꿀을 더해 오크통 3년 숙성. 제주 공장 직판·제주 한정 연 3만 병 생산. 2003년 남북평화축전, 2005년 남북 국방장관회담, 2009년 6월 한-아세안 특별정상회의(당시 만찬용으로는 도수가 높아 18도로 희석한 별도 버전 사용) 공식 만찬주로 채택. 2018 평창올림픽 남북대표단 오찬 건배주 선정. 1996년 제주 한일정상회담에서 하시모토 류타로 당시 일본 총리가 즐겨 마셔 "하시모토 술"이라는 별명을 얻기도 함. 2012년 11월 IWSC 한국 증류주 부문 최초 금상 수상. 2026년 국세청 K-술 어워즈 소주류 우수 주류 선정.</div>
 <div class="ing">벌꿀, 쌀증류식소주원액, 주정, 정제수, L-아스파라진, 올리고당</div>
 </div>
 </div>
@@ -8604,7 +8615,7 @@ var REGIONS = [
     return { id: r.id, label: r.label, n: bs.length, co: Object.keys(cos).length, ph: ph };
   }).sort(function (a, b) { return b.n - a.n; });
   // 순위별 청화 6단계(진한 남색 → 옅은 하늘색). 뒤 2단계는 밝아서 글자를 청화색으로
-  var STEPS = ['#14275E', '#22408C', '#3462C2', '#5E8FD8', '#93B8E8', '#C3D8F2'], max = data[0].n;
+  var STEPS = ['#14275E', '#22408C', '#3462C2', '#4874C8', '#93B8E8', '#C3D8F2'], max = data[0].n;
   data.forEach(function (d, k) {
     d.rank = k + 1; d.fill = STEPS[k]; d.light = k >= 4;
     var p = tab.querySelector('.kr-region-' + d.id); if (p) p.style.setProperty('--rv-fill', d.fill);
@@ -9316,7 +9327,6 @@ document.addEventListener('DOMContentLoaded', function () {
   if (hs.tab === 'region' && hs.region) { if (hs.region === 'all') regionF.showAll(); else regionF.setRegion(hs.region); }
 
   // 대문: 많이 찾는 칩
-  tickNumber(document.getElementById('bhTotal'), 0, brands.length, 1400);
   var pop = document.getElementById('bhPop');
   ['참이슬 후레쉬', '처음처럼', '새로', '진로이즈백', '좋은데이', '화요25'].filter(function (n) { return byName[n]; }).forEach(function (n) {
     var b = document.createElement('button');
