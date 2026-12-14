@@ -1078,7 +1078,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .bh-search input { flex: 1; min-width: 0; font: inherit; font-size: 17px; padding: 16px 24px 16px 52px; border: 0; border-radius: 999px; background: var(--surface); color: var(--ink); }
 .bh-search input:focus-visible { outline: 3px solid var(--brand-3); outline-offset: 2px; }
 .bh-pop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 16px; }
-.bh-pop span { font-size: 12.5px; font-weight: 700; color: var(--brand-3); margin-right: 4px; }
+.bh-pop span { font-size: 12.5px; font-weight: 700; color: color-mix(in srgb, var(--on-brand) 80%, transparent); margin-right: 4px; }
 .bh-pop button { appearance: none; font: inherit; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; cursor: var(--cur-p), pointer;
   border: 1px solid color-mix(in srgb, var(--on-brand) 35%, transparent); background: color-mix(in srgb, var(--on-brand) 10%, transparent); color: var(--on-brand); }
 @media (hover: hover) { .bh-pop button:hover { background: color-mix(in srgb, var(--on-brand) 22%, transparent); } }
@@ -1110,7 +1110,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .bh-ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease-ink); }
 .bh-tag { position: absolute; top: 10px; left: 10px; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--ink); color: var(--on-brand); }
 .bh-ov { position: absolute; inset: auto 0 0 0; padding: 40px 14px 12px; display: flex; flex-direction: column; gap: 2px; color: var(--on-brand);
-  background: linear-gradient(transparent, color-mix(in srgb, var(--shade) 78%, transparent)); opacity: 0; transition: opacity .2s; }
+  background: linear-gradient(transparent, color-mix(in srgb, var(--shade) 70%, transparent) 45%, color-mix(in srgb, var(--shade) 85%, transparent)); opacity: 0; transition: opacity .2s; }
 .bh-ov b { font-size: 15px; } .bh-ov span { font-size: 12.5px; opacity: .85; }
 .bh-ph { transition: transform .25s, box-shadow .25s; }
 @media (hover: hover) { .bh-card:hover .bh-ov { opacity: 1; } .bh-card:hover .bh-ph img { transform: scale(1.05); } .bh-card:hover .bh-ph { transform: translateY(-5px); box-shadow: 0 14px 28px color-mix(in srgb, var(--brand) 18%, transparent); } }
@@ -1124,7 +1124,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .bh-more { text-align: center; margin-top: 28px; }
 .bh-empty { grid-column: 1 / -1; }
 /* 인쇄: 전광판·대문 병 사진·검색 줄·더 보기 같은 조작용 요소는 빼고 내용만 */
-@media print { .bh-news, .bh-hero-bg, .bh-search, .bh-pop, .bh-bar, .bh-more, .bh-rsearch, .bh-all-wrap { display: none !important; } .bh-hero { background: none; color: var(--ink); padding: 0; min-height: 0; display: block; } .bh-hero-title { color: var(--brand); } .bh-hero-sub { color: var(--muted); } }
+@media print { .bh-news, .bh-hero-bg, .bh-search, .bh-pop, .bh-bar, .bh-more, .bh-rsearch, .bh-all-wrap { display: none !important; } .bh-hero { background: none; color: var(--ink); padding: 0; min-height: 0; display: block; } .bh-hero-title { color: var(--brand); } .bh-hero-sub { color: var(--ink-muted); } }
 .bh-more button { appearance: none; font: inherit; font-weight: 700; font-size: 14px; padding: 12px 28px; border-radius: 999px; border: 0; background: var(--surface); color: var(--ink);
   box-shadow: inset 0 0 0 1px var(--line); cursor: var(--cur-p), pointer; }
 @media (hover: hover) { .bh-more button:hover { box-shadow: inset 0 0 0 1px var(--ink); } }
@@ -1275,7 +1275,8 @@ document.addEventListener('DOMContentLoaded', function(){
         '<b>하이트진로</b> 설경 속 겨울옷 블랙껍 라벨 <b>일품진로 겨울 에디션</b>(25도) 한정 판매',
         '와인 수입사 나라셀라의 첫 안동 증류식 소주 <b>나라25</b>(25도) 판매 시작',
         '<b>미음넷증류소</b> 버추얼 아이돌 싸이코드 협업 <b>파주25 싸이코드 에디션</b> 한정 예약 판매',
-        '<b>선양소주</b> 동네슈퍼 전용 640mL 페트 <b>착한소주 1990</b>(16도) 1990원 출시'
+        '<b>선양소주</b> 동네슈퍼 전용 640mL 페트 <b>착한소주 1990</b>(16도) 1990원 출시',
+        '<b>화요</b> 365일 옹기 숙성 정미년 신년 한정판 <b>화요53 적양에디션</b>(53도) 판매'
     ]
   };
   window.BV_UPDATE = bvUpdate; // 메인 맨 위 전광판이 읽음
@@ -1514,7 +1515,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-b">희석식(단종)</span><span class="idx-brand-name">올래소주 (한라산 올래)</span></div><div class="idx-brand-meta"><span class="idx-abv">17.5도</span><span class="idx-year">2014</span></div><div class="idx-brand-kw">2014.09 출시, 제주소주 '올레소주'에 맞선 리브랜딩, 2019년 한라산17로 교체</div></div>
 </div>
 <div class="idx-card" style="order:7"><div class="idx-card-header">선양소주</div>
-<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-b">희석식</span><span class="idx-brand-name">선양</span></div><div class="idx-brand-meta"><span class="idx-abv">14.9도</span><span class="idx-year">2023</span></div><div class="idx-brand-kw">국내 희석식 최저 도수·최저 칼로리(298kcal), 제로슈거</div></div>
+<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-b">희석식</span><span class="idx-brand-name">선양</span></div><div class="idx-brand-meta"><span class="idx-abv">14.9도</span><span class="idx-year">2023</span></div><div class="idx-brand-kw">국내 희석식 최저 도수·최저 칼로리(298kcal), 제로슈거 · 2026 '대천 에디션' 보령머드축제 한정판</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-b">희석식(단종)</span><span class="idx-brand-name">이제우린</span></div><div class="idx-brand-meta"><span class="idx-abv">17.2도</span><span class="idx-year">2018</span></div><div class="idx-brand-kw">맑을린(2005)→O2린(2008)→이제우린(2018)→2024 맑을린 환원→2025 선양린</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-b">희석식(단종)</span><span class="idx-brand-name">린21</span></div><div class="idx-brand-meta"><span class="idx-abv">21도</span><span class="idx-year">2020</span></div><div class="idx-brand-kw">2020.01 맥키스컴퍼니, 국내산 보리 증류원액 함유 프리미엄 소주</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-b">희석식</span><span class="idx-brand-name">선양린 高</span></div><div class="idx-brand-meta"><span class="idx-abv">20.2도</span><span class="idx-year">2021</span></div><div class="idx-brand-kw">2021.11 출시(당시명 이제우린 高), 가정용 PET 고도수 라인</div></div>
@@ -1560,7 +1561,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">화요19金</span></div><div class="idx-brand-meta"><span class="idx-abv">19도</span><span class="idx-year">2025</span></div><div class="idx-brand-kw">2025.06 출시, 화요17 이후 15년 만의 저도주 신제품</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">화요25</span></div><div class="idx-brand-meta"><span class="idx-abv">25도</span><span class="idx-year">2005</span></div><div class="idx-brand-kw">가장 대중적인 기본 라인</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">화요41</span></div><div class="idx-brand-meta"><span class="idx-abv">41도</span><span class="idx-year">2005</span></div><div class="idx-brand-kw">고도수, 스트레이트·온더락용</div></div>
-<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">화요53</span></div><div class="idx-brand-meta"><span class="idx-abv">53도</span><span class="idx-year">2015</span></div><div class="idx-brand-kw">마니아층 대상, 면세점 중심에서 확대 · 2026 병오년 '적마에디션' 한정판(흑요석 협업)</div></div>
+<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">화요53</span></div><div class="idx-brand-meta"><span class="idx-abv">53도</span><span class="idx-year">2015</span></div><div class="idx-brand-kw">마니아층 대상, 면세점 중심에서 확대 · 2026 병오년 '적마에디션' 한정판(흑요석 협업) · 2027 정미년 '적양에디션' 한정판</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">화요 X.P.</span></div><div class="idx-brand-meta"><span class="idx-abv">41도</span><span class="idx-year">2013</span></div><div class="idx-brand-kw">Extra Premium, 오크통 5년+ 숙성, 글로벌 바·레스토랑</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">화요진심</span></div><div class="idx-brand-meta"><span class="idx-abv">35도</span><span class="idx-year">2026</span></div><div class="idx-brand-kw">2026.08 출시, 정관장 6년근 홍삼농축액 배합 쌀 증류주</div></div>
 </div>
@@ -1840,8 +1841,8 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">금설159 15.9도</span></div><div class="idx-brand-meta"><span class="idx-abv">15.9도</span><span class="idx-year">2024</span></div><div class="idx-brand-kw">저도수 금박 소주, LED 코스터</div></div>
 </div>
 <div class="idx-card" style="order:47"><div class="idx-card-header">민속주왕주</div>
-<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">궁중술 왕주 25도</span></div><div class="idx-brand-meta"><span class="idx-abv">25도</span></div><div class="idx-brand-kw">명성황후 가양주, 식품명인 제13호 남상란</div></div>
-<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">궁중술 왕주 40도</span></div><div class="idx-brand-meta"><span class="idx-abv">40도</span></div><div class="idx-brand-kw">700mL 고도수</div></div>
+<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">궁중술 왕주 25도</span></div><div class="idx-brand-meta"><span class="idx-abv">25도</span><span class="idx-year">2018</span></div><div class="idx-brand-kw">명성황후 가양주, 식품명인 제13호 남상란</div></div>
+<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">궁중술 왕주 40도</span></div><div class="idx-brand-meta"><span class="idx-abv">40도</span><span class="idx-year">2020</span></div><div class="idx-brand-kw">700mL 고도수</div></div>
 </div>
 <div class="idx-card" style="order:48"><div class="idx-card-header">아리랑주조</div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">겨울소주 25도</span></div><div class="idx-brand-meta"><span class="idx-abv">25도</span><span class="idx-year">2019</span></div><div class="idx-brand-kw">청양 쌀, 100일 숙성 원주</div></div>
@@ -1978,6 +1979,9 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">태안별주 25</span></div><div class="idx-brand-meta"><span class="idx-abv">25도</span><span class="idx-year">2022</span></div><div class="idx-brand-kw">충남 태안, 별주부 마을, 쌀 증류식 소주</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">태안별주 40</span></div><div class="idx-brand-meta"><span class="idx-abv">40도</span><span class="idx-year">2022</span></div><div class="idx-brand-kw">충남 태안, 별주부 마을, 쌀 증류식 소주, 충남술 TOP10</div></div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">태안별주 52</span></div><div class="idx-brand-meta"><span class="idx-abv">52도</span><span class="idx-year">2022</span></div><div class="idx-brand-kw">충남 태안, 별주부 마을, 쌀 증류식 소주</div></div>
+</div>
+<div class="idx-card" style="order:114"><div class="idx-card-header">한영석의 발효연구소</div>
+<div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">해랑</span></div><div class="idx-brand-meta"><span class="idx-abv">28도</span><span class="idx-year">2026</span></div><div class="idx-brand-kw">海浪, 대동여주도, 입질의추억, 수산물 페어링, 감압 증류, 녹두 누룩</div></div>
 </div>
 <div class="idx-card" style="order:109"><div class="idx-card-header">문경주조</div>
 <div class="idx-brand"><div class="idx-brand-top"><span class="idx-cat idx-cat-d">증류식</span><span class="idx-brand-name">문희오크</span></div><div class="idx-brand-meta"><span class="idx-abv">25·40·72도</span><span class="idx-year">2022</span></div><div class="idx-brand-kw">문경 오미자 오크 증류주</div></div>
@@ -2788,6 +2792,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="spec tl-events">
 <div class="tl-event"><div class="tl-event-when">2024.12</div><div class="tl-event-what">'청사에디션' — 2025 을사년 신년 한정판, 일러스트 작가 박연 협업(뱀과 광주요 모란문), 750ml</div></div>
 <div class="tl-event"><div class="tl-event-when">2025.11</div><div class="tl-event-what">'적마에디션' — 2026 병오년 신년 한정판, 일러스트레이터 흑요석 협업, 750ml</div></div>
+<div class="tl-event"><div class="tl-event-when">2026.12</div><div class="tl-event-what">'적양에디션' — 2027 정미년 신년 한정판, 광주요 진사 색과 목부용문에서 딴 붉은 양 디자인, 365일 옹기 숙성, 750ml</div></div>
 </div>
 </div>
 </div>
@@ -3825,6 +3830,9 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="ety">대전·충청 지역 소주 회사 <b>선양</b>의 회사명을 제품명으로 직접 사용(리브랜딩). 제품 한자 표기는 <b>鮮洋</b>.</div>
 <div class="det">회사명은 2013년 맥키스컴퍼니로 바뀌었다가 2024년 3월 '선양소주'로 재변경. 충청남도 대표 소주. 선양소주 창립 50주년(2023년 3월)에 맞춰 옛 사명을 제품명으로 되살렸다. 국내 희석식 소주 중 최저 도수(14.9도)에 360mL 한 병 298kcal로 국내 소주 최저 칼로리를 내세운 제로슈거 소주. 쌀·보리 증류원액을 더했고, 360mL 병과 400mL·640mL PET로 판매.</div>
 <div class="ing">정제수, 주정, 쌀증류식소주원액, 보리증류식소주원액, 자일리톨, 효소처리스테비아, 토마틴</div>
+<div class="spec tl-events">
+<div class="tl-event"><div class="tl-event-when">2026.07</div><div class="tl-event-what">'대천 에디션' — 보령머드축제 홍보 한정판 3만 병, 보령 지역 식당·주점에만 공급</div></div>
+</div>
 </div>
 </div>
 <div class="rgH-card cat-diluted">
@@ -4281,7 +4289,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <summary class="rgH2-head cat-distilled">민속주왕주<span class="rgH2-count">2종</span><span class="rgH2-caret">▾</span></summary>
 <div class="rgH2-body">
 <div class="rgH-card cat-distilled">
-<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/wangju-25.jpg" alt="궁중술 왕주 25도 375mL (판매처 술사랑)" loading="lazy"><div class="rgH-name"><a href="brand/궁중술-왕주-25도">궁중술 왕주 25도</a></div><div class="rgH-badges"><span class="abv-badge">25도</span></div></div>
+<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/wangju-25.jpg" alt="궁중술 왕주 25도 375mL (판매처 술사랑)" loading="lazy"><div class="rgH-year">2018.04(추정)</div><div class="rgH-name"><a href="brand/궁중술-왕주-25도">궁중술 왕주 25도</a></div><div class="rgH-badges"><span class="abv-badge">25도</span></div></div>
 <div class="rgH-right">
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety"><b>왕주(王酒)</b> — 조선 왕실에서 비밀스럽게 전해진 궁중 비법으로 빚은 술이라는 뜻.</div>
@@ -4290,7 +4298,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 </div>
 <div class="rgH-card cat-distilled">
-<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/wangju-40.jpg" alt="궁중술 왕주 40도 700mL (판매처 술사랑)" loading="lazy"><div class="rgH-name"><a href="brand/궁중술-왕주-40도">궁중술 왕주 40도</a></div><div class="rgH-badges"><span class="abv-badge">40도</span></div></div>
+<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/wangju-40.jpg" alt="궁중술 왕주 40도 700mL (판매처 술사랑)" loading="lazy"><div class="rgH-year">2020.05(추정)</div><div class="rgH-name"><a href="brand/궁중술-왕주-40도">궁중술 왕주 40도</a></div><div class="rgH-badges"><span class="abv-badge">40도</span></div></div>
 <div class="rgH-right">
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety"><b>왕주(王酒)</b> + 도수 <b>40</b>.</div>
@@ -5640,6 +5648,20 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 </div>
 </details>
+<details class="rgH2-group">
+<summary class="rgH2-head cat-distilled">한영석의 발효연구소<span class="rgH2-count">1종</span><span class="rgH2-caret">▾</span></summary>
+<div class="rgH2-body">
+<div class="rgH-card cat-distilled">
+<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/haerang.jpg" alt="해랑 28도 375mL (대동여주도 이미지)" loading="lazy"><div class="rgH-year">2026.08</div><div class="rgH-name"><a href="brand/해랑">해랑</a></div><div class="rgH-badges"><span class="abv-badge">28도</span></div></div>
+<div class="rgH-right">
+<div class="lbl">🔤 이름 유래</div>
+<div class="ety"><b>해랑(海浪)</b> — 바다 물결.</div>
+<div class="det">전북 농업회사법인 한영석의 발효연구소가 빚고 대동여주도가 기획·유통한 쌀 증류식 소주. 유튜버 '입질의추억' 김지민 작가가 수산물과의 페어링 방향을 제안했다. 밀기울을 약 40% 깎아낸 밀에 녹두를 섞어 만든 자가 누룩으로 45일 발효한 뒤 감압 증류. 28도, 375mL. 판매 16시간 만에 1만 병이 팔렸고, GS25 와인25플러스에서 바다잔 선물세트로도 판매.</div>
+<div class="ing">쌀, 누룩, 정제수</div>
+</div>
+</div>
+</div>
+</details>
 
 </div>
 <div class="region-detail" id="region-gyeongsang">
@@ -6421,7 +6443,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 </div>
 <div class="rgH-card cat-distilled">
-<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/myeongpum-su-white.jpg" alt="명품안동소주 프리미엄 수 화이트 40도 400mL (판매처 술사랑)" loading="lazy"><img class="rgH-photo" src="report/images/brands/myeongpum-su-black.jpg" alt="명품안동소주 프리미엄 수 블랙 45도 400mL (판매처 술사랑)" loading="lazy"><div class="rgH-year">2023(이전)</div><div class="rgH-name"><a href="brand/명품안동소주-프리미엄-수">명품안동소주 프리미엄 수</a></div><div class="rgH-badges"><span class="abv-badge">40·45도</span></div></div>
+<div class="rgH-left"><img class="rgH-photo" src="report/images/brands/myeongpum-su-white.jpg" alt="명품안동소주 프리미엄 수 화이트 40도 400mL (판매처 술사랑)" loading="lazy"><img class="rgH-photo" src="report/images/brands/myeongpum-su-black.jpg" alt="명품안동소주 프리미엄 수 블랙 45도 400mL (판매처 술사랑)" loading="lazy"><div class="rgH-year">2023.02(추정)</div><div class="rgH-name"><a href="brand/명품안동소주-프리미엄-수">명품안동소주 프리미엄 수</a></div><div class="rgH-badges"><span class="abv-badge">40·45도</span></div></div>
 <div class="rgH-right">
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety"><b>수(帥)</b> — 장수 수. 라벨의 큰 한자.</div>
@@ -6647,6 +6669,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety"><b>키</b>소주 + <b>소맥</b>(소주+맥주).</div>
 <div class="det">키소주와 수제맥주 브랜드 생활맥주의 페일에일을 블렌딩한 캔 RTD. 500mL, CU 단독 판매.</div>
+<div class="ing">쌀증류식소주원액, 맥아, 정제수, 이산화탄소, 황산아연, 염화칼슘, 황산칼슘, 효모, 호프펠렛</div>
 </div>
 </div>
 <div class="rgH-card cat-distilled">
@@ -6838,6 +6861,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/mil72.jpg" alt="밀72 72도 100mL (판매처 이미지)" loading="lazy"><div class="rgH-year">2026.04</div><div class="rgH-name"><a href="brand/밀72">밀72</a></div><div class="rgH-badges"><span class="abv-badge">72도</span></div></div>
 <div class="rgH-right">
 <div class="det">대구전통주가 2026년 4월 낸 72도 쌀 증류주. 국내 최고 도수 증류식 소주를 내세움. 100mL.</div>
+<div class="ing">증류원액, 정제수</div>
 </div>
 </div>
 </div>
@@ -7711,6 +7735,16 @@ document.addEventListener('DOMContentLoaded', function(){
 <span class="mfr-dot"></span>
 <span class="mfr-year">2010</span>
 <div class="mfr-card">
+<div class="mfr-head"><span class="mfr-name">더한주류</span><span class="mfr-region">전남 광양</span></div>
+<div class="mfr-brands">서울의 밤 유자스피릿</div>
+<div class="mfr-note">오스트리아에서 바이올린을 공부한 한정희 대표가 2010년 세운 매실술 전문 양조장. 회사 이름은 대표의 성 '한'에서 땄고, 황매실만 씀. 서울 은평에 이어 전남 광양에 제2 양조장을 둠.</div>
+</div>
+</div>
+
+<div class="mfr-item">
+<span class="mfr-dot"></span>
+<span class="mfr-year">2010</span>
+<div class="mfr-card">
 <div class="mfr-head"><span class="mfr-name">한국양조종합연구소</span><span class="mfr-region">경기 광명</span></div>
 <div class="mfr-brands">서·애·락</div>
 <div class="mfr-note">농림축산식품부 지정 양조교육기관 한국양조연구소(2010 설립)의 전통주 생산 브랜드 '양조학당'. 독일 코테(Kotte)사 동증류기, 백국균 입국 사용.</div>
@@ -8059,16 +8093,6 @@ document.addEventListener('DOMContentLoaded', function(){
 
 <div class="mfr-item">
 <span class="mfr-dot"></span>
-<span class="mfr-year">2021</span>
-<div class="mfr-card">
-<div class="mfr-head"><span class="mfr-name">더한주류</span><span class="mfr-region">전남 광양</span></div>
-<div class="mfr-brands">서울의 밤 유자스피릿</div>
-<div class="mfr-note">2021년 식품제조업 등록.</div>
-</div>
-</div>
-
-<div class="mfr-item">
-<span class="mfr-dot"></span>
 <span class="mfr-year">2022</span>
 <div class="mfr-card">
 <div class="mfr-head"><span class="mfr-name">초이리브루어리</span><span class="mfr-region">전북 익산</span></div>
@@ -8175,6 +8199,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="mfr-brands">내외21·내외39</div>
 <div class="mfr-note">모태인 산청양조장은 1971년 설립. 2024년 8월 최영웅 대표·김태건 이사가 내외디스틸러리로 공동 설립. 2025년 대한민국 주류대상 수상.</div>
 </div>
+</div>
 <div class="mfr-item">
 <span class="mfr-dot"></span>
 <span class="mfr-year">2024</span>
@@ -8182,7 +8207,6 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="mfr-head"><span class="mfr-name">소주스토리</span><span class="mfr-region">경북 안동</span></div>
 <div class="mfr-brands">나라25</div>
 <div class="mfr-note">와인 수입사 나라셀라 계열 농업회사법인으로 2024년 8월 설립. 120억 원을 들여 안동 풍산읍에 국내 최대 규모의 증류식 소주 공장인 풍산증류소를 짓고 2026년 6월 준공.</div>
-</div>
 </div>
 </div>
 <div class="mfr-item">
