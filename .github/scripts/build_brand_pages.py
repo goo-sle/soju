@@ -309,6 +309,17 @@ def check_sync(text, brands):
             warns.append('분류 불일치: %s (카드 %s / 빠른 찾기 %s)' % (n, CAT_LABEL.get(b['cat_cls'], b['cat_cls']), lab))
         if b['nested']:
             warns.append('카드 <div>/</div> 개수 어긋남(닫는 태그 누락으로 다음 카드가 안에 들어갔을 수 있음): ' + n)
+    # 제조사 탭: 닫는 태그가 한 곳에서 빠지고 다른 곳에 남으면 전체 개수는 맞아도 다음 항목이 안에 들어감
+    for m in re.finditer(r'<div class="mfr-item">', text):
+        depth, pos = 0, m.start()
+        for t in re.finditer(r'<div\b|</div>', text[pos:]):
+            depth += 1 if t.group() == '<div' else -1
+            if depth == 0:
+                break
+        inner = text[pos:pos + t.end()]
+        if inner.count('class="mfr-card"') != 1:
+            warns.append('제조사 항목 안 카드 %d개(닫는 태그 누락): %s' % (
+                inner.count('class="mfr-card"'), first(r'<span class="mfr-name">([^<]*)</span>', inner)))
     for w in warns:
         print('경고: ' + w)
 
