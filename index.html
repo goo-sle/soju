@@ -108,9 +108,18 @@ tr             { page-break-inside: avoid; break-inside: avoid; }
 }
 .gnav-brand { font-weight: 700; font-size: 24px; letter-spacing: -0.01em; color: var(--brand); text-decoration: none; justify-self: start; }
 .gnav-links { display: flex; gap: 22px; flex-wrap: wrap; justify-self: center; }
-.gnav-links button.tab-btn { font-size: 14px; color: var(--ink-muted); font-weight: 600; padding: 4px 2px; }
+/* 누르는 자리는 높이 약 40px, 음수 여백으로 줄 높이는 그대로 */
+.gnav-links button.tab-btn { font-size: 14px; color: var(--ink-muted); font-weight: 600; padding: 11px 2px; margin: -7px 0; }
 @media (hover: hover) { .gnav-links button.tab-btn:hover { color: var(--brand); } }
-.gnav-links button.tab-btn.active { color: var(--brand); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.gnav-links button.tab-btn.active { color: var(--brand); }
+/* 고른 자리 표시는 ::before — 스크립트가 이전 자리에서 미끄러뜨림. 고른 것만 z-index 0이라 지나가는 바탕이 옆 칩 글자를 덮지 않음 */
+.tab-btn, .lib-tab, .rv-pick .bx-chip, .mx-row .bx-chip, .bh-chip { position: relative; z-index: 1; }
+:is(.tab-btn.active, .lib-tab[aria-selected="true"], .rv-pick .bx-chip[aria-pressed="true"], .mx-row .bx-chip[aria-pressed="true"], .bh-chip[aria-pressed="true"]) { z-index: 0; isolation: isolate; }
+:is(.tab-btn.active, .lib-tab[aria-selected="true"])::before { content: ''; position: absolute; left: 0; right: 0; bottom: 5px; height: 2px; border-radius: 2px; background: var(--brand); }
+.lib-tab[aria-selected="true"]::before { bottom: -2px; }
+:is(.rv-pick .bx-chip, .mx-row .bx-chip, .bh-chip)[aria-pressed="true"] { background: none; border-color: transparent; }
+:is(.rv-pick .bx-chip, .mx-row .bx-chip, .bh-chip)[aria-pressed="true"]::before { content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: 999px; background: var(--brand); }
+.bh-chip[aria-pressed="true"]::before { inset: 0; }
 .page { padding: 0 20px; }
 @media screen and (max-width: 640px) {
   /* 1fr auto 1fr 그대로면 메뉴(auto)가 폭을 다 차지해 로고가 한 글자씩 세로로 쪼개짐 → 로고·메뉴 두 줄로 */
@@ -163,11 +172,11 @@ tr             { page-break-inside: avoid; break-inside: avoid; }
 .bv-cheers-count { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; color: var(--brand); }
 /* 숫자 페이지 버튼 — 브랜드 팝업 사진 넘기기(.brandinfo-photo-pager)가 씀 */
 .bv-update-page {
-  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line);
+  flex: 0 1 28px; min-width: 0; aspect-ratio: 1; padding: 0; border-radius: 50%; border: 1px solid var(--line);
   background: var(--surface); color: var(--ink-muted); font-size: 11px; font-weight: 700; cursor: var(--cur-p), pointer;
 }
 .bv-update-page.active { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
-@media (pointer: coarse) { .bv-update-page { width: 28px; height: 28px; } }
+@media (pointer: coarse), (max-width: 640px) { .bv-update-page { flex-basis: 36px; font-size: 13px; } }
 .bv-module { margin-top: 32px; }
 .bv-module h2 { font-weight: 500; font-size: clamp(22px,3vw,30px); letter-spacing: -.02em; color: var(--brand); margin-bottom: 14px; }
 .bv-module p { color: var(--ink); font-size: 16px; line-height: 1.7; }
@@ -193,7 +202,8 @@ tr             { page-break-inside: avoid; break-inside: avoid; }
 .bv-news-title { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.5; }
 .bv-news-meta { display: flex; align-items: baseline; gap: 10px; flex-shrink: 0; white-space: nowrap; }
 .bv-news-source { font-size: 12px; font-weight: 700; color: var(--brand); }
-.bv-news-date { font-size: 12px; color: var(--ink-muted); font-family: ui-monospace, monospace; }
+.bv-news-date { font-size: 12.5px; color: var(--ink-muted); }
+.bv-news-date.today { font-weight: 700; color: var(--ink); }
 /* ── 움직임 언어: 백자 위에 청화 안료가 번져 자리 잡듯(흐림 → 또렷, 살짝 떠 있다 내려앉음), 붓질 제목, 유약 광택, 병 들어 올리기 ──
    전부 fill-mode backwards라 끝난 뒤 hover transform·filter를 막지 않음. 움직임 줄이기면 맨 위 전역 규칙이 시간을 0으로 */
 :root { --ease-ink: cubic-bezier(.16,1,.3,1); --ease-spring: cubic-bezier(.34,1.56,.64,1); }
@@ -214,6 +224,13 @@ tr             { page-break-inside: avoid; break-inside: avoid; }
 /* 누르는 순간 살짝 눌림 */
 .bx-chip, .bx-btn, .bh-pop button, .bh-all-btn, .rv-card, .qx-tile, .bh-ph { transition-property: transform, box-shadow, background, border-color, color; transition-duration: .2s; }
 .bx-chip:active, .bx-btn:active, .bh-pop button:active, .bh-all-btn:active, .rv-card:active, .qx-tile:active, .bh-card:active .bh-ph { transform: scale(.97); transition-duration: .08s; }
+.tab-btn, .lib-tab, .bh-chip, .mx-thumbs button, .tl-ph, .bv-news-item a, .qx-co-btn { transition: transform .2s var(--ease-spring), background .15s, color .15s; }
+.tab-btn:active, .lib-tab:active, .bh-chip:active, .mx-thumbs button:active, .tl-ph:active { transform: scale(.94); }
+.bv-news-item a:active, .qx-co-btn:active { transform: scale(.985); }
+.kr-region:active { filter: brightness(1.15); }
+/* 등장 효과는 앱을 연 뒤 화면마다 처음 한 번만 — 화면을 떠날 때 fxDone()이 이미 나온 요소에 붙임(숨겼다 다시 보이면 CSS 애니메이션이 처음부터 돌기 때문) */
+.fx-done:not(.ok, .no) { animation: none !important; }
+.bv-highlight-phrase.fx-done { background-size: 100% 100%; }
 /* 탭을 바꿀 때 화면이 부드럽게 */
 @keyframes fxTab { from { opacity: 0; } }
 .tab-panel.active { animation: fxTab .35s ease-out; }
@@ -369,7 +386,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 }
 @media (hover: hover) { .lib-tab:hover { color: var(--brand); } }
 .lib-tab:focus-visible { color: var(--brand); }
-.lib-tab[aria-selected="true"] { color: var(--brand); border-bottom-color: var(--brand); }
+.lib-tab[aria-selected="true"] { color: var(--brand); }
 
 @media screen and (max-width: 640px) {
   .bx-card { padding: 22px 18px; }
@@ -417,7 +434,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
   border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: var(--cur-p), pointer; transition: transform .15s, box-shadow .15s;
 }
 @media (hover: hover) { .qx-tile:hover { transform: translateY(-3px); box-shadow: 0 8px 18px color-mix(in srgb, var(--ink) 12%, transparent); }
-  .qx-thumb { transition: transform .35s var(--ease-spring); } .qx-co-btn:hover .qx-thumb { transform: translateY(-4px) rotate(-4deg); }
+  .qx-thumb { transition: transform .35s var(--ease-spring); } .qx-co-btn:hover .qx-thumb { transform: translateY(-4px); }
   .qx-co-btn:hover .qx-thumb:nth-child(2) { transition-delay: .04s; } .qx-co-btn:hover .qx-thumb:nth-child(3) { transition-delay: .08s; } .qx-co-btn:hover .qx-thumb:nth-child(4) { transition-delay: .12s; } .qx-co-btn:hover .qx-thumb:nth-child(5) { transition-delay: .16s; } }
 .qx-tile:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 18px color-mix(in srgb, var(--ink) 12%, transparent); }
 .qx-tile-ph { display: grid; place-items: center; aspect-ratio: 3/4; background: var(--surface-soft); color: var(--ink-muted); font-family: "Hahmlet", serif; font-size: 30px; position: relative; }
@@ -458,8 +475,11 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 @media (hover: hover) { .feedback-fab:hover { padding: 0 18px; gap: 6px; } .feedback-fab:hover .fab-txt { max-width: 5em; } }
 .feedback-fab:focus-visible { padding: 0 18px; gap: 6px; }
 .feedback-fab:focus-visible .fab-txt { max-width: 5em; }
-/* 휴대폰: 카드·숫자를 덜 가리게 글자 없이 48px 동그란 버튼 */
-@media (max-width: 600px) { .feedback-fab { width: 48px; height: 48px; padding: 0; justify-content: center; box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 22%, transparent); } .feedback-fab .fab-txt { display: none; } .feedback-fab svg { width: 18px; height: 18px; } }
+/* 휴대폰: 떠 있는 버튼이 도수·본문을 덮으므로 푸터의 글자 버튼(.fb-foot)으로 대신함 */
+.fb-foot { display: none; }
+@media (max-width: 600px) { .feedback-fab { display: none; }
+  .fb-foot { display: inline-flex; align-items: center; gap: 6px; margin: 6px 0 14px; padding: 11px 20px; border: 0; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font: inherit; font-size: 14px; font-weight: 700; color: var(--brand); cursor: pointer; }
+  .fb-foot svg { width: 15px; height: 15px; } }
 .feedback-fab svg { width: 16px; height: 16px; flex-shrink: 0; }
 .feedback-panel {
   position: fixed; bottom: 78px; right: 20px; z-index: 1000;
@@ -468,6 +488,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
   display: none; text-align: left;
 }
 .feedback-panel.open { display: block; animation: fxPanel .45s var(--ease-ink); transform-origin: 100% 100%; }
+@keyframes fxSheet { from { transform: translateY(100%); } }
 @keyframes fxPanel { from { opacity: 0; filter: blur(6px); transform: translateY(12px) scale(.96); } }
 /* 팝업(브랜드·보관 방법): display가 none→flex로 바뀌어 transition이 안 걸리므로 animation으로 — 배경은 옅게, 창은 번지며 떠오름(사진은 따로 움직이지 않음) */
 .method-modal-overlay.open { animation: fxTab .3s ease-out; }
@@ -488,11 +509,11 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
   padding: 8px; font-size: 13px; font-weight: 600; cursor: var(--cur-p), pointer;
 }
 .feedback-panel .fb-msg { font-size: 12px; color: var(--ink-muted); margin-top: 6px; min-height: 14px; }
-@media (max-width: 480px) {
-  .feedback-panel { width: calc(100vw - 40px); right: 20px; }
+@media (max-width: 600px) {
+  .feedback-panel { width: calc(100vw - 40px); right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
 }
 @media print {
-  .feedback-fab, .feedback-panel { display: none !important; }
+  .feedback-fab, .feedback-panel, .fb-foot { display: none !important; }
 }
 
 /* ── INTRO BOX ── */
@@ -688,8 +709,8 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .mx-reg { align-self: start; font-size: 12px; font-weight: 700; color: var(--brand); background: color-mix(in srgb, var(--brand) 7%, var(--surface)); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
 .mx-name { grid-column: 1 / -1; font-weight: 800; font-size: 17px; color: var(--ink); margin-top: 8px; }
 .mx-brands { grid-column: 1 / -1; font-size: 13px; color: var(--ink-muted); }
-.mx-thumbs { grid-column: 1 / -1; display: flex; gap: 6px; margin: 8px 0 2px; }
-.mx-thumbs button { appearance: none; border: 0; padding: 0; width: 44px; aspect-ratio: 3/4; border-radius: 8px; overflow: hidden; background: var(--surface-soft); cursor: var(--cur-p), pointer; transition: transform .15s; }
+.mx-thumbs { grid-column: 1 / -1; display: flex; gap: 8px; margin: 12px 0 4px; }
+.mx-thumbs button { appearance: none; border: 0; padding: 0; flex: 0 1 76px; aspect-ratio: 3/4; border-radius: 10px; overflow: hidden; background: var(--surface-soft); cursor: var(--cur-p), pointer; transition: transform .15s; }
 @media (hover: hover) { .mx-thumbs button:hover { transform: translateY(-2px); } }
 .mx-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .mx-thumbs button:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
@@ -792,18 +813,16 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .kr-region {
   cursor: var(--cur-p), pointer; stroke: var(--surface); stroke-width: 1.5; stroke-linejoin: round;
   transition: fill .15s ease;
-  opacity: 0; transform-box: fill-box; transform-origin: center; transform: translateY(10px);
 }
-.kr-region.rise, .kr-label.rise { animation: krRegionRise .4s ease-out both; }
-@keyframes krRegionRise { to { opacity: 1; transform: translateY(0); } }
-.kr-label { opacity: 0; transform-box: fill-box; transform-origin: center; transform: translateY(10px); }
-#regionTitle, .region-stats, .region-rep-list, .region-rep-title, .rep-group { opacity: 0; transform: translateY(10px); }
-#regionTitle.rise, .region-stats.rise, .region-rep-list.rise, .region-rep-title.rise, .rep-group.rise { animation: krRegionRise .4s ease-out both; }
+/* 기본 상태가 제자리·보임이고 시작 모습은 keyframes에만 둠 — 효과를 꺼도 글자가 내려앉거나 사라지지 않음 */
+.kr-label.rise, #regionTitle.rise, .region-stats.rise { animation: krRegionRise .4s ease-out backwards; }
+@keyframes krRegionRise { from { opacity: 0; transform: translateY(10px); } }
+.kr-label { transform-box: fill-box; transform-origin: center; }
 /* 지역 색: 브랜드 수 순위대로 청화 6단계(--rv-fill, 아래 지역 카드 스크립트가 넣음) — 값이 비슷해도 칸마다 확실히 다르게 */
 .kr-region { fill: var(--rv-fill, var(--brand)); stroke-width: 4; }
 .kr-region.rv-on { filter: brightness(1.15) drop-shadow(0 4px 6px color-mix(in srgb, var(--shade) 35%, transparent)); }
-.kr-region.rise { animation: krInk 1s var(--ease-ink) both; }
-@keyframes krInk { from { opacity: 1; transform: none; clip-path: circle(0% at 50% 50%); } to { opacity: 1; transform: none; clip-path: circle(100% at 50% 50%); } }
+.kr-region.rise { animation: krInk 1s var(--ease-ink) backwards; }
+@keyframes krInk { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(100% at 50% 50%); } }
 .kr-label { font-size: 30px; font-weight: 900; fill: var(--on-brand); text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: color-mix(in srgb, var(--ink) 55%, transparent); stroke-width: 5px; stroke-linejoin: round; }
 .kr-label.rv-light { fill: var(--brand); stroke: var(--surface); }
 .region-detail { display: none; }
@@ -816,8 +835,8 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
   flex: 1 1 220px; border-radius: 8px; padding: 8px 10px;
   page-break-inside: avoid; break-inside: avoid;
 }
-.method-card .mc-head { font-size: 13.5px; font-weight: 900; margin-bottom: 4px; }
-.method-card .mc-body { font-size: 11.5px; color: var(--ink); line-height: 1.55; }
+.method-card .mc-head { font-size: 14px; font-weight: 900; margin-bottom: 4px; }
+.method-card .mc-body { font-size: 13.5px; color: var(--ink); line-height: 1.65; }
 /* 제조 방법 카드 색 = 메인 분류 3색(희석식·과일맛·증류식). 글자는 흰 바탕 대비를 위해 먹색을 섞음 */
 .mc-b { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--cat-diluted); }
 .mc-b .mc-head { color: color-mix(in srgb, var(--cat-diluted) 70%, var(--ink)); }
@@ -853,8 +872,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .method-card.mc-num.mc-t .mc-badge { color: color-mix(in srgb, var(--cat-flavor) 62%, var(--ink)); }
 .method-card.mc-num.mc-d .mc-badge { color: color-mix(in srgb, var(--cat-distilled) 75%, var(--ink)); }
 .method-card.mc-num .mc-head { color: var(--ink); font-size: 14px; margin-bottom: 6px; }
-.method-card.mc-num .mc-body { font-size: 11.5px; }
-.proc-title { font-size: 13px; font-weight: 800; color: var(--ink); margin: 18px 0 10px; display: flex; align-items: center; gap: 7px; }
+.proc-title { font-size: 15px; font-weight: 800; color: var(--ink); margin: 18px 0 10px; display: flex; align-items: center; gap: 7px; }
 .proc-title:first-of-type { margin-top: 10px; }
 .proc-title .swatch { width: 8px; height: 8px; border-radius: 2px; flex: 0 0 auto; }
 .swatch.sw-diluted { background: var(--cat-diluted); }
@@ -895,8 +913,12 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .brandinfo-photo-wrap { position: relative; min-height: 400px; background: var(--surface-soft); }
 .brandinfo-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .brandinfo-photo-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--ink-muted); }
-.brandinfo-photo-pager { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; display: flex; gap: 6px; justify-content: center; align-items: center; background: var(--surface); }
+.brandinfo-photo-pager { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; padding: 0 8px; display: flex; gap: 6px; justify-content: center; align-items: center; background: var(--surface); }
 .brandinfo-photo-wrap:has(.brandinfo-photo-pager) .brandinfo-photo { height: calc(100% - 44px); }
+.bi-track { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.bi-track::-webkit-scrollbar { display: none; }
+.bi-slide { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: center; }
+.bi-grab { display: none; }
 .brandinfo-main { position: relative; min-width: 0; padding: 26px 26px 24px; }
 /* 닫기는 팝업 맨 앞 자식: 높이를 차지하지 않고(margin-bottom 음수) 스크롤해도 오른쪽 위에 남음 — 휴대폰에선 사진 위 */
 .brandinfo-modal .method-modal-close { position: sticky; top: 12px; display: block; margin: 12px 12px -48px auto; z-index: 3; width: 36px; height: 36px; font-size: 16px; }
@@ -907,6 +929,8 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .bi-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
 .bi-sec + .bi-sec { margin-top: 14px; }
 .bi-lbl { font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-bottom: 4px; }
+/* 제목 앞 선 아이콘(청화색) — 브랜드 상세 페이지는 build_brand_pages.py ICON과 같은 그림 */
+.ic { width: 1.25em; height: 1.25em; margin-right: 3px; vertical-align: -.26em; flex: none; fill: none; stroke: var(--brand); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .bi-txt { font-size: 14.5px; line-height: 1.7; color: var(--ink); }
 /* .det 안 사진(.det-img)은 브랜드 상세 페이지 전용 — 팝업에선 숨김(사진마다 크기가 달라 팝업 높이가 제각각) */
 .bi-txt .det-img { display: none; }
@@ -915,8 +939,19 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .brandinfo-acts a { text-decoration: none; }
 @media screen and (max-width: 640px) {
   .brandinfo-layout { grid-template-columns: 1fr; }
-  .brandinfo-photo-wrap { min-height: 0; height: 240px; }
-  .brandinfo-photo { object-fit: contain; }
+  /* 아래에서 올라오는 창: 손잡이 + 사진 밀어 넘기기, 번호 대신 점(누르는 자리는 26x36) */
+  #brandInfoOverlay { align-items: flex-end; padding: 0; }
+  .brandinfo-modal { max-width: none; max-height: 92vh; max-height: 92dvh; border-radius: 24px 24px 0 0; }
+  #brandInfoOverlay.open .brandinfo-modal { animation: fxSheet .5s var(--ease-ink) backwards; }
+  #brandInfoOverlay.open .brandinfo-modal.dragging { animation: none; }
+  .bi-grab { display: block; position: sticky; top: 0; z-index: 2; height: 26px; margin-bottom: -26px; touch-action: none; -webkit-user-select: none; user-select: none; }
+  .bi-grab::after { content: ''; position: absolute; left: calc(50% - 20px); top: 9px; width: 40px; height: 5px; border-radius: 9px; background: color-mix(in srgb, var(--ink) 28%, transparent); }
+  .brandinfo-photo-wrap { min-height: 0; height: 320px; background: var(--surface); }
+  .brandinfo-photo, .brandinfo-photo-wrap:has(.brandinfo-photo-pager) .brandinfo-photo { object-fit: contain; top: 28px; bottom: auto; height: calc(100% - 72px); }
+  .brandinfo-photo-pager { height: 36px; gap: 0; }
+  .brandinfo-photo-pager .bv-update-page { flex: 0 0 26px; height: 36px; aspect-ratio: auto; position: relative; border: 0; background: none; font-size: 0; }
+  .bv-update-page::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 9px; background: var(--line); transition: width .25s, margin .25s, background .25s; }
+  .bv-update-page.active::after { width: 22px; margin-left: -11px; background: var(--brand); }
   .brandinfo-main { padding: 20px 18px 20px; }
   .brandinfo-title { font-size: 22px; }
   .brandinfo-modal .method-modal-close { background: color-mix(in srgb, var(--surface) 88%, transparent); box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 18%, transparent); }
@@ -949,15 +984,15 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .proc-icon svg.filled { fill: var(--flow-color, var(--brand)); stroke: none; }
 .proc-leader { flex: 0 0 20px; height: 2px; background: var(--flow-color, var(--brand)); opacity: .5; }
 .proc-card { flex: 1 1 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; }
-.proc-name { font-size: 12.5px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
-.proc-desc { font-size: 11.5px; color: var(--ink); line-height: 1.5; }
+.proc-name { font-size: 14px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
+.proc-desc { font-size: 13px; color: var(--ink); line-height: 1.5; }
 .proc-step.final .proc-card { background: var(--flow-color, var(--brand)); }
 .proc-step.final .proc-name, .proc-step.final .proc-desc { color: var(--on-brand); }
 .proc-step.final .proc-desc { opacity: .9; }
 .flow-b { --flow-color: color-mix(in srgb, var(--cat-diluted) 70%, var(--ink)); }
 .flow-d { --flow-color: color-mix(in srgb, var(--cat-distilled) 75%, var(--ink)); }
 @media screen and (max-width: 900px) {
-  .proc-flow-cols { flex-direction: column; }
+  .proc-flow-cols { flex-direction: column; align-items: stretch; }
 }
 .kr-map-flex { display: flex; flex-wrap: wrap; gap: 24px 32px; align-items: flex-start; justify-content: center; }
 .kr-map-col { flex: 1 1 360px; max-width: 520px; }
@@ -977,10 +1012,9 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .rv-rank .rv-bar span { transform-origin: 0 50%; animation: fxGrow 1s var(--ease-ink) backwards; animation-delay: calc(var(--k) * 70ms + .4s); }
 .rv-rank .rv-bar em { animation: fxFade .4s ease-out backwards; animation-delay: calc(var(--k) * 70ms + .8s); }
 .rv-card .rv-ph img { transition: transform .35s var(--ease-spring); }
-.rv-card.rv-on .rv-ph img { transform: translateY(-8px) rotate(-5deg); }
-.rv-card.rv-on .rv-ph img:nth-child(even) { transform: translateY(-10px) rotate(4deg); }
+.rv-card.rv-on .rv-ph img { transform: translateY(-8px); }
 .rv-card.rv-on .rv-ph img:nth-child(2) { transition-delay: .03s; } .rv-card.rv-on .rv-ph img:nth-child(3) { transition-delay: .06s; } .rv-card.rv-on .rv-ph img:nth-child(4) { transition-delay: .09s; } .rv-card.rv-on .rv-ph img:nth-child(5) { transition-delay: .12s; }
-.rv-rank .rv-card.rv-on .rv-ph img, .rv-rank .rv-card.rv-on .rv-ph img:nth-child(even) { transform: translateY(-4px); }
+.rv-rank .rv-card.rv-on .rv-ph img { transform: translateY(-4px); }
 .rv-rank .rv-card.rv-on .rv-bar span { filter: brightness(1.15); }
 .rv-card img { display: block; object-fit: cover; border-radius: 8px; background: var(--surface-soft); }
 .rv-no, .rv-big { font-family: "Hahmlet", serif; font-weight: 500; }
@@ -1007,9 +1041,18 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .rv-rank .rv-light .rv-bar em { color: var(--brand); text-shadow: none; }
 .rv-rank .rv-ph { grid-area: ph; display: flex; gap: 4px; }
 .rv-rank .rv-ph img { width: 30px; height: 40px; }
+/* 넓은 화면: 지역 카드가 지도 높이까지 채움 */
+@media screen and (min-width: 901px) {
+  .kr-map-flex { align-items: stretch; }
+  .rv-cards { display: flex; flex-direction: column; }
+  .rv-list { flex: 1; grid-auto-rows: 1fr; }
+  .rv-block .rv-card { padding: 22px 22px 18px; }
+  .rv-block .rv-name { font-size: 24px; } .rv-block .rv-big { font-size: 52px; margin-top: 10px; }
+  .rv-block .rv-ph { right: 14px; gap: 5px; } .rv-block .rv-ph img { width: 44px; height: 96px; }
+}
 @media screen and (max-width: 900px) {
   .kr-map-flex { flex-direction: column; gap: 18px; }
-  .kr-map-col { flex: none; width: 100%; max-width: 250px; }
+  .kr-map-col { flex: none; width: 100%; max-width: 250px; margin-inline: auto; }
   .rv-cards { width: 100%; }
 }
 @media screen and (max-width: 600px) {
@@ -1041,7 +1084,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 @media (max-width: 600px) {
   .bv-section-head { flex-direction: column; align-items: flex-start; gap: 4px; }
   .rv-head { gap: 4px 10px; }
-  .rv-head .bh-all-btn { font-size: 12.5px; padding: 6px 12px; }
+  .rv-head .bh-all-btn { font-size: 13px; padding: 9px 14px; }
   .rv-head .bh-all-wrap { order: 1; } .rv-head .region-stats { order: 2; flex-basis: 100%; } /* 버튼은 제목 줄 끝, 숫자는 아래 줄 */
   .rx-head { grid-template-columns: 1fr; padding: 18px 20px; }
   .rx-title { grid-row: auto; border-right: 0; padding-right: 0; font-size: 30px; }
@@ -1050,7 +1093,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
   .kr-map-nav-wrap { display: none !important; }
   .region-detail { display: block !important; }
   /* 스크롤 등장 요소는 기본 opacity 0 — 안 본 탭도 인쇄되게 */
-  #tab-timeline .tl-event, #regionTitle, .region-stats, .region-rep-list, .region-rep-title, .rep-group, .fx-wait, .fx-brush, .bh-hero-title { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  #tab-timeline .tl-event, #regionTitle, .region-stats, .fx-wait, .fx-brush, .bh-hero-title { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
 }
 /* ── 메인: Behance식 배치 ── */
 .bv.bh { max-width: none; padding: 0; }
@@ -1093,12 +1136,13 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .bh-bar { display: flex; align-items: center; gap: 8px; margin: 14px 0 20px; }
 .bh-chips { display: flex; gap: 6px; flex: none; }
 .bh-bar > .bh-chips:nth-of-type(2) { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.bh-lab { flex: none; font-size: 13px; color: var(--ink-muted); }
 .bh-sep { flex: none; width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
 .bh-chip { appearance: none; font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
   padding: 8px 16px; border-radius: 999px; border: 0; background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); cursor: var(--cur-p), pointer; }
 @media (hover: hover) { .bh-chip:hover { box-shadow: inset 0 0 0 1px var(--ink-muted); } }
 .bh-chip:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
-.bh-chip[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); box-shadow: none; } /* 선택 칩은 사이트 공통 칩(.bx-chip)과 같은 청화색 */
+.bh-chip[aria-pressed="true"] { color: var(--on-brand); box-shadow: none; }
 .bh-sort { flex: none; margin-left: auto; }
 .bh-sort select { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 32px 8px 14px; border-radius: 999px; border: 0; color: var(--ink); appearance: none; cursor: var(--cur-p), pointer;
   box-shadow: inset 0 0 0 1px var(--line); background-color: var(--surface);
@@ -1170,9 +1214,11 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
   .bh-search input { font-size: 16px; padding: 13px 18px 13px 46px; }
   .bh-search svg { left: 17px; }
   .bh-bar { flex-wrap: wrap; }
-  .bh-bar > .bh-chips:first-child { width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .bh-bar > .bh-chips:first-of-type { width: calc(100% - 34px); overflow-x: auto; scrollbar-width: none; }
+  #bhMain .bh-bar > .bh-chips { width: 100%; gap: 4px; } #bhMain .bh-chip { padding-inline: 12px; } /* 이름표가 없어 줄 전체를 씀 */
   .bh-sep { display: none; }
-  .bh-chip { font-size: 13px; padding: 7px 13px; }
+  .bh-chip { font-size: 13px; padding: 9px 13px; }
+  .bh-pop button { padding: 7px 13px; }
   .bh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
   .bh-av { display: none; }
   .bh-news-label span { display: none; }
@@ -1182,7 +1228,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 <body>
 <!-- ══════════════════ HEADER ══════════════════ -->
 <header class="gnav">
-<span class="gnav-brand">소주도감</span>
+<a class="gnav-brand" href="./" onclick="showTab('browse'); return false">소주도감</a>
 <div class="gnav-links tab-nav">
 <button class="tab-btn active" data-tab="browse" onclick="showTab('browse')">둘러보기</button>
 <button class="tab-btn" data-tab="region" onclick="showTab('region')">소주 찾기</button>
@@ -1259,10 +1305,6 @@ document.addEventListener('DOMContentLoaded', function(){
 <button type="button" class="lib-tab" role="tab" data-tab="companies" onclick="showTab('companies')">제조사 현황</button>
 <button type="button" class="lib-tab" role="tab" data-tab="method" onclick="showTab('method')">제조 방법</button>
 </div>
-<p class="lib-intro" id="libIntro" hidden><b>소주(燒酒)란?</b>  燒(소) = "불태우다/익히다" + 酒(주) = 술.
-  발효된 곡물을 솥에 넣고 불을 지펴 증류해 만들기 때문에 <b>"불로 익혀 만든 술"</b>이라는 뜻입니다.
-  1924년 최초의 한국 소주 브랜드 <b>진로</b>가 탄생한 이래 100년 역사를 자랑하며,
-  진로 소주는 <b>25년 연속 세계 판매 1위 증류주</b>로 기록됩니다(2025년 기준).</p>
 <!-- ══════════════════ 둘러보기 ══════════════════ -->
 <div class="tab-panel active" id="tab-browse">
 <div class="bv bh">
@@ -1341,6 +1383,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 <section class="bh-find" id="bhFind" aria-label="전체 소주">
 <div class="bh-bar">
+<div class="bh-chips" data-f="cat" role="group" aria-label="종류"></div>
 <label class="bh-sort"><span class="sr-only">정렬</span><select data-f="sort" id="bhMainSort" autocomplete="off">
 <option value="pick">추천순</option><option value="new">최근 출시순</option><option value="low">도수 낮은순</option><option value="high">도수 높은순</option><option value="name">이름순</option>
 </select></label>
@@ -1381,7 +1424,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="bx-opts" id="bxQuizOpts"></div>
 <div class="bx-btns"><button type="button" class="bx-btn" id="bxQuizNext">다음 문제 →</button></div>
 </div>
-<div class="bx-score"><div><div class="bx-score-n" id="bxQuizScore">0 / 0</div><div class="bx-note">맞힌 문제</div></div><button type="button" class="bx-reveal" id="bxQuizReveal" disabled>정답을 고르면<br>병 사진이 나와요</button></div>
+<div class="bx-score"><div id="bxQuizTally" hidden><div class="bx-score-n" id="bxQuizScore">0 / 0</div><div class="bx-note">맞힌 문제</div></div><button type="button" class="bx-reveal" id="bxQuizReveal" disabled>정답을 고르면<br>병 사진이 나와요</button></div>
 </div>
 </section>
 </div>
@@ -2101,6 +2144,10 @@ document.addEventListener('DOMContentLoaded', function(){
 <!-- ══════════════════ TIMELINE ══════════════════ -->
 <div class="tab-panel" id="tab-timeline">
 <h2 class="section-header sh-blue">소주 100년 역사 타임라인</h2>
+<p class="lib-intro"><b>소주(燒酒)란?</b>  燒(소) = "불태우다/익히다" + 酒(주) = 술.
+  발효된 곡물을 솥에 넣고 불을 지펴 증류해 만들기 때문에 <b>"불로 익혀 만든 술"</b>이라는 뜻입니다.
+  1924년 최초의 한국 소주 브랜드 <b>진로</b>가 탄생한 이래 100년 역사를 자랑하며,
+  진로 소주는 <b>25년 연속 세계 판매 1위 증류주</b>로 기록됩니다(2025년 기준).</p>
 <div class="timeline">
 
 <div class="tl-era tl-era-1">
@@ -2185,8 +2232,10 @@ document.addEventListener('DOMContentLoaded', function(){
 <input data-f="q" type="search" placeholder="소주 이름, 제조사로 찾기" aria-label="소주 이름 또는 제조사로 찾기" autocomplete="off">
 </form>
 <div class="bh-bar">
+<b class="bh-lab" aria-hidden="true">종류</b>
 <div class="bh-chips" data-f="cat" role="group" aria-label="종류"></div>
 <span class="bh-sep" aria-hidden="true"></span>
+<b class="bh-lab" aria-hidden="true">지역</b>
 <div class="bh-chips" data-f="reg" role="group" aria-label="지역"></div>
 <label class="bh-sort"><span class="sr-only">정렬</span><select data-f="sort" id="bhRegionSort" autocomplete="off">
 <option value="pick">추천순</option><option value="new">최근 출시순</option><option value="low">도수 낮은순</option><option value="high">도수 높은순</option><option value="name">이름순</option>
@@ -8250,14 +8299,14 @@ document.addEventListener('DOMContentLoaded', function(){
 <button class="method-help-btn" id="methodHelpBtn" type="button">보관·음용 방법</button>
 </h2>
 <div class="method-grid method-grid-num">
-<div class="method-card mc-b mc-num"><span class="mc-badge">🍃 희석식</span><div class="mc-body"><b>정의</b>: <span class="bv-highlight-phrase"><b>타피오카·고구마 등</b></span>에서 뽑은 <span class="bv-highlight-phrase"><b>95도 이상</b></span> 주정(연속식 증류)을 물로 희석한 뒤 감미료·산도조절제를 넣어 맛을 맞춘 소주.<br/><b>원료/공정</b>: 주정 + 정제수 + 감미료(에리스리톨·자일리톨 등) 혼합 — 단식 증류 과정이 없어 곡물 풍미는 거의 남지 않음.<br/><b>도수</b>: 통상 15~25도(2026년 다수 브랜드 15.7도대로 표준화).<br/><b>대표</b>: 참이슬·처음처럼·새로·진로<br/><b>비유</b>: 주정 큐브를 물에 희석하는 레토르트 카레.</div></div>
-<div class="method-card mc-t mc-num"><span class="mc-badge">🍑 플레이버</span><div class="mc-body"><b>정의</b>: 희석식 소주(보통 12~13도로 추가 희석)에 과일 등 <span class="bv-highlight-phrase"><b>향료·향미액</b></span>을 첨가한 저도수 가향 소주.<br/><b>원료/공정</b>: 희석식 소주 베이스 + 과즙/향료 첨가 — 제조 공정 자체는 희석식과 동일, 향 첨가 단계만 추가.<br/><b>도수</b>: 통상 12~17도로 희석식보다 낮음.<br/><b>대표</b>: 자몽에이슬·순하리·새로 살구·좋은데이 컬러시리즈</div></div>
-<div class="method-card mc-d mc-num"><span class="mc-badge">🏺 증류식 · 전통</span><div class="mc-body"><b>정의</b>: <span class="bv-highlight-phrase"><b>쌀·보리 등 곡물을 발효</b></span>시킨 술덧을 <span class="bv-highlight-phrase"><b>단식 증류기(常压/감압)</b></span>로 한 번 증류해 곡물 본연의 향과 풍미를 살린 소주. 옛 안동소주·문배주 등 전통 제법의 직계.<br/><b>원료/공정</b>: 곡물(쌀·보리·옥수수 등) 발효 → 단식 증류 1~2회 → 숙성(일부는 오크통). 연속식 증류가 아니라 풍미 손실이 적음.<br/><b>도수</b>: 17~53도로 폭이 넓음(저도수 프리미엄형~고도수 전통형).<br/><b>대표</b>: 화요·일품진로·원소주·안동소주<br/><b>비유</b>: 재료부터 끓이는 정통 카레.</div></div>
+<div class="method-card mc-b mc-num"><span class="mc-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.600 4.3 5.5 7.3 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 10.8 8.400 7.8 12 3.5zM9.5 14.5a2.7 2.7 0 0 0 2.5 2.5"/></svg>희석식</span><div class="mc-body"><b>정의</b>: <span class="bv-highlight-phrase"><b>타피오카·고구마 등</b></span>에서 뽑은 <span class="bv-highlight-phrase"><b>95도 이상</b></span> 주정(연속식 증류)을 물로 희석한 뒤 감미료·산도조절제를 넣어 맛을 맞춘 소주.<br/><b>원료/공정</b>: 주정 + 정제수 + 감미료(에리스리톨·자일리톨 등) 혼합 — 단식 증류 과정이 없어 곡물 풍미는 거의 남지 않음.<br/><b>도수</b>: 통상 15~25도(2026년 다수 브랜드 15.7도대로 표준화).<br/><b>대표</b>: 참이슬·처음처럼·새로·진로<br/><b>비유</b>: 주정 큐브를 물에 희석하는 레토르트 카레.</div></div>
+<div class="method-card mc-t mc-num"><span class="mc-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="6.5"/><path d="M12 7.5c0-2 1.3-3.8 4-4 0 2.5-1.5 4-4 4zM12 7.5c-1.2 1.5-1.2 3 0 4.5"/></svg>플레이버</span><div class="mc-body"><b>정의</b>: 희석식 소주(보통 12~13도로 추가 희석)에 과일 등 <span class="bv-highlight-phrase"><b>향료·향미액</b></span>을 첨가한 저도수 가향 소주.<br/><b>원료/공정</b>: 희석식 소주 베이스 + 과즙/향료 첨가 — 제조 공정 자체는 희석식과 동일, 향 첨가 단계만 추가.<br/><b>도수</b>: 통상 12~17도로 희석식보다 낮음.<br/><b>대표</b>: 자몽에이슬·순하리·새로 살구·좋은데이 컬러시리즈</div></div>
+<div class="method-card mc-d mc-num"><span class="mc-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6M10 3.5v3.2c-3 1.3-4.5 3.7-4.5 6.8 0 3.5 1.8 6 3.5 7h6c1.7-1 3.5-3.5 3.5-7 0-3.100-1.5-5.5-4.5-6.8V3.5M5.8 12h12.400"/></svg>증류식 · 전통</span><div class="mc-body"><b>정의</b>: <span class="bv-highlight-phrase"><b>쌀·보리 등 곡물을 발효</b></span>시킨 술덧을 <span class="bv-highlight-phrase"><b>단식 증류기(常压/감압)</b></span>로 한 번 증류해 곡물 본연의 향과 풍미를 살린 소주. 옛 안동소주·문배주 등 전통 제법의 직계.<br/><b>원료/공정</b>: 곡물(쌀·보리·옥수수 등) 발효 → 단식 증류 1~2회 → 숙성(일부는 오크통). 연속식 증류가 아니라 풍미 손실이 적음.<br/><b>도수</b>: 17~53도로 폭이 넓음(저도수 프리미엄형~고도수 전통형).<br/><b>대표</b>: 화요·일품진로·원소주·안동소주<br/><b>비유</b>: 재료부터 끓이는 정통 카레.</div></div>
 </div>
 
 <div class="proc-flow-cols">
 <div class="proc-flow-col">
-<div class="proc-title"><span class="swatch sw-diluted"></span>🍃 희석식 소주 제조 공정</div>
+<div class="proc-title"><span class="swatch sw-diluted"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.600 4.3 5.5 7.3 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 10.8 8.400 7.8 12 3.5zM9.5 14.5a2.7 2.7 0 0 0 2.5 2.5"/></svg>희석식 소주 제조 공정</div>
 <div class="proc-flow flow-b">
 
 <div class="proc-step">
@@ -8306,7 +8355,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 </div>
 <div class="proc-flow-col">
-<div class="proc-title"><span class="swatch sw-distilled"></span>🏺 증류식(전통) 소주 제조 공정</div>
+<div class="proc-title"><span class="swatch sw-distilled"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6M10 3.5v3.2c-3 1.3-4.5 3.7-4.5 6.8 0 3.5 1.8 6 3.5 7h6c1.7-1 3.5-3.5 3.5-7 0-3.100-1.5-5.5-4.5-6.8V3.5M5.8 12h12.400"/></svg>증류식(전통) 소주 제조 공정</div>
 <div class="proc-flow flow-d">
 
 <div class="proc-step">
@@ -8355,21 +8404,21 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 </div>
 
-<div class="proc-title"><span class="swatch sw-distilled"></span>🏺 전통 증류기</div>
+<div class="proc-title"><span class="swatch sw-distilled"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6M10 3.5v3.2c-3 1.3-4.5 3.7-4.5 6.8 0 3.5 1.8 6 3.5 7h6c1.7-1 3.5-3.5 3.5-7 0-3.100-1.5-5.5-4.5-6.8V3.5M5.8 12h12.400"/></svg>전통 증류기</div>
 <div class="method-grid method-grid-stack">
 <div class="method-card mc-d"><div class="mc-head">소줏고리</div><div class="mc-body">옹기로 만든 재래식 증류기. 술덧을 끓이는 솥은 은·구리·주철 등 금속 소재, 증기를 모으는 상부 그릇은 옹기·유기를 사용. 몸체와 뚜껑 사이 틈새는 반죽한 밀가루로 밀봉해 증기가 새지 않게 함.</div></div>
 <div class="method-card mc-t"><div class="mc-head">제주 고소리</div><div class="mc-body">제주도의 질그릇 증류기. 시루본(진흙 반죽)으로 이음새를 밀봉하거나, 솥뚜껑을 뒤집어 냉각수를 채우는 방식으로 증기를 식혀 증류액을 받음.</div></div>
 <div class="method-card mc-gray"><div class="mc-head">소줏돌</div><div class="mc-body">소줏고리 이전에 쓰던 도구. 대나무관으로 증류액을 받아내는 방식. 제주도에 마지막 사용례가 유물로 남아 있음.</div></div>
 </div>
 
-<div class="proc-title"><span class="swatch sw-brand"></span>📖 용어 설명</div>
+<div class="proc-title"><span class="swatch sw-brand"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg>용어 설명</div>
 <div class="method-grid method-grid-stack">
 <div class="method-card mc-b"><div class="mc-head">주정(酒精)</div><div class="mc-body"><span class="bv-highlight-phrase"><b>타피오카·고구마 등</b></span> 전분질 원료를 발효한 뒤 연속식 증류로 뽑아낸 95도 이상의 고순도 에탄올. 희석식 소주의 기본 원료로, 물로 희석하고 감미료를 더해 완제품이 됩니다.</div></div>
 <div class="method-card mc-t"><div class="mc-head">누룩 · 입국(粒麴)</div><div class="mc-body">곡물에 누룩곰팡이를 배양해 만든 당화·발효제. 전통 누룩은 자연 균으로 빚고, 입국은 흑국균·황국균 등을 순수 배양해 곡물에 접종한 개량형. 증류식 소주 발효의 핵심 재료입니다.</div></div>
 <div class="method-card mc-d"><div class="mc-head">상압증류 · 감압증류</div><div class="mc-body"><span class="bv-highlight-phrase"><b>상압증류</b></span>는 일반 기압(85~95°C)에서 끓여 곡물 향이 진하고 도수가 높게 나오는 방식. <span class="bv-highlight-phrase"><b>감압증류</b></span>는 압력을 낮춰 약 40~50도의 낮은 온도에서 증류해 향이 부드럽고 깔끔한 원액을 얻는 방식으로, 프리미엄 증류식 소주 일부 라인에서 채택합니다. "감압증류는 일본식이라 비전통"이라는 통념과 달리, 감압증류 자체가 1973년 일본 후쿠오카 시라하나 주조(현 키타야)가 처음 개발한 현대 기법 — 일본에서도 원래는 상압증류가 전통이었고, 감압증류 도입 이후에야 일본 소주(소츄) 붐이 일었습니다.</div></div>
 </div>
 
-<div class="proc-title"><span class="swatch sw-red"></span>🔍 알아두면 좋은 사실</div>
+<div class="proc-title"><span class="swatch sw-red"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>알아두면 좋은 사실</div>
 <div class="method-grid method-grid-stack">
 <div class="method-card mc-a"><div class="mc-head">증류 횟수별 전통 명칭</div><div class="mc-body">1회 증류는 노주(露酒)·홍로(紅露), 2회 증류는 환소주 또는 감홍로(甘紅露, ⚠️브랜드 "감홍로"와는 별개의 일반 용어), 3회 증류는 삼중소주(三重燒酒)로 불렀습니다.</div></div>
 <div class="method-card mc-gray"><div class="mc-head">라벨의 "증류식 소주" 표기</div><div class="mc-body"><span class="bv-highlight-phrase"><b>2013년 주세율 통일</b></span>을 이유로 희석식·증류식 라벨 구분 의무가 폐지돼, 희석식 소주 라벨에서는 '희석식' 문구가 대부분 사라졌다. 증류식 업체들은 지금도 '증류식 소주'를 자체 표기 중. 일부 증류식 소주는 주정을 섞기도 하니, 원재료명의 주정 포함 여부로 구분 가능.</div></div>
@@ -8394,6 +8443,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 <div class="method-modal-overlay" id="brandInfoOverlay" role="dialog" aria-modal="true" aria-labelledby="brandInfoTitle">
 <div class="method-modal brandinfo-modal">
+<span class="bi-grab" id="brandInfoGrab" aria-hidden="true"></span>
 <button class="method-modal-close" id="brandInfoClose" type="button" aria-label="닫기">✕</button>
 <div class="brandinfo-layout">
 <div class="brandinfo-photo-wrap" id="brandInfoPhotoWrap"></div>
@@ -8408,6 +8458,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 <div class="footer">
   <div class="footer-info">
+    <button type="button" class="fb-foot" id="feedbackFoot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>정보 제보하기</button>
     <span>소주도감<i class="footer-divider"></i>26.12 Edition</span>
     <span><b>출처</b><i class="footer-divider"></i>나무위키·위키백과·한국경제매거진·브랜딩리드·각사 보도자료 종합</span>
     <span>© GooSle 2026 소주도감</span>
@@ -8525,10 +8576,7 @@ function revealOnView(selector, addClass, threshold, stagger) {
   els.forEach(function (el) { io.observe(el); });
   return io;
 }
-var regionStatsPlayed = false;
 function playRegionStats() {
-  if (regionStatsPlayed) return;
-  regionStatsPlayed = true;
   var companies = new Set(rgBrands().map(function (b) { return b.co; })).size;
   var brands = rgBrands().length;
   tickNumber(document.getElementById('regionStatCompanies'), 0, companies, 900);
@@ -8539,10 +8587,43 @@ var TAB_LABELS = {
   companies: '제조사 현황', method: '제조 방법', news: '소주 라운지'
 };
 var LIB_TABS = ['timeline', 'companies', 'method']; // 상단 "소주 백과" 메뉴 하나에 묶인 하위 탭
+// 화면을 떠날 때 지금 보이던 등장 효과를 끝난 것으로 표시(아직 안 나온 것은 그대로 두어 처음 볼 때 나옴)
+var FX_IN = '.bv-fade-in, .fx-brush, .rise, .kr-count, .bh-hero-txt > *, .news-grid > *, .bx-plot, .bx-opts .bx-btn, .rv-card, .rv-bar span, .rv-bar em, .bv-highlight-phrase.play';
+function fxDone(root) {
+  if (root) root.querySelectorAll(FX_IN).forEach(function (el) { if (el.getClientRects().length) el.classList.add('fx-done'); });
+}
+// 넘치는 칩 줄에서 고른 칩이 가운데 보이게(세로 스크롤은 건드리지 않음)
+function chipIntoView(chip) {
+  var row = chip && chip.parentNode;
+  if (row && row.scrollWidth > row.clientWidth) row.scrollLeft += chip.getBoundingClientRect().left + chip.offsetWidth / 2 - row.getBoundingClientRect().left - row.clientWidth / 2;
+}
+// 고른 자리 표시(메뉴 밑줄·칩 바탕 ::before)가 이전 자리에서 미끄러져 옴 — 누르기 직전 자리를 기억했다가 새 자리와 견줌
+(function () {
+  var GROUP = '.gnav-links, .lib-tabs, .rv-pick, .mx-row, .bh-chips', ON = '.tab-btn.active, [aria-selected="true"], [aria-pressed="true"]';
+  var still = matchMedia('(prefers-reduced-motion: reduce)'), from = null;
+  function spot(group) {
+    var el = group.querySelector(ON);
+    if (!el) return null;
+    var a = el.getBoundingClientRect(), b = group.getBoundingClientRect();
+    return { el: el, w: a.width, x: a.left - b.left + group.scrollLeft + a.width / 2, y: a.top - b.top + a.height / 2 };
+  }
+  document.addEventListener('click', function (e) { var g = e.target.closest(GROUP); from = g && { group: g, spot: spot(g) }; }, true);
+  document.addEventListener('click', function () {
+    var a = from && from.spot, z = a && spot(from.group);
+    from = null;
+    if (!z || a.el === z.el || !a.w || !z.w || still.matches) return;
+    var w = a.w / z.w;
+    function at(n, sx) { return 'translate(' + (a.x - z.x) * n + 'px,' + (a.y - z.y) * n + 'px) scaleX(' + sx + ')'; }
+    z.el.animate([{ transform: at(1, w) }, { transform: at(.45, (1 + w) * .6), offset: .4 }, { transform: at(-.04, .98), offset: .76 }, { transform: 'none' }],
+      { duration: 420, easing: 'ease-out', pseudoElement: '::before' });
+  });
+  document.addEventListener('touchstart', function () {}, { passive: true }); // 아이폰 사파리는 터치 리스너가 있어야 :active가 켜짐
+})();
 function showTab(id, push) {
   if (id === 'quickindex') id = 'browse';
   var cur = history.state || {};
   var sameTab = cur.tab === id && !cur.region; // 지역 상세 → 지도는 다른 화면이라 push
+  fxDone(document.querySelector('.tab-panel.active'));
   document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
   var panel = document.getElementById('tab-' + id);
   if (panel) panel.classList.add('active');
@@ -8550,7 +8631,6 @@ function showTab(id, push) {
   document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === id || (inLib && b.dataset.tab === 'timeline')); });
   var libTabs = document.getElementById('libTabs');
   libTabs.hidden = !inLib;
-  document.getElementById('libIntro').hidden = id !== 'timeline'; // "100년 역사" 소개라 타임라인에만
   libTabs.querySelectorAll('.lib-tab').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === id ? 'true' : 'false'); });
   if (push === false || sameTab) history.replaceState({ tab: id }, '', location.pathname);
   else history.pushState({ tab: id }, '', location.pathname);
@@ -8580,6 +8660,7 @@ function showRegion(id, push) {
   var state = { tab: 'region', region: id };
   if (push === false || (history.state || {}).region === id) history.replaceState(state, '', location.pathname);
   else history.pushState(state, '', location.pathname);
+  fxDone(document.getElementById('tab-region'));
   document.querySelectorAll('.region-detail').forEach(function (el) {
     el.classList.remove('active');
     Array.prototype.forEach.call(el.children, function (child) { child.classList.remove('bv-fade-in'); });
@@ -8596,11 +8677,16 @@ function showRegion(id, push) {
   if (window.regionFinder) { if (id === 'all') window.regionFinder.showAll(); else window.regionFinder.setRegion(id); }
   if (push !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+var regionMapPlayed = false;
 function showRegionMap() {
+  fxDone(document.querySelector('.region-detail.active'));
+  fxDone(document.getElementById('bhRegion'));
   document.querySelectorAll('.region-detail').forEach(function (el) { el.classList.remove('active'); });
   document.getElementById('tab-region').classList.remove('bh-in-region');
   if (window.regionFinder) window.regionFinder.setRegion('all');
   setRegionIntroVisible(true);
+  if (regionMapPlayed) return;
+  regionMapPlayed = true;
   playRegionStats();
   if (window.rvPlay) window.rvPlay();
   var textEls = [document.getElementById('regionTitle'), document.getElementById('regionStats')];
@@ -8614,15 +8700,6 @@ function showRegionMap() {
     riseTargets.push([labelEls[idx], i]);
     i++;
   });
-  // 카드마다 쓰고 바로 읽는(강제 리플로우) 패턴을 3단계로 나눠 배칭 — 쓰기 → 리플로우 1회 → 쓰기.
-  // 애니메이션 재시작 트릭이라 엘리먼트별로 개별 측정할 필요 없이 전체 리플로우 1번이면 충분.
-  riseTargets.forEach(function (t) {
-    var el = t[0];
-    if (!el) return;
-    el.classList.remove('rise');
-    el.style.animationDelay = '';
-  });
-  void document.body.offsetHeight;
   riseTargets.forEach(function (t) {
     var el = t[0], idx = t[1];
     if (!el) return;
@@ -8734,9 +8811,10 @@ var REGIONS = [
     box.querySelectorAll('.rv-pick button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
     rvPlay();
   });
-  // 등장 효과 다시 재생: 목록을 잠깐 숨겼다 보이면 CSS 애니메이션이 처음부터 + 큰 숫자 0부터 올라감
+  // 카드·순위를 바꾸면 등장 효과 다시 재생: 목록을 잠깐 숨겼다 보이면 CSS 애니메이션이 처음부터 + 큰 숫자 0부터 올라감
   var rvList = box.querySelector('.rv-list');
   function rvPlay() {
+    rvList.querySelectorAll('.fx-done').forEach(function (el) { el.classList.remove('fx-done'); });
     rvList.hidden = true; void rvList.offsetWidth; rvList.hidden = false;
     data.forEach(function (d) {
       var big = box.querySelector('.rv-card[data-r="' + d.id + '"] .rv-big');
@@ -8778,15 +8856,27 @@ var REGIONS = [
   });
 })();
 revealList('#tab-timeline .tl-event', 'bv-fade-in');
+// 뉴스 날짜: 원본(2026.12.23)은 자동 갱신이 쓰는 형식이라 두고 화면에서만 오늘·어제·12월 21일로(한국 시각)
+(function () {
+  function kst(ms) { return new Date(ms + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '.'); }
+  var today = kst(Date.now()), yesterday = kst(Date.now() - 864e5);
+  document.querySelectorAll('.bv-news-date').forEach(function (el) {
+    var d = el.textContent.trim(), m = /^\d{4}\.(\d\d)\.(\d\d)$/.exec(d);
+    if (!m) return;
+    el.title = d;
+    el.classList.toggle('today', d === today);
+    el.textContent = d === today ? '오늘' : d === yesterday ? '어제' : +m[1] + '월 ' + +m[2] + '일';
+  });
+})();
 revealList('#tab-news .bv-news-item', 'bv-fade-in', 0.06);
 revealList('#tab-method .method-card:not(.method-modal-overlay *), #tab-method .proc-step', 'bv-fade-in'); // 도움말 팝업 안 카드는 팝업 자체 등장으로 충분
-// 붓질 제목: 섹션 제목이 화면에 들어올 때마다(탭을 다시 열면 다시) 먹이 스며들듯 드러남
+// 붓질 제목: 섹션 제목이 처음 화면에 들어올 때 먹이 스며들듯 드러남
 (function () {
   if (!('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.remove('fx-wait'); e.target.classList.add('fx-brush'); }
-      else if (!e.target.offsetParent) { e.target.classList.remove('fx-brush'); e.target.classList.add('fx-wait'); } // 숨은 탭으로 가면 다음에 다시
+      if (!e.isIntersecting) return;
+      e.target.classList.remove('fx-wait'); e.target.classList.add('fx-brush'); io.unobserve(e.target);
     });
   }, { threshold: 0.6 });
   document.querySelectorAll('.bv-section-head h2, .bv-module h2, .section-header, .rx-title').forEach(function (h) { h.classList.add('fx-wait'); io.observe(h); });
@@ -8828,21 +8918,33 @@ revealOnView('.bv-highlight-phrase', 'play', 0.6);
   var st = { reg: '', era: '' }, list = box.querySelector('.mx-list');
   function render() {
     var m = all.filter(function (x) { return (!st.reg || x.reg === st.reg) && (!st.era || x.era === st.era); });
-    list.innerHTML = '<p class="mx-n"><b>' + m.length + '</b>곳 · 창업 순</p>' + (m.length ? '<div class="mx-grid">' + m.map(function (x) {
+    var html = m.map(function (x) {
       var yr = escHtml(x.year).replace(/\((.*?)\)/, '<small>$1</small>');
       return '<article class="mx-card"><div class="mx-year">' + yr + '</div><span class="mx-reg">' + escHtml(x.region) + '</span>' +
         '<div class="mx-name">' + escHtml(x.name) + '</div><div class="mx-brands">' + escHtml(x.brands) + '</div>' +
         (x.thumbs.length ? '<div class="mx-thumbs">' + x.thumbs.map(function (n) { return '<button type="button" data-name="' + escHtml(n) + '" aria-label="' + escHtml(n) + ' 보기"><img src="' + escHtml(photo[n]) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' : '') +
         (x.note ? '<div class="mx-note">' + escHtml(x.note) + '</div>' : '') + '</article>';
-    }).join('') + '</div>' : '<p class="qx-empty">이 조건에 맞는 제조사가 없어요.</p>');
-    revealList('#tab-companies .mx-card', 'bv-fade-in', 0.06);
+    });
+    list.innerHTML = '<p class="mx-n"><b>' + m.length + '</b>곳 · 창업 순</p>' + (m.length ? '<div class="mx-grid"></div><div class="bh-more"><button type="button"></button></div>' : '<p class="qx-empty">이 조건에 맞는 제조사가 없어요.</p>');
+    if (!m.length) return;
+    var grid = list.querySelector('.mx-grid'), more = list.querySelector('.bh-more'), shown = 0;
+    // 이미 보이는 카드는 두고 새 카드만 덧붙임(다시 그리면 사진이 깜빡임)
+    function add(n) {
+      grid.insertAdjacentHTML('beforeend', html.slice(shown, shown + n).join(''));
+      revealList('#tab-companies .mx-card:nth-child(n+' + (shown + 1) + ')', 'bv-fade-in', 0.06);
+      shown += n;
+      more.hidden = shown >= m.length;
+      more.firstChild.textContent = '더 보기 (' + (m.length - shown) + ')';
+    }
+    more.firstChild.addEventListener('click', function () { add(24); });
+    add(12);
   }
   box.addEventListener('click', function (e) {
     var c = e.target.closest('.bx-chip');
     if (c) {
       var row = c.parentNode;
       row.querySelectorAll('.bx-chip').forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
-      st[row.dataset.k] = c.dataset.v; render(); return;
+      st[row.dataset.k] = c.dataset.v; chipIntoView(c); render(); return;
     }
     var b = e.target.closest('.mx-thumbs button');
     if (b && window.openBrandInfo) window.openBrandInfo(b.dataset.name);
@@ -8887,14 +8989,16 @@ revealOnView('.bv-highlight-phrase', 'play', 0.6);
 <script>
 (function(){
   var endpoint = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXtvClh29CsT59PdaVaw-2Pj5rEuur9jNqrtqM0yksEF2Sf4IlKpr/exec'; // feedback-gas 웹앱 /exec 주소
-  var fab = document.getElementById('feedbackFab');
+  var fab = document.getElementById('feedbackFab'), foot = document.getElementById('feedbackFoot'); // 넓은 화면은 떠 있는 버튼, 휴대폰은 푸터 버튼
   var panel = document.getElementById('feedbackPanel');
   var form = document.getElementById('feedbackForm');
   var msg = document.getElementById('feedbackMsg');
-  fab.addEventListener('click', function(){
+  function toggle(){
     panel.classList.toggle('open');
     msg.textContent = '';
-  });
+  }
+  fab.addEventListener('click', toggle);
+  foot.addEventListener('click', toggle);
   var awayTimer;
   window.addEventListener('scroll', function(){
     if (panel.classList.contains('open') || document.activeElement === fab) return;
@@ -8904,7 +9008,7 @@ revealOnView('.bv-highlight-phrase', 'play', 0.6);
   }, { passive: true });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') panel.classList.remove('open'); });
   document.addEventListener('click', function(e){
-    if (panel.classList.contains('open') && !panel.contains(e.target) && !fab.contains(e.target)) panel.classList.remove('open');
+    if (panel.classList.contains('open') && !panel.contains(e.target) && !fab.contains(e.target) && !foot.contains(e.target)) panel.classList.remove('open');
   });
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -8996,7 +9100,7 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
   }
 
 
-  // 사진이 여러 장이면 photoWrapEl 안에서만 이미지를 바꿔치기 — wrap 자체는 매번 다시 그려지므로
+  // 사진이 여러 장이면 가로로 이어 붙여(.bi-track) 밀거나 번호를 눌러 넘김 — wrap 안은 매번 다시 그려지므로
   // 위임(delegation)으로 한 번만 등록해두고 현재 브랜드의 photos 배열은 open()이 갱신
   var currentPhotos = [];
   photoWrapEl.addEventListener('click', function (e) {
@@ -9004,14 +9108,14 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
     if (!btn) return;
     var i = Number(btn.getAttribute('data-i'));
     var photo = currentPhotos[i];
-    var imgEl = photoWrapEl.querySelector('.brandinfo-photo');
-    if (!photo || !imgEl) return;
-    imgEl.src = photo.src;
-    imgEl.alt = photo.alt;
-    photoWrapEl.querySelectorAll('.brandinfo-photo-pager button').forEach(function (b) {
-      b.classList.toggle('active', b === btn);
-    });
+    var track = photoWrapEl.querySelector('.bi-track');
+    if (photo && track) track.scrollTo({ left: track.clientWidth * i, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
+  // 손으로 밀어 넘겨도 번호(휴대폰은 점)가 따라감 — scroll은 버블링되지 않아 capture로 받음
+  photoWrapEl.addEventListener('scroll', function (e) {
+    var i = Math.round(e.target.scrollLeft / e.target.clientWidth);
+    photoWrapEl.querySelectorAll('.brandinfo-photo-pager button').forEach(function (b, k) { b.classList.toggle('active', k === i); });
+  }, true);
 
   function open(brand, name) {
     if (!descByName) buildIndex();
@@ -9035,22 +9139,24 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
 
     function sec(label, html) { return '<div class="bi-sec"><div class="bi-lbl">' + label + '</div><div class="bi-txt">' + html + '</div></div>'; }
     var rows = '';
-    if (info && info.ety) rows += sec('🔤 이름 유래', info.ety);
+    if (info && info.ety) rows += sec('<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg>이름 유래', info.ety);
     var kwText = kwEl ? kwEl.textContent.trim() : '';
     var detHtml = (info && info.det) || (kwText ? escHtml(kwText) : '');
-    if (detHtml) rows += sec('📜 상세 연혁', detHtml);
-    if (info && info.ing) rows += sec('🌾 원재료', info.ing);
+    if (detHtml) rows += sec('<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>상세 연혁', detHtml);
+    if (info && info.ing) rows += sec('<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M12 13c-3.5 0-5-2-5-4.5 3.5 0 5 2 5 4.5zM12 13c3.5 0 5-2 5-4.5-3.5 0-5 2-5 4.5zM12 18c-3.5 0-5-2-5-4.5 3.5 0 5 2 5 4.5zM12 18c3.5 0 5-2 5-4.5-3.5 0-5 2-5 4.5zM12 9c-1.8-1.8-1.8-4 0-6 1.8 2 1.8 4.2 0 6z"/></svg>원재료', info.ing);
     actsEl.innerHTML = info && info.href ? '<a class="bx-btn bx-btn-pri" href="' + escHtml(info.href) + '" target="_blank" rel="noopener">상세 페이지 →</a>' : '';
 
     currentPhotos = (info && info.photos) || [];
     if (!currentPhotos.length) {
       photoWrapEl.innerHTML = '<div class="brandinfo-photo-ph">이미지 준비중</div>';
     } else {
-      var imgHtml = '<img class="brandinfo-photo" src="' + escHtml(currentPhotos[0].src) + '" alt="' + escHtml(currentPhotos[0].alt || name) + '">';
+      var imgHtml = '<div class="bi-track">' + currentPhotos.map(function (p, i) {
+        return '<div class="bi-slide"><img class="brandinfo-photo" src="' + escHtml(p.src) + '" alt="' + escHtml(p.alt || name) + '"' + (i ? ' loading="lazy"' : '') + '></div>';
+      }).join('') + '</div>';
       var pagerHtml = '';
       if (currentPhotos.length > 1) {
         pagerHtml = '<div class="brandinfo-photo-pager">' + currentPhotos.map(function (_, i) {
-          return '<button type="button" class="bv-update-page' + (i === 0 ? ' active' : '') + '" data-i="' + i + '">' + (i + 1) + '</button>';
+          return '<button type="button" class="bv-update-page' + (i === 0 ? ' active' : '') + '" data-i="' + i + '" aria-label="사진 ' + (i + 1) + '">' + (i + 1) + '</button>';
         }).join('') + '</div>';
       }
       photoWrapEl.innerHTML = imgHtml + pagerHtml;
@@ -9060,6 +9166,7 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
     metaEl.innerHTML = meta;
     bodyEl.innerHTML = rows;
     lastFocus = document.activeElement;
+    overlay.querySelector('.brandinfo-modal').classList.remove('dragging');
     overlay.classList.add('open');
     setModalInert(overlay, true);
     pushModalState();
@@ -9083,6 +9190,20 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
   };
   function requestClose() { if (overlay.classList.contains('open')) requestModalClose(close); }
   closeBtn.addEventListener('click', requestClose);
+  // 휴대폰: 위쪽 손잡이를 아래로 90px 넘게 끌면 닫힘
+  (function () {
+    var grab = document.getElementById('brandInfoGrab'), sheet = grab.parentNode, y0 = null;
+    grab.addEventListener('pointerdown', function (e) { e.preventDefault(); y0 = e.clientY; grab.setPointerCapture(e.pointerId); sheet.classList.add('dragging'); });
+    grab.addEventListener('pointermove', function (e) { if (y0 !== null) sheet.style.transform = 'translateY(' + Math.max(0, e.clientY - y0) + 'px)'; });
+    function drop(e) {
+      if (y0 === null) return;
+      var far = e.type === 'pointerup' && e.clientY - y0 > 90;
+      y0 = null; sheet.style.transform = '';
+      if (far) requestClose();
+    }
+    grab.addEventListener('pointerup', drop);
+    grab.addEventListener('pointercancel', drop);
+  })();
   overlay.addEventListener('click', function (e) { if (e.target === overlay) requestClose(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') requestClose(); });
   window.addEventListener('popstate', close);
@@ -9223,6 +9344,7 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
         if (o !== b) el.classList.add('no');
         $('bxQuizQ').textContent = b.ety;
         $('bxQuizScore').textContent = score + ' / ' + tries;
+        $('bxQuizTally').hidden = false;
         reveal.disabled = false;
         reveal.innerHTML = photoHtml(b, escHtml(b.name) + '<br>자세히 보기');
         reveal.setAttribute('aria-label', b.name + ' 자세히 보기');
@@ -9273,12 +9395,17 @@ document.addEventListener('DOMContentLoaded', function () {
   brands.forEach(function (b) { byName[b.name] = b; });
   function openB(n) { if (window.openBrandInfo) window.openBrandInfo(n); }
 
-  // 추천순: 기존 빠른 찾기 탭의 회사 순서·회사 안 브랜드 순서 그대로(거기 없는 브랜드는 뒤로)
+  // 추천순: 회사 안 순서는 빠른 찾기 탭 그대로(거기 없는 브랜드는 뒤로), 회사끼리는 고르게 섞음 —
+  // 회사 안 순번 ÷ 그 회사 브랜드 수로 줄 세우면 브랜드가 많은 회사부터 번갈아 나오고 한 회사가 몰리지 않음
   var rank = {};
   document.querySelectorAll('#tab-quickindex .idx-brand-name').forEach(function (el, i) { var n = el.textContent.trim(); if (!(n in rank)) rank[n] = i; });
   var num = function (v, d) { return isNaN(v) ? d : v; };
+  var coBrands = {};
+  brands.slice().sort(function (a, b) { return num(rank[a.name], 1e6 + a.i) - num(rank[b.name], 1e6 + b.i); })
+    .forEach(function (b, i) { b.pickNo = i; (coBrands[b.co] || (coBrands[b.co] = [])).push(b); });
+  Object.keys(coBrands).forEach(function (co) { coBrands[co].forEach(function (b, i, all) { b.pick = (i + .5) / all.length; }); });
   var SORT = {
-    pick: function (a, b) { return num(rank[a.name], 1e6 + a.i) - num(rank[b.name], 1e6 + b.i); },
+    pick: function (a, b) { return a.pick - b.pick || a.pickNo - b.pickNo; },
     new: function (a, b) { return num(b.yearNum, -1) - num(a.yearNum, -1); },
     low: function (a, b) { return num(a.abv, 999) - num(b.abv, 999); },
     high: function (a, b) { return num(b.abv, -1) - num(a.abv, -1); },
@@ -9307,7 +9434,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var c = cols();
       if (c !== lastCols) { lastCols = c; lastKey = ''; render(true); } // 칸 수가 바뀌면 다시 그리므로 등장 효과도 다시
     }).observe(grid);
-    function press(key, v) { var box = $(key); if (box) box.querySelectorAll('.bh-chip').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === v ? 'true' : 'false'); }); }
+    function press(key, v) { var box = $(key); if (box) box.querySelectorAll('.bh-chip').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === v ? 'true' : 'false'); if (x.dataset.v === v) chipIntoView(x); }); }
     function chips(key, list) {
       var box = $(key);
       if (!box) return;

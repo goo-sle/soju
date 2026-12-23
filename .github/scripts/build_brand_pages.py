@@ -93,8 +93,91 @@ def link_names(text):
     return re.sub(r'<div class="rgH-name">(.*?)</div>', sub, text)
 
 
-def section(title, body):
-    return '<section><h2>%s</h2>%s</section>\n' % (title, body) if body else ''
+# 섹션 제목 아이콘(24px 선) — index.html 브랜드 팝업과 같은 그림
+ICON = {
+    'name': '<path d="M4 7V5h16v2M12 5v14M9 19h6"/>',
+    'history': '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
+    'grain': '<path d="M12 21V9M12 13c-3.5 0-5-2-5-4.5 3.5 0 5 2 5 4.5zM12 13c3.5 0 5-2 5-4.5-3.5 0-5 2-5 4.5zM12 18c-3.5 0-5-2-5-4.5 3.5 0 5 2 5 4.5zM12 18c3.5 0 5-2 5-4.5-3.5 0-5 2-5 4.5zM12 9c-1.8-1.8-1.8-4 0-6 1.8 2 1.8 4.2 0 6z"/>',
+    'abv': '<path d="M4 4v16h16M8 8l4 4 3-2 5 6"/>',
+    'change': '<path d="M4 6l6 6 3-3 7 8M20 12v5h-5"/>',
+    'special': '<path d="M12 3.5l2.3 6.2 6.2 2.3-6.2 2.3L12 20.5l-2.3-6.2L3.5 12l6.2-2.3z"/>',
+    'company': '<path d="M4 20V10l5 3v-3l5 3V5h5v15zM8 16.5h2M13 16.5h2"/>',
+    'region': '<path d="M12 21c4.5-4.5 6.5-7.7 6.5-11a6.5 6.5 0 0 0-13 0c0 3.3 2 6.5 6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+}
+
+
+def section(icon, title, body):
+    svg = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % ICON[icon]
+    return '<section><h2>%s%s</h2>%s</section>\n' % (svg, title, body) if body else ''
+
+
+def abv_points(b):
+    # 변경 이력에서 (연도 소수, 날짜 글자, 도수)를 뽑음. 3번 이상이고 마지막 값이 지금 도수와 같을 때만 —
+    # 글을 잘못 읽었거나 이력이 덜 채워진 브랜드는 그래프를 그리지 않음
+    pts = []
+    for when, what in re.findall(r'tl-event-when">(.*?)</div>.*?tl-event-what">(.*?)</div>', b['chg'], re.DOTALL):
+        when, what = strip_tags(when), strip_tags(what)
+        y = re.match(r'(\d{4})(?:\.(\d\d))?', when)
+        m = re.search(r'도 → (\d+(?:\.\d+)?)도', what) or re.search(r'(?<![·\d.])(\d+(?:\.\d+)?)도', what)
+        if y and m:
+            pts.append((int(y.group(1)) + (int(y.group(2) or 1) - 1) / 12, when, float(m.group(1))))
+    now = re.fullmatch(r'(\d+(?:\.\d+)?)도', b['abv'])
+    ok = len(pts) >= 3 and now and pts[-1][2] == float(now.group(1)) and pts == sorted(pts, key=lambda p: p[0])
+    return pts if ok else []
+
+
+def abv_svg(pts, width, cls, end):
+    # 다음 변경까지 같은 도수라 계단선. end = 오른쪽 끝 연도(소수)
+    height, left, right, top, bottom = 230, 34, 46, 26, 28
+    x0, x1 = int(pts[0][0]), int(end) + 1
+    lo, hi = int(min(p[2] for p in pts)) - 1, int(max(p[2] for p in pts)) + 1
+    def x(v): return left + (v - x0) / (x1 - x0) * (width - left - right)
+    def y(v): return top + (hi - v) / (hi - lo) * (height - top - bottom)
+    out = ''
+    tick = 1 if hi - lo <= 4 else 2
+    for v in range((lo + tick - 1) // tick * tick, hi + 1, tick):
+        out += '<line class="g" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/><text x="%d" y="%.1f" text-anchor="end">%d도</text>' % (left, width - right, y(v), y(v), left - 8, y(v) + 4, v)
+    step = 1 if x1 - x0 <= 6 else 2 if x1 - x0 <= 10 else 5 if width > 500 or x1 - x0 <= 20 else 10
+    for v in range((x0 + step - 1) // step * step, x1, step):
+        out += '<text x="%.1f" y="%d" text-anchor="middle">%d</text>' % (x(v), height - 6, v)
+    d = 'M%.1f %.1f' % (x(pts[0][0]), y(pts[0][2])) + ''.join('H%.1fV%.1f' % (x(p[0]), y(p[2])) for p in pts[1:]) + 'H%.1f' % x(end)
+    out += '<path class="a" d="%sV%.1fH%.1fZ"/><path class="l" d="%s"/>' % (d, y(lo), x(pts[0][0]), d)
+    for t, when, v in pts:
+        out += '<g class="p" tabindex="0" data-t="%s · %g도"><circle class="hit" cx="%.1f" cy="%.1f" r="13"/><circle cx="%.1f" cy="%.1f" r="4.5"/></g>' % (html.escape(when), v, x(t), y(v), x(t), y(v))
+    out += '<text class="v" x="%.1f" y="%.1f">%g도</text><text class="v" x="%.1f" y="%.1f">%g도</text>' % (x(pts[0][0]), y(pts[0][2]) - 11, pts[0][2], x(end) + 7, y(pts[-1][2]) + 5, pts[-1][2])
+    label = '%s %g도에서 %s %g도까지의 도수 변화. 값은 아래 변경 이력에 있음' % (pts[0][1], pts[0][2], pts[-1][1], pts[-1][2])
+    return '<svg class="%s" viewBox="0 0 %d %d" role="img" aria-label="%s">%s</svg>' % (cls, width, height, html.escape(label), out)
+
+
+def abv_chart(b, edition):
+    pts = abv_points(b)
+    if not pts:
+        return ''
+    yy, mm = edition.split('.')  # 오늘 날짜로 그리면 매일 페이지가 바뀌므로 에디션(연.월) 기준
+    end = max(2000 + int(yy) + int(mm) / 12 - .02, pts[-1][0] + .1)
+    years = int(end) - int(pts[0][0])
+    # 좁은 화면용을 따로 그림 — 하나를 줄이면 글자가 같이 작아짐
+    return ('<p class="abv-s">%d년 동안 <b>%g도 → %g도</b></p><div class="abv-b">%s%s<div class="tip" hidden></div></div>'
+            % (years, pts[0][2], pts[-1][2], abv_svg(pts, 672, 'w', end), abv_svg(pts, 320, 'n', end))) + ABV_JS
+
+
+ABV_JS = '''<script>
+(function () {
+  var box = document.querySelector('.abv-b'), tip = box.querySelector('.tip');
+  function show(e) {
+    var p = e.target.closest('.p');
+    tip.hidden = !p;
+    if (!p) return;
+    var r = p.lastElementChild.getBoundingClientRect(), o = box.getBoundingClientRect();
+    tip.textContent = p.dataset.t;
+    var half = tip.offsetWidth / 2;
+    tip.style.left = Math.min(o.width - half, Math.max(half, r.left + r.width / 2 - o.left)) + 'px';
+    tip.style.top = r.top - o.top - 8 + 'px';
+  }
+  ['pointerover', 'focusin', 'click'].forEach(function (t) { box.addEventListener(t, show); });
+  box.addEventListener('pointerleave', function () { tip.hidden = true; });
+})();
+</script>'''
 
 
 def josa(word, with_final, without_final):
@@ -116,9 +199,9 @@ def lead(b):
     s = '%s %s %s %s 지역의 %s' % (josa(b['name'], '은', '는'), josa(b['company'], '이', '가'),
                                 '%s 출시한' % when if when else '만드는', b['region'].replace(' · ', '·'), kind)
     abv = b['abv'].replace('(추정)', '').strip()
-    s += '로, 도수는 %s임.' % abv if abv else '임.'
+    s += '로, 도수는 %s입니다.' % abv if abv else '입니다.'
     if b['disc'] or '단종' in b['cat']:
-        s += ' 지금은 단종된 제품임.'
+        s += ' 지금은 단종된 제품입니다.'
     return s
 
 
@@ -206,25 +289,31 @@ def render(b, siblings, edition, neighbors=()):
 body{{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",'Noto Sans KR',sans-serif;line-height:1.7}}
 main{{max-width:760px;margin:0 auto;padding:8px 16px 64px}}
 /* index.html .gnav와 같은 상단 메뉴 — 검색으로 바로 들어온 방문자도 같은 사이트로 인식하게 */
-.gnav{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:16px 20px;margin-bottom:20px;border-bottom:1px solid var(--line)}}
-.gnav-brand{{font-family:"Hahmlet","Pretendard Variable",serif;font-weight:700;font-size:24px;letter-spacing:-.01em;color:var(--brand);text-decoration:none;white-space:nowrap}} @media (max-width:640px){{.gnav-brand{{font-size:21px}}}}
-.gnav-links{{display:flex;flex-wrap:wrap;gap:6px 22px}} .gnav-links a{{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;padding:4px 2px}} @media (hover:hover){{.gnav-links a:hover{{color:var(--brand)}}}}
-@media (max-width:640px){{.gnav{{padding:14px 16px}} .gnav-links{{width:100%;justify-content:space-between;gap:4px 8px}} .gnav-links a{{font-size:13px}}}}
+.gnav{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px 20px;padding:16px 20px;margin-bottom:20px;border-bottom:1px solid var(--line)}}
+.gnav-brand{{justify-self:start;font-family:"Hahmlet","Pretendard Variable",serif;font-weight:700;font-size:24px;letter-spacing:-.01em;color:var(--brand);text-decoration:none;white-space:nowrap}} @media (max-width:640px){{.gnav-brand{{font-size:21px}}}}
+.gnav-links{{display:flex;flex-wrap:wrap;gap:6px 22px}} .gnav-links a{{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;padding:11px 2px;margin:-7px 0}} @media (hover:hover){{.gnav-links a:hover{{color:var(--brand)}}}}
+@media (max-width:640px){{.gnav{{padding:16px 10px;grid-template-columns:1fr}} .gnav-links{{justify-content:space-between;gap:4px 8px}} .gnav-links a{{font-size:13px}}}}
 h1,h2{{font-family:"Hahmlet","Pretendard Variable",serif}}
 h1{{text-wrap:balance;font-size:clamp(26px,5vw,36px);font-weight:300;color:var(--brand);margin:0 0 4px;letter-spacing:-.02em}}
 .kw{{color:var(--muted);margin:0 0 20px}}
-.lead{{margin:0 0 20px;font-size:16px}}
+.lead{{margin:16px 0;font-size:16px}}
 .top{{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:24px}}
 .photo{{width:200px;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#fff;border:1px solid var(--line)}}
 .more{{display:flex;flex-wrap:wrap;gap:12px;margin:-8px 0 24px}} .more figure{{margin:0;width:110px}}
 /* .det 안 라인업·한정판 사진 — 가로든 세로든 높이 280px 안에서 원래 비율 그대로, 가운데 정렬 */
 .det-img{{display:block;width:auto;height:auto;max-width:100%;max-height:280px;margin:14px auto 0;border-radius:8px;background:#fff}}
 .more img{{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#fff}} .more figcaption{{font-size:12px;line-height:1.4;word-break:keep-all;color:var(--muted);margin-top:4px}}
-.tags{{flex:1;min-width:220px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}}
+.side{{flex:1 1 320px;min-width:0}} .side section{{margin:0}} .tags{{display:flex;flex-wrap:wrap;gap:6px}}
 .tag{{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;font-weight:600}}
 .tag .dot{{width:8px;height:8px;border-radius:50%;background:var(--{cat_cls},var(--muted))}}
 section{{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:14px}}
 h2{{font-size:17px;font-weight:500;margin:0 0 8px}}
+.ic{{width:1.25em;height:1.25em;margin-right:3px;vertical-align:-.26em;fill:none;stroke:var(--brand);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}}
+.abv-s{{margin:0 0 8px;color:var(--muted);font-size:14px}} .abv-s b{{color:var(--ink)}} .abv-b{{position:relative}} .abv-b svg{{display:block;width:100%;overflow:visible}} .abv-b .n{{display:none}}
+@media (max-width:640px){{.abv-b .w{{display:none}} .abv-b .n{{display:block}}}}
+.abv-b text{{font-size:12px;fill:var(--muted)}} .abv-b .v{{font-size:15px;font-weight:700;fill:var(--ink)}} .abv-b .g{{stroke:var(--line)}} .abv-b .l{{fill:none;stroke:var(--brand);stroke-width:2;stroke-linejoin:round}} .abv-b .a{{fill:var(--brand);opacity:.09}}
+.abv-b .p{{outline:none}} .abv-b circle{{fill:var(--brand);stroke:#fff;stroke-width:2}} .abv-b .hit{{fill:transparent;stroke:none}} .abv-b .p:is(:hover,:focus-visible) circle:last-child{{r:6.5px}}
+.tip{{position:absolute;transform:translate(-50%,-100%);padding:5px 10px;border-radius:8px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none}}
 .tl-event{{display:flex;gap:12px;padding:2px 0}} .tl-event-when{{flex:none;width:72px;font-weight:700;color:var(--muted)}}
 ul{{margin:0;padding-left:18px}} a{{color:var(--brand-2)}}
 /* index.html과 같은 소주병 커서(기본·링크) */
@@ -251,8 +340,9 @@ html{{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAmCAYAAAA1
 <main>
 <h1>{name}</h1>
 <p class="kw">{kw}</p>
-<div class="top">{photo}<div class="tags">{facts}</div></div>{more}
+<div class="top">{photo}<div class="side"><div class="tags">{facts}</div>
 <p class="lead">{lead}</p>
+{ety}</div></div>{more}
 {sections}
 </main>
 <footer class="footer"><span>소주도감<i></i>{edition} Edition</span><span><b>출처</b><i></i>나무위키·위키백과·한국경제매거진·브랜딩리드·각사 보도자료 종합</span><span>© GooSle 2026 소주도감</span></footer>
@@ -261,10 +351,10 @@ html{{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAmCAYAAAA1
 '''.format(title=e(title), url=url, desc=e(desc), breadcrumb=breadcrumb, cat_cls=b['cat_cls'],
            name=e(b['name']), kw=e(b['kw']), photo=photo, more=more, og_image=og_image, facts=facts_html,
            lead=e(lead(b)),
-           sections=section('🔤 이름 유래', b['ety']) + section('📜 상세 연혁', b['det']) + section('🌾 원재료', b['ing']) +
-           section('🔄 변경 이력', b['chg']) + section('✨ 스페셜 에디션', b['spec']) +
-           section('🏭 %s의 다른 소주' % e(b['company']), sib) +
-           section('📍 %s 지역의 다른 소주' % e(b['region'].replace(' · ', '·')), near), edition=edition)
+           ety=section('name', '이름 유래', b['ety']), sections=section('history', '상세 연혁', b['det']) + section('grain', '원재료', b['ing']) +
+           section('abv', '도수 변화', abv_chart(b, edition)) + section('change', '변경 이력', b['chg']) + section('special', '스페셜 에디션', b['spec']) +
+           section('company', '%s의 다른 소주' % e(b['company']), sib) +
+           section('region', '%s 지역의 다른 소주' % e(b['region'].replace(' · ', '·')), near), edition=edition)
 
 
 def update_sitemap(changed, all_slugs, today):
