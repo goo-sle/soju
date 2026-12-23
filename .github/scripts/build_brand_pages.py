@@ -218,7 +218,8 @@ ABV_JS = '''<script>
     tip.style.top = r.top - o.top - 8 + 'px';
   }
   ['pointerover', 'focusin', 'click'].forEach(function (t) { box.addEventListener(t, show); });
-  box.addEventListener('pointerleave', function () { tip.hidden = true; });
+  // 터치는 손을 뗄 때도 pointerleave가 와서 말풍선이 껐다 켜지며 깜빡임 → 마우스일 때만 숨김
+  box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') tip.hidden = true; });
 })();
 </script>'''
 
@@ -361,7 +362,7 @@ h2{{font-size:17px;font-weight:500;margin:0 0 8px}}
 .abv-s{{margin:0 0 8px;color:var(--muted);font-size:14px}} .abv-s b{{color:var(--ink)}} .abv-b{{position:relative}} .abv-b svg{{display:block;width:100%;overflow:visible}} .abv-b .n{{display:none}}
 @media (max-width:640px){{.abv-b .w{{display:none}} .abv-b .n{{display:block}}}}
 .abv-b text{{font-size:12px;fill:var(--muted)}} .abv-b .v{{font-size:15px;font-weight:700;fill:var(--ink)}} .abv-b .g{{stroke:var(--line)}} .abv-b .l{{fill:none;stroke:var(--brand);stroke-width:2;stroke-linejoin:round}} .abv-b .a{{fill:var(--brand);opacity:.09}}
-.abv-b .p{{outline:none}} .abv-b circle{{fill:var(--brand);stroke:#fff;stroke-width:2}} .abv-b .hit{{fill:transparent;stroke:none}} .abv-b .p:is(:hover,:focus-visible) circle:last-child{{r:6.5px}}
+.abv-b .p{{outline:none;-webkit-tap-highlight-color:transparent}} .abv-b circle{{fill:var(--brand);stroke:#fff;stroke-width:2}} .abv-b .hit{{fill:transparent;stroke:none}} .abv-b .p:is(:hover,:focus-visible) circle:last-child{{r:6.5px}}
 .tip{{position:absolute;transform:translate(-50%,-100%);padding:5px 10px;border-radius:8px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none}}
 .tl-event{{display:flex;gap:12px;padding:2px 0}} .tl-event-when{{flex:none;width:72px;font-weight:700;color:var(--muted)}}
 ul{{margin:0;padding-left:18px}} a{{color:var(--brand-2)}}
