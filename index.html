@@ -346,6 +346,20 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .bx-pt.dim { opacity: .12; }
 .bx-axis { position: relative; height: 26px; font-size: 12px; color: var(--ink-muted); }
 .bx-axis span { position: absolute; top: 6px; transform: translateX(-50%); white-space: nowrap; }
+/* 터치 화면: 점(4px)은 손가락으로 못 고르므로 도수 줄을 고르고, 그 도수의 소주를 그래프 아래에 보여 줌 */
+.bx-pick, .bx-band { display: none; }
+@media (hover: none), (max-width: 640px) {
+  .bx-plot { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+  .bx-pt { pointer-events: none; }
+  .bx-band { display: block; position: absolute; top: 0; bottom: 0; width: 18px; margin-left: -9px; border-radius: 9px 9px 0 0; background: color-mix(in srgb, var(--brand) 14%, transparent); }
+  .bx-pick { display: block; margin-top: 12px; }
+  .bx-pick-head { display: flex; align-items: center; justify-content: space-between; }
+  .bx-pick-head button { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--brand); font: inherit; font-size: 20px; line-height: 1; }
+  .bx-pick-head button:disabled { opacity: .35; }
+  .bx-pick-head b { font-size: 20px; color: var(--brand); } .bx-pick-head span { margin-left: 6px; color: var(--ink-muted); }
+  .bx-pick-list { display: flex; gap: 8px; margin: 12px -18px 0; padding: 0 18px 4px; overflow-x: auto; scrollbar-width: none; }
+  .bx-pick-list .qx-tile { flex: 0 0 104px; }
+}
 .bx-tip {
   position: fixed; z-index: 900; pointer-events: none; display: none; gap: 10px; align-items: center; max-width: 260px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px 8px 8px;
@@ -1439,6 +1453,10 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="bx-legend" id="bxSpecLegend"></div>
 <div class="bx-plot" id="bxSpecPlot"></div>
 <div class="bx-axis" id="bxSpecAxis" aria-hidden="true"></div>
+<div class="bx-pick" id="bxPick">
+<div class="bx-pick-head"><button type="button" id="bxPickPrev" aria-label="더 낮은 도수">‹</button><div id="bxPickTitle" aria-live="polite"></div><button type="button" id="bxPickNext" aria-label="더 높은 도수">›</button></div>
+<div class="bx-pick-list" id="bxPickList"></div>
+</div>
 </section>
 </div>
 <!-- ══════════════════ 빠른 찾기 인덱스 ══════════════════ -->
@@ -9259,6 +9277,7 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
       off[k] = !off[k];
       btn.setAttribute('aria-pressed', off[k] ? 'false' : 'true');
       plot.querySelectorAll('.bx-pt').forEach(function (d) { d.classList.toggle('dim', !!off[d.dataset.cat]); });
+      pick(picked);
     });
     $('bxSpecLegend').appendChild(btn);
   });
@@ -9272,6 +9291,36 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
     tip.style.top = Math.max(8, r.top - 90) + 'px';
   }
   function hideTip() { tip.style.display = 'none'; }
+  // 터치 화면용 도수 고르기(PC는 점에 마우스를 올리므로 CSS로 숨김)
+  var touch = matchMedia('(hover: none), (max-width: 640px)');
+  var picked = 16 - MIN, shown = null, groups = {}; // 가장 많이 마시는 16도 줄부터
+  function inCol(k) { return (groups[k] || []).filter(function (b) { return !off[b.cat]; }); }
+  function cols() { return Object.keys(groups).map(Number).filter(function (k) { return inCol(k).length; }).sort(function (a, b) { return a - b; }); }
+  function pick(k) {
+    if (!touch.matches) return;
+    var ks = cols(), band = plot.querySelector('.bx-band');
+    if (ks.length) k = ks.reduce(function (a, b) { return Math.abs(b - k) < Math.abs(a - k) ? b : a; }); // 빈 줄이면 가장 가까운 줄
+    var list = ks.length ? inCol(k) : [], i = ks.indexOf(k), key = k + JSON.stringify(off);
+    if (ks.length) picked = k;
+    if (band) { band.hidden = !ks.length; band.style.left = (picked + .5) * plot.clientWidth / (MAX - MIN + 1) + 'px'; }
+    if (key === shown) return;
+    shown = key;
+    $('bxPickTitle').innerHTML = ks.length ? '<b>' + (k + MIN) + '도' + (k + MIN === MAX ? ' 이상' : '') + '</b><span>' + list.length + '종</span>' : '<span>위에서 종류를 골라 주세요</span>';
+    $('bxPickPrev').disabled = i < 1;
+    $('bxPickNext').disabled = i < 0 || i === ks.length - 1;
+    $('bxPickList').innerHTML = list.map(function (b) { return qxTile(b, b.abv + '도', escHtml(b.name), b.cat); }).join('');
+    $('bxPickList').scrollLeft = 0;
+  }
+  function stepCol(n) { var ks = cols(); pick(ks[ks.indexOf(picked) + n]); }
+  function pickAt(e) { var r = plot.getBoundingClientRect(); pick(Math.floor((e.clientX - r.left) / r.width * (MAX - MIN + 1))); }
+  $('bxPickPrev').addEventListener('click', function () { stepCol(-1); });
+  $('bxPickNext').addEventListener('click', function () { stepCol(1); });
+  $('bxPickList').addEventListener('click', function (e) { var t = e.target.closest('.qx-tile'); if (t) open(t.dataset); });
+  var dragX = null;
+  plot.addEventListener('pointerdown', function (e) { if (touch.matches) { dragX = e.clientX; e.preventDefault(); } });
+  plot.addEventListener('pointermove', function (e) { if (dragX !== null && Math.abs(e.clientX - dragX) > 6) { dragX = Infinity; pickAt(e); } });
+  ['pointerup', 'pointercancel'].forEach(function (t) { window.addEventListener(t, function () { dragX = null; }); });
+  plot.addEventListener('click', function (e) { if (touch.matches) pickAt(e); });
   var lastW = 0;
   function renderSpec() {
     var W = plot.clientWidth;
@@ -9283,19 +9332,21 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
     var D = Math.max(4, Math.min(8, Math.floor(colW) - 1)), G = 1;
     var perRow = Math.max(1, Math.floor(colW / (D + G)));
     function x(a) { return (Math.min(a, MAX) - MIN) * colW; }
-    var groups = {}, maxRows = 0;
+    var maxRows = 0;
+    groups = {};
     specData.forEach(function (b) {
       var k = Math.round(Math.min(b.abv, MAX) - MIN);
       (groups[k] = groups[k] || []).push(b);
     });
     Object.keys(groups).forEach(function (k) { maxRows = Math.max(maxRows, Math.ceil(groups[k].length / perRow)); });
-    plot.style.height = Math.max(160, maxRows * (D + G) + 44) + 'px';
+    plot.style.height = Math.max(160, maxRows * (D + G) + (touch.matches ? 8 : 44)) + 'px'; // PC는 말풍선 자리
     Object.keys(groups).forEach(function (k) {
       groups[k].forEach(function (b, i) {
         var d = document.createElement('button');
         d.type = 'button';
         d.className = 'bx-pt bx-c-' + b.cat + (off[b.cat] ? ' dim' : '');
         d.dataset.cat = b.cat;
+        if (touch.matches) { d.tabIndex = -1; d.setAttribute('aria-hidden', 'true'); } // 아래 목록이 대신함
         d.setAttribute('aria-label', b.name + ' ' + b.abv + '도');
         d.style.width = d.style.height = D + 'px';
         d.style.left = (k * colW + (i % perRow) * (D + G)) + 'px';
@@ -9312,6 +9363,8 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
     for (var a = 10; a <= MAX; a += step) {
       axis.insertAdjacentHTML('beforeend', '<span style="left:' + (x(a) + colW / 2) + 'px">' + (a === MAX ? '60+' : a) + '도</span>');
     }
+    plot.insertAdjacentHTML('afterbegin', '<i class="bx-band"></i>');
+    pick(picked);
   }
   if (window.ResizeObserver) new ResizeObserver(renderSpec).observe(plot);
   else { renderSpec(); window.addEventListener('resize', renderSpec); }
