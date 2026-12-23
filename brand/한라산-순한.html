@@ -34,23 +34,28 @@ main{max-width:760px;margin:0 auto;padding:8px 16px 64px}
 .gnav-brand{justify-self:start;font-family:"Hahmlet","Pretendard Variable",serif;font-weight:700;font-size:24px;letter-spacing:-.01em;color:var(--brand);text-decoration:none;white-space:nowrap} @media (max-width:640px){.gnav-brand{font-size:21px}}
 .gnav-links{display:flex;flex-wrap:wrap;gap:6px 22px} .gnav-links a{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;padding:11px 2px;margin:-7px 0} @media (hover:hover){.gnav-links a:hover{color:var(--brand)}}
 .nav-ic{display:none}
-@media screen and (max-width:640px){.gnav{padding:16px 10px;grid-template-columns:1fr} .gnav-links{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)} .gnav-links a{display:flex;flex-direction:column;align-items:center;gap:5px;margin:0;padding:5px 0 4px;font-size:12px;line-height:1.3} .nav-ic{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round} body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}}
+@media screen and (max-width:640px){.gnav{padding:16px 10px;grid-template-columns:1fr} .gnav-links{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)} .gnav-links a{display:flex;flex-direction:column;align-items:center;gap:5px;margin:0;padding:5px 0 4px;font-size:12px;line-height:1.3} .nav-ic{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round} }
 h1,h2{font-family:"Hahmlet","Pretendard Variable",serif}
 h1{text-wrap:balance;font-size:clamp(26px,5vw,36px);font-weight:300;color:var(--brand);margin:0 0 4px;letter-spacing:-.02em}
 .kw{color:var(--muted);margin:0 0 20px}
 .lead{margin:16px 0;font-size:16px}
-.top{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:24px}
-.photo{width:200px;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#fff;border:1px solid var(--line)}
+/* 사진과 이름 유래 칸의 아래 끝을 맞춤: 짧은 쪽이 늘어남(사진은 자르지 않고 흰 바탕만) */
+.top{display:flex;gap:20px;align-items:stretch;flex-wrap:wrap;margin-bottom:24px}
+.photo{width:200px;aspect-ratio:3/4;object-fit:contain;border-radius:14px;background:#fff;border:1px solid var(--line)}
 .more{display:flex;flex-wrap:wrap;gap:12px;margin:-8px 0 24px} .more figure{margin:0;width:110px}
 /* .det 안 라인업·한정판 사진 — 가로든 세로든 높이 280px 안에서 원래 비율 그대로, 가운데 정렬 */
 .det-img{display:block;width:auto;height:auto;max-width:100%;max-height:280px;margin:14px auto 0;border-radius:8px;background:#fff}
 .more img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#fff} .more figcaption{font-size:12px;line-height:1.4;word-break:keep-all;color:var(--muted);margin-top:4px}
-.side{flex:1 1 320px;min-width:0} .side section{margin:0} .tags{display:flex;flex-wrap:wrap;gap:6px}
+.side{flex:1 1 320px;min-width:0;display:flex;flex-direction:column} .side section{margin:0;flex:1} .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
 .tag .dot{width:8px;height:8px;border-radius:50%;background:var(--cat-diluted,var(--muted))}
 section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:14px}
 h2{font-size:17px;font-weight:500;margin:0 0 8px}
 .ic{width:1.25em;height:1.25em;margin-right:3px;vertical-align:-.26em;fill:none;stroke:var(--brand);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hs{position:relative;height:210px;margin-top:12px;border-radius:12px;overflow:hidden;background:linear-gradient(#fff,#EEF2F7);--m:56px} .hs.many{--m:46px} .hs img{position:absolute;inset:0;width:100%;height:100%}
+.hs b{position:absolute;left:clamp(var(--m)/2,var(--x),100% - var(--m)/2);top:calc(12px + var(--r)*50px);transform:translateX(-50%);min-width:var(--m);height:var(--m);padding:0 4px;border-radius:999px;background:#ffd873;display:grid;place-items:center;font-size:14px;line-height:1;white-space:nowrap;animation:moon 1s cubic-bezier(.16,1,.3,1) backwards} .hs.many b{font-size:12px}
+.hs i{position:absolute;top:calc(12px + var(--r)*50px + var(--m));bottom:0;border-left:1px dashed color-mix(in srgb,var(--ink) 45%,transparent)} .hx{position:relative;height:24px;font-size:12px;color:var(--muted)} .hx span{position:absolute;top:3px;transform:translateX(-50%)}
+@keyframes moon{from{opacity:0;transform:translate(-50%,40px)}} @media (prefers-reduced-motion:reduce){.hs b{animation:none}}
 .abv-s{margin:0 0 8px;color:var(--muted);font-size:14px} .abv-s b{color:var(--ink)} .abv-b{position:relative} .abv-b svg{display:block;width:100%;overflow:visible} .abv-b .n{display:none}
 @media (max-width:640px){.abv-b .w{display:none} .abv-b .n{display:block}}
 .abv-b text{font-size:12px;fill:var(--muted)} .abv-b .v{font-size:15px;font-weight:700;fill:var(--ink)} .abv-b .g{stroke:var(--line)} .abv-b .l{fill:none;stroke:var(--brand);stroke-width:2;stroke-linejoin:round} .abv-b .a{fill:var(--brand);opacity:.09}
@@ -70,7 +75,9 @@ html{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAmCAYAAAA1M
 .all{margin-top:12px} .all summary{cursor:pointer;font-weight:700;color:var(--brand-2);font-size:14px;margin-bottom:10px}
 @media (max-width:640px){.tiles{grid-template-columns:repeat(3,1fr);gap:8px} .photo{width:100%;max-width:240px}}
 /* 메인과 같은 푸터 */
-.footer{max-width:760px;margin:0 auto;padding:12px 16px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.footer{position:relative;overflow:hidden;margin:32px 0 0;padding:34px 16px 30px;color:var(--ink);background:linear-gradient(transparent,#EEF2F7);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center} .footer span{position:relative}
+.fa{position:absolute;inset:0;overflow:hidden} .fa img{position:absolute;left:0;bottom:-6.6%;width:max(100%,640px);height:152%;max-width:none;opacity:.3} .footer .fa i{position:absolute;left:78%;top:22px;width:44px;height:44px;margin:0;border-radius:50%;background:#ffd873;opacity:.8}
+@media (max-width:640px){.footer{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))} .fa{bottom:calc(66px + env(safe-area-inset-bottom,0px))} .footer .fa i{left:84%;top:14px;width:34px;height:34px}}
 .footer i{display:inline-block;width:1px;height:10px;background:var(--line);margin:0 8px;vertical-align:middle}
 </style>
 </head>
@@ -86,6 +93,7 @@ html{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAmCAYAAAA1M
 <p class="lead">한라산 순한은 한라산소주가 2023년에 출시한 제주도 지역의 희석식 소주로, 도수는 16도입니다.</p>
 <section><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg>이름 유래</h2><b>한라산</b> 브랜드명 + <b>"순하다"</b>를 결합해 저도수 라인을 직관적으로 표기. 2019년 출시된 "한라산17"(17도)을 4년 만에 대체한 후속 라인.</section>
 </div></div>
+<section><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-9 4 6 3-4 5 7zM17 7.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>현재 도수</h2><div class="hs"><img src="hills.svg" alt=""><i style="left:20.54%;--r:0"></i><b style="--x:20.54%;--r:0">16도</b></div><div class="hx" aria-hidden="true"><span style="left:9.82%">10도</span><span style="left:27.68%">20도</span><span style="left:45.54%">30도</span><span style="left:63.39%">40도</span><span style="left:81.25%">50도</span></div></section>
 <section><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>상세 연혁</h2>무가당 제로 슈거. 2023년 5월 한라산17(17도)을 단종하고 도수를 낮춰 출시. 한라산21과 함께 운영되는 현 2종 체제의 저도수 버전.</section>
 <section><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M12 13c-3.5 0-5-2-5-4.5 3.5 0 5 2 5 4.5zM12 13c3.5 0 5-2 5-4.5-3.5 0-5 2-5 4.5zM12 18c-3.5 0-5-2-5-4.5 3.5 0 5 2 5 4.5zM12 18c3.5 0 5-2 5-4.5-3.5 0-5 2-5 4.5zM12 9c-1.8-1.8-1.8-4 0-6 1.8 2 1.8 4.2 0 6z"/></svg>원재료</h2>토마틴, L-아스파라진, 보리증류식소주원액, 효소처리스테비아, 주정, 정제수</section>
 <section><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6 3-3 7 8M20 12v5h-5"/></svg>변경 이력</h2><div class="tl-event"><div class="tl-event-when">2019.06</div><div class="tl-event-what">17도 '한라산17'(투명병)로 출시</div></div>
@@ -94,6 +102,6 @@ html{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAmCAYAAAA1M
 <section><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.5-4.5 6.5-7.7 6.5-11a6.5 6.5 0 0 0-13 0c0 3.3 2 6.5 6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>제주도 지역의 다른 소주</h2><div class="tiles"><a class="tile" href="제주올레소주-곱들락"><span class="ph"><img src="../report/images/brands/jeju-olle-gopdeullak.jpg" alt="" loading="lazy"></span><span class="nm">제주올레소주 곱들락</span><span class="sub">18도 · 2014</span></a><a class="tile" href="제주올레소주-산도롱"><span class="ph"><img src="../report/images/brands/jeju-olle-sandorong.jpg" alt="" loading="lazy"></span><span class="nm">제주올레소주 산도롱</span><span class="sub">20.1도 · 2014</span></a><a class="tile" href="푸른밤"><span class="ph"><img src="../report/images/brands/pureunbam.jpg" alt="" loading="lazy"></span><span class="nm">푸른밤</span><span class="sub">16.9도 · 2017.09</span></a><a class="tile" href="푸른밤-지픈밤"><span class="ph"><img src="../report/images/brands/pureunbam-jippeun.jpg" alt="" loading="lazy"></span><span class="nm">푸른밤 지픈밤</span><span class="sub">20도 · 2019.10</span></a><a class="tile" href="찰랑"><span class="ph"><img src="../report/images/brands/chalang.jpg" alt="" loading="lazy"></span><span class="nm">찰랑</span><span class="sub">15도 · 2026.09</span></a><a class="tile" href="고소리술-29도"><span class="ph"><img src="../report/images/brands/gosori-29.jpg" alt="" loading="lazy"></span><span class="nm">고소리술 29도</span><span class="sub">29도 · 1995(추정)</span></a><a class="tile" href="고소리술-40도"><span class="ph"><img src="../report/images/brands/gosori-40.jpg" alt="" loading="lazy"></span><span class="nm">고소리술 40도</span><span class="sub">40도 · 1995(추정)</span></a><a class="tile" href="신례명주"><span class="ph"><img src="../report/images/brands/sinrye-myeongju.jpg" alt="" loading="lazy"></span><span class="nm">신례명주</span><span class="sub">50도 · 2016.08(추정)</span></a><a class="tile" href="미상25"><span class="ph"><img src="../report/images/brands/misang25.jpg" alt="" loading="lazy"></span><span class="nm">미상25</span><span class="sub">25도 · 2020.10(추정)</span></a><a class="tile" href="성산포소주"><span class="ph"><img src="../report/images/brands/seongsanpo-25.jpg" alt="" loading="lazy"></span><span class="nm">성산포소주</span><span class="sub">25도 · 2018.12(추정)</span></a><a class="tile" href="키위술"><span class="ph"><img src="../report/images/brands/jeju-kiwisul-40.jpg" alt="" loading="lazy"></span><span class="nm">키위술</span><span class="sub">23·40도 · 2018.12(추정)</span></a></div></section>
 
 </main>
-<footer class="footer"><span>소주도감<i></i>26.12 Edition</span><span><b>출처</b><i></i>나무위키·위키백과·한국경제매거진·브랜딩리드·각사 보도자료 종합</span><span>© GooSle 2026 소주도감</span></footer>
+<footer class="footer"><div class="fa" aria-hidden="true"><img src="hills.svg" alt="" loading="lazy"><i></i></div><span>소주도감<i></i>26.12 Edition</span><span><b>출처</b><i></i>나무위키·위키백과·한국경제매거진·브랜딩리드·각사 보도자료 종합</span><span>© GooSle 2026 소주도감</span></footer>
 </body>
 </html>

@@ -10,6 +10,7 @@ index.html 브랜드 데이터를 고친 뒤 실행: python .github/scripts/buil
 import collections
 import datetime
 import html
+import math
 import os
 import re
 
@@ -98,6 +99,7 @@ ICON = {
     'name': '<path d="M4 7V5h16v2M12 5v14M9 19h6"/>',
     'history': '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
     'grain': '<path d="M12 21V9M12 13c-3.5 0-5-2-5-4.5 3.5 0 5 2 5 4.5zM12 13c3.5 0 5-2 5-4.5-3.5 0-5 2-5 4.5zM12 18c-3.5 0-5-2-5-4.5 3.5 0 5 2 5 4.5zM12 18c3.5 0 5-2 5-4.5-3.5 0-5 2-5 4.5zM12 9c-1.8-1.8-1.8-4 0-6 1.8 2 1.8 4.2 0 6z"/>',
+    'hills': '<path d="M3 19l6-9 4 6 3-4 5 7zM17 7.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>',
     'abv': '<path d="M4 4v16h16M8 8l4 4 3-2 5 6"/>',
     'change': '<path d="M4 6l6 6 3-3 7 8M20 12v5h-5"/>',
     'special': '<path d="M12 3.5l2.3 6.2 6.2 2.3-6.2 2.3L12 20.5l-2.3-6.2L3.5 12l6.2-2.3z"/>',
@@ -109,6 +111,47 @@ ICON = {
 def section(icon, title, body):
     svg = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % ICON[icon]
     return '<section><h2>%s%s</h2>%s</section>\n' % (svg, title, body) if body else ''
+
+
+def abv_values(b):
+    # '25·40도' → [25, 40], '54.1~58.6도' → [54.1](범위는 첫 값), 숫자가 없으면 []
+    return [float(v) for v in re.findall(r'\d+(?:\.\d+)?', b['abv'].split('~')[0])]
+
+
+def hills_svg(brands):
+    # 판매 중인 소주의 도수 분포(5~60도)를 분류별 산 능선으로 — 현재 도수 칸·푸터·404가 같이 쓰는 그림 하나.
+    # 산 높이는 분류마다 따로 맞춘 것이라 서로 비교하는 값이 아님
+    out = defs = ''
+    for cls, color, height in (('cat-distilled', '#A3B9E0', 190), ('cat-flavor', '#6288CC', 95), ('cat-diluted', '#22408C', 130)):
+        vals = [max(5, min(60, round(v))) for b in brands if b['cat_cls'] == cls and not b['disc'] for v in abv_values(b)]
+        ys = [sum(math.exp(-((4.5 + i * .25 - v) / 1.15) ** 2 / 2) for v in vals) for i in range(225)]
+        top = max(ys) or 1
+        defs += '<linearGradient id="%s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s" stop-opacity=".35"/></linearGradient>' % (cls, color, color)
+        out += '<path fill="url(#%s)" d="M0 300%sV300Z"/>' % (cls, ''.join('L%.1f %.1f' % (i / 224 * 1000, 288 - y / top * height) for i, y in enumerate(ys)))
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" preserveAspectRatio="none"><defs>%s</defs>%s</svg>\n' % (defs, out)
+
+
+def abv_now(b):
+    # 능선 위 지금 도수 자리에 달. 도수가 여럿이면 하나씩, 가까워서 겹치면 아랫줄로. 범위는 가운데에 긴 달 하나
+    vals = abv_values(b)
+    if not vals:
+        return ''
+    if '~' in b['abv']:
+        ends = [float(v) for v in re.findall(r'\d+(?:\.\d+)?', b['abv'])]
+        moons = [(sum(ends) / len(ends), re.sub(r'\s*\(.*', '', b['abv']), 0)]
+    else:
+        moons, rows = [], []
+        for v in sorted(set(vals)):
+            pos = min(v, 60)
+            row = next((i for i, last in enumerate(rows) if pos - last >= 10), len(rows))
+            rows[row:row + 1] = [pos]
+            moons.append((pos, '%g도' % v, row))
+    def left(v): return '%.2f%%' % ((max(5, min(60, v)) - 4.5) / 56 * 100)
+    many = ' many' if len(moons) > 1 else ''
+    return ('<div class="hs%s"><img src="hills.svg" alt="">%s</div><div class="hx" aria-hidden="true">%s</div>' % (
+        many,
+        ''.join('<i style="left:%s;--r:%d"></i>' % (left(v), r) for v, _, r in moons) + ''.join('<b style="--x:%s;--r:%d">%s</b>' % (left(v), r, html.escape(t)) for v, t, r in moons),
+        ''.join('<span style="left:%s">%d도</span>' % (left(v), v) for v in (10, 20, 30, 40, 50))))
 
 
 def abv_points(b):
@@ -293,23 +336,28 @@ main{{max-width:760px;margin:0 auto;padding:8px 16px 64px}}
 .gnav-brand{{justify-self:start;font-family:"Hahmlet","Pretendard Variable",serif;font-weight:700;font-size:24px;letter-spacing:-.01em;color:var(--brand);text-decoration:none;white-space:nowrap}} @media (max-width:640px){{.gnav-brand{{font-size:21px}}}}
 .gnav-links{{display:flex;flex-wrap:wrap;gap:6px 22px}} .gnav-links a{{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;padding:11px 2px;margin:-7px 0}} @media (hover:hover){{.gnav-links a:hover{{color:var(--brand)}}}}
 .nav-ic{{display:none}}
-@media screen and (max-width:640px){{.gnav{{padding:16px 10px;grid-template-columns:1fr}} .gnav-links{{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)}} .gnav-links a{{display:flex;flex-direction:column;align-items:center;gap:5px;margin:0;padding:5px 0 4px;font-size:12px;line-height:1.3}} .nav-ic{{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}} body{{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}}}}
+@media screen and (max-width:640px){{.gnav{{padding:16px 10px;grid-template-columns:1fr}} .gnav-links{{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)}} .gnav-links a{{display:flex;flex-direction:column;align-items:center;gap:5px;margin:0;padding:5px 0 4px;font-size:12px;line-height:1.3}} .nav-ic{{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}} }}
 h1,h2{{font-family:"Hahmlet","Pretendard Variable",serif}}
 h1{{text-wrap:balance;font-size:clamp(26px,5vw,36px);font-weight:300;color:var(--brand);margin:0 0 4px;letter-spacing:-.02em}}
 .kw{{color:var(--muted);margin:0 0 20px}}
 .lead{{margin:16px 0;font-size:16px}}
-.top{{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:24px}}
-.photo{{width:200px;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#fff;border:1px solid var(--line)}}
+/* 사진과 이름 유래 칸의 아래 끝을 맞춤: 짧은 쪽이 늘어남(사진은 자르지 않고 흰 바탕만) */
+.top{{display:flex;gap:20px;align-items:stretch;flex-wrap:wrap;margin-bottom:24px}}
+.photo{{width:200px;aspect-ratio:3/4;object-fit:contain;border-radius:14px;background:#fff;border:1px solid var(--line)}}
 .more{{display:flex;flex-wrap:wrap;gap:12px;margin:-8px 0 24px}} .more figure{{margin:0;width:110px}}
 /* .det 안 라인업·한정판 사진 — 가로든 세로든 높이 280px 안에서 원래 비율 그대로, 가운데 정렬 */
 .det-img{{display:block;width:auto;height:auto;max-width:100%;max-height:280px;margin:14px auto 0;border-radius:8px;background:#fff}}
 .more img{{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#fff}} .more figcaption{{font-size:12px;line-height:1.4;word-break:keep-all;color:var(--muted);margin-top:4px}}
-.side{{flex:1 1 320px;min-width:0}} .side section{{margin:0}} .tags{{display:flex;flex-wrap:wrap;gap:6px}}
+.side{{flex:1 1 320px;min-width:0;display:flex;flex-direction:column}} .side section{{margin:0;flex:1}} .tags{{display:flex;flex-wrap:wrap;gap:6px}}
 .tag{{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;font-weight:600}}
 .tag .dot{{width:8px;height:8px;border-radius:50%;background:var(--{cat_cls},var(--muted))}}
 section{{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:14px}}
 h2{{font-size:17px;font-weight:500;margin:0 0 8px}}
 .ic{{width:1.25em;height:1.25em;margin-right:3px;vertical-align:-.26em;fill:none;stroke:var(--brand);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}}
+.hs{{position:relative;height:210px;margin-top:12px;border-radius:12px;overflow:hidden;background:linear-gradient(#fff,#EEF2F7);--m:56px}} .hs.many{{--m:46px}} .hs img{{position:absolute;inset:0;width:100%;height:100%}}
+.hs b{{position:absolute;left:clamp(var(--m)/2,var(--x),100% - var(--m)/2);top:calc(12px + var(--r)*50px);transform:translateX(-50%);min-width:var(--m);height:var(--m);padding:0 4px;border-radius:999px;background:#ffd873;display:grid;place-items:center;font-size:14px;line-height:1;white-space:nowrap;animation:moon 1s cubic-bezier(.16,1,.3,1) backwards}} .hs.many b{{font-size:12px}}
+.hs i{{position:absolute;top:calc(12px + var(--r)*50px + var(--m));bottom:0;border-left:1px dashed color-mix(in srgb,var(--ink) 45%,transparent)}} .hx{{position:relative;height:24px;font-size:12px;color:var(--muted)}} .hx span{{position:absolute;top:3px;transform:translateX(-50%)}}
+@keyframes moon{{from{{opacity:0;transform:translate(-50%,40px)}}}} @media (prefers-reduced-motion:reduce){{.hs b{{animation:none}}}}
 .abv-s{{margin:0 0 8px;color:var(--muted);font-size:14px}} .abv-s b{{color:var(--ink)}} .abv-b{{position:relative}} .abv-b svg{{display:block;width:100%;overflow:visible}} .abv-b .n{{display:none}}
 @media (max-width:640px){{.abv-b .w{{display:none}} .abv-b .n{{display:block}}}}
 .abv-b text{{font-size:12px;fill:var(--muted)}} .abv-b .v{{font-size:15px;font-weight:700;fill:var(--ink)}} .abv-b .g{{stroke:var(--line)}} .abv-b .l{{fill:none;stroke:var(--brand);stroke-width:2;stroke-linejoin:round}} .abv-b .a{{fill:var(--brand);opacity:.09}}
@@ -329,7 +377,9 @@ html{{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAmCAYAAAA1
 .all{{margin-top:12px}} .all summary{{cursor:pointer;font-weight:700;color:var(--brand-2);font-size:14px;margin-bottom:10px}}
 @media (max-width:640px){{.tiles{{grid-template-columns:repeat(3,1fr);gap:8px}} .photo{{width:100%;max-width:240px}}}}
 /* 메인과 같은 푸터 */
-.footer{{max-width:760px;margin:0 auto;padding:12px 16px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}}
+.footer{{position:relative;overflow:hidden;margin:32px 0 0;padding:34px 16px 30px;color:var(--ink);background:linear-gradient(transparent,#EEF2F7);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}} .footer span{{position:relative}}
+.fa{{position:absolute;inset:0;overflow:hidden}} .fa img{{position:absolute;left:0;bottom:-6.6%;width:max(100%,640px);height:152%;max-width:none;opacity:.3}} .footer .fa i{{position:absolute;left:78%;top:22px;width:44px;height:44px;margin:0;border-radius:50%;background:#ffd873;opacity:.8}}
+@media (max-width:640px){{.footer{{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}} .fa{{bottom:calc(66px + env(safe-area-inset-bottom,0px))}} .footer .fa i{{left:84%;top:14px;width:34px;height:34px}}}}
 .footer i{{display:inline-block;width:1px;height:10px;background:var(--line);margin:0 8px;vertical-align:middle}}
 </style>
 </head>
@@ -346,13 +396,13 @@ html{{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAmCAYAAAA1
 {ety}</div></div>{more}
 {sections}
 </main>
-<footer class="footer"><span>소주도감<i></i>{edition} Edition</span><span><b>출처</b><i></i>나무위키·위키백과·한국경제매거진·브랜딩리드·각사 보도자료 종합</span><span>© GooSle 2026 소주도감</span></footer>
+<footer class="footer"><div class="fa" aria-hidden="true"><img src="hills.svg" alt="" loading="lazy"><i></i></div><span>소주도감<i></i>{edition} Edition</span><span><b>출처</b><i></i>나무위키·위키백과·한국경제매거진·브랜딩리드·각사 보도자료 종합</span><span>© GooSle 2026 소주도감</span></footer>
 </body>
 </html>
 '''.format(title=e(title), url=url, desc=e(desc), breadcrumb=breadcrumb, cat_cls=b['cat_cls'],
            name=e(b['name']), kw=e(b['kw']), photo=photo, more=more, og_image=og_image, facts=facts_html,
            lead=e(lead(b)),
-           ety=section('name', '이름 유래', b['ety']), sections=section('history', '상세 연혁', b['det']) + section('grain', '원재료', b['ing']) +
+           ety=section('name', '이름 유래', b['ety']), sections=section('hills', '도수' if b['disc'] or '단종' in b['cat'] else '현재 도수', abv_now(b)) + section('history', '상세 연혁', b['det']) + section('grain', '원재료', b['ing']) +
            section('abv', '도수 변화', abv_chart(b, edition)) + section('change', '변경 이력', b['chg']) + section('special', '스페셜 에디션', b['spec']) +
            section('company', '%s의 다른 소주' % e(b['company']), sib) +
            section('region', '%s 지역의 다른 소주' % e(b['region'].replace(' · ', '·')), near), edition=edition)
@@ -415,8 +465,8 @@ def check_sync(text, brands):
         print('경고: ' + w)
 
 
-def write_if_changed(slug, page):
-    path = os.path.join(OUT_DIR, slug + '.html')
+def write_if_changed(name, page):
+    path = os.path.join(OUT_DIR, name)
     if os.path.exists(path):
         with open(path, encoding='utf-8') as f:
             if f.read() == page:
@@ -442,6 +492,7 @@ def main():
             f.write(linked)
 
     os.makedirs(OUT_DIR, exist_ok=True)
+    write_if_changed('hills.svg', hills_svg(brands))
     changed = set()
     by_co, by_region = collections.defaultdict(list), collections.defaultdict(list)
     for b in brands:
@@ -450,14 +501,14 @@ def main():
     for b in brands:
         siblings = [s for s in by_co[b['company']] if s is not b]
         neighbors = [s for s in by_region[b['region']] if s['company'] != b['company']]
-        if write_if_changed(b['slug'], render(b, siblings, edition, neighbors)):
+        if write_if_changed(b['slug'] + '.html', render(b, siblings, edition, neighbors)):
             changed.add(b['slug'])
     for old, new in REDIRECTS.items():
         if old in slugs:
             raise SystemExit('REDIRECTS의 옛 slug가 다시 브랜드로 쓰임: %s — REDIRECTS에서 뺄 것' % old)
         if new not in slugs:
             print('경고: REDIRECTS 대상 브랜드 없음: %s → %s' % (old, new))
-        write_if_changed(old, redirect_page(new))
+        write_if_changed(old + '.html', redirect_page(new))
     for fn in os.listdir(OUT_DIR):
         if fn.endswith('.html') and fn[:-5] not in slugs and fn[:-5] not in REDIRECTS:
             os.remove(os.path.join(OUT_DIR, fn))

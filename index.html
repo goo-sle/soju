@@ -54,6 +54,7 @@
   --brand-2: #2F57B0;
   --brand-3: #8EC5DE;
   --highlight: #ffd873;
+  --av-distilled: #A3B9E0; --av-flavor: #6288CC; --av-mist: #DCE7F7; /* 도수 병의 청화 농담 */
   --accent-red: #e94560;
   --accent-red-ink: color-mix(in srgb, var(--accent-red) 85%, black);
   --cat-diluted: #4f8fd1;
@@ -253,11 +254,9 @@ tr             { page-break-inside: avoid; break-inside: avoid; }
 .bh-hero-txt > * { animation: fxRise .8s var(--ease-ink) backwards; }
 .bh-hero-title { -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; animation: fxBrush 1.2s var(--ease-ink) both !important; }
 .bh-hero-txt > :nth-child(2) { animation-delay: .08s; } .bh-hero-txt > :nth-child(3) { animation-delay: .16s; } .bh-hero-txt > :nth-child(4) { animation-delay: .24s; }
-/* 소주 라운지: 묶음 차례로, 도수 점은 아래에서부터 톡톡(--dl은 스크립트가 넣음), 퀴즈 정답 튀고 오답 흔들림 */
+/* 소주 라운지: 묶음 차례로, 퀴즈 정답 튀고 오답 흔들림 */
 .news-grid > * { animation: fxRise .8s var(--ease-ink) backwards; }
 .news-grid > :nth-child(2) { animation-delay: .12s; } .news-grid > :nth-child(3) { animation-delay: .24s; }
-.bx-plot { animation: fxPour 1.4s var(--ease-ink) .2s backwards; }
-@keyframes fxPour { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 .bx-opts .bx-btn { animation: fxRise .5s var(--ease-ink) backwards; }
 .bx-opts .bx-btn:nth-child(2) { animation-delay: .06s; } .bx-opts .bx-btn:nth-child(3) { animation-delay: .12s; } .bx-opts .bx-btn:nth-child(4) { animation-delay: .18s; }
 .bx-opts .bx-btn.ok { animation: fxBump .35s ease-out; }
@@ -339,35 +338,36 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .bx-legend .bx-chip[aria-pressed="true"] { background: var(--surface); color: var(--ink); border-color: var(--line); }
 .bx-legend .bx-chip[aria-pressed="false"] { opacity: .4; }
 .bx-legend-note { align-self: center; margin-left: 4px; font-size: 12px; color: var(--ink-muted); }
-.bx-plot { position: relative; height: 260px; border-bottom: 1px solid var(--ink); }
-.bx-pt { position: absolute; padding: 0; border: 0; border-radius: 50%; cursor: var(--cur-p), pointer; transition: opacity .2s, transform .1s; }
-.bx-pt:focus-visible { transform: scale(1.8); z-index: 2; outline: none; }
-@media (hover: hover) { .bx-pt:hover { transform: scale(1.8); z-index: 2; } }
-.bx-pt.dim { opacity: .12; }
-.bx-axis { position: relative; height: 26px; font-size: 12px; color: var(--ink-muted); }
-.bx-axis span { position: absolute; top: 6px; transform: translateX(-50%); white-space: nowrap; }
-/* 터치 화면: 점(4px)은 손가락으로 못 고르므로 도수 줄을 고르고, 그 도수의 소주를 그래프 아래에 보여 줌 */
-.bx-pick, .bx-band { display: none; }
-@media (hover: none), (max-width: 640px) {
-  .bx-plot { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
-  .bx-pt { pointer-events: none; }
-  .bx-band { display: block; position: absolute; top: 0; bottom: 0; width: 18px; margin-left: -9px; border-radius: 9px 9px 0 0; background: color-mix(in srgb, var(--brand) 14%, transparent); }
-  .bx-pick { display: block; margin-top: 12px; }
-  .bx-pick-head { display: flex; align-items: center; justify-content: space-between; }
-  .bx-pick-head button { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--brand); font: inherit; font-size: 20px; line-height: 1; }
-  .bx-pick-head button:disabled { opacity: .35; }
-  .bx-pick-head b { font-size: 20px; color: var(--brand); } .bx-pick-head span { margin-left: 6px; color: var(--ink-muted); }
-  .bx-pick-list { display: flex; gap: 8px; margin: 12px -18px 0; padding: 0 18px 4px; overflow-x: auto; scrollbar-width: none; }
-  .bx-pick-list .qx-tile { flex: 0 0 104px; }
+/* 도수 병 — 이 칸에서만 분류색 대신 청화 농담 3단계 */
+.av .bx-c-distilled { background: var(--av-distilled); } .av .bx-c-flavor { background: var(--av-flavor); } .av .bx-c-diluted { background: var(--brand); }
+.av-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 36px; align-items: start; }
+.av-svg { display: block; width: 100%; height: auto; -webkit-user-select: none; user-select: none; }
+.av-svg text { font-family: "Pretendard Variable", sans-serif; font-size: 13px; font-weight: 700; fill: var(--ink); }
+.av-svg .av-deg { font-size: 11px; font-weight: 400; fill: var(--ink-muted); }
+.av-move { transition: transform .45s var(--ease-ink); } .av-svg.dragging .av-move { transition: none; }
+.av-glass { fill: var(--surface); } .av-wash { fill: var(--av-mist); } .av-cap { fill: var(--brand); }
+.av-line { fill: none; stroke: var(--brand); stroke-width: 1.5; } .av-edge { stroke-width: 3; } .av-tick { stroke: var(--ink-muted); }
+.av-shine { stroke: var(--surface); stroke-width: 6; stroke-linecap: round; opacity: .6; }
+.av-band { fill: color-mix(in srgb, var(--highlight) 60%, transparent); }
+.av-distilled { fill: var(--av-distilled); } .av-flavor { fill: var(--av-flavor); } .av-diluted { fill: var(--brand); }
+.av-row text { display: none; } .av-row.on text { display: block; }
+.av-moon circle { fill: var(--highlight); stroke: var(--surface); stroke-width: 2; } .av-moon text { text-anchor: middle; }
+.av-moon path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+.av-grab, .av-tap { fill: transparent; cursor: var(--cur-p), pointer; } .av-grab { touch-action: none; }
+.av-head { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 14px; }
+.av-head button { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--brand); font: inherit; font-size: 20px; line-height: 1; cursor: var(--cur-p), pointer; }
+.av-head button:disabled { opacity: .3; }
+.av-title { min-width: 150px; text-align: center; font-size: 15px; color: var(--ink-muted); }
+.av-title b { margin-right: 8px; font-family: "Hahmlet", serif; font-weight: 300; font-size: 32px; color: var(--brand); }
+.av-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+.av-more { display: block; margin: 16px auto 0; } .av-more[hidden] { display: none; }
+@media (min-width: 641px) { .av-list:not(.all) .qx-tile:nth-child(n+9) { display: none; } }
+@media (max-width: 640px) {
+  .av-body { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .av-list { display: flex; gap: 8px; margin: 0 -18px; padding: 0 18px 4px; overflow-x: auto; scrollbar-width: none; }
+  .av-list .qx-tile { flex: 0 0 104px; }
+  .av-more { display: none; }
 }
-.bx-tip {
-  position: fixed; z-index: 900; pointer-events: none; display: none; gap: 10px; align-items: center; max-width: 260px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px 8px 8px;
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 18%, transparent); font-size: 13px;
-}
-.bx-tip img { width: 48px; height: 64px; object-fit: cover; border-radius: 6px; background: var(--surface-soft); flex: none; }
-.bx-tip b { display: block; font-size: 14px; }
-.bx-tip span { color: var(--ink-muted); }
 
 /* 이름 유래 퀴즈 (소주 라운지) — 칸 배치는 아래 #tab-news 미디어쿼리 */
 .bv-module .bx-quiz-q { font-size: 16px; border-left: 3px solid var(--highlight); padding-left: 14px; margin-bottom: 16px; }
@@ -414,7 +414,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
   .bx-score { align-items: center; gap: 10px; }
   .bx-reveal { width: 140px; aspect-ratio: 9/16; margin: 0 auto; flex: none; }
 }
-@media print { .bx-card, .lib-tabs, .bx-tip { display: none !important; } }
+@media print { .bx-card, .lib-tabs { display: none !important; } }
 
 /* ── 빠른 찾기 (26.11 재구성) ── */
 .qx-bar { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; position: sticky; top: 0; z-index: 50; box-shadow: 0 10px 24px -22px color-mix(in srgb, var(--ink) 60%, transparent); }
@@ -803,9 +803,6 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 }
 
 /* ── FOOTER ── */
-/* 화면에선 우하단 제보하기 버튼이 푸터를 가리지 않게 버튼 높이만큼 아래 여백 */
-@media screen { .footer { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); } }
-@media screen and (max-width: 640px) { .footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } } /* 아래 고정 메뉴 높이만큼 */
 .footer {
   display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
   color: var(--ink-muted);
@@ -820,6 +817,21 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .footer-info { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
 .footer-divider { display: inline-block; width: 1px; height: 10px; background: var(--line); margin: 0 8px; vertical-align: middle; }
 .footer-info b { font-weight: inherit; color: inherit; }
+.footer-art { display: none; }
+/* 화면: 글자 뒤에 청화 산수(brand/hills.svg). 글자가 산 위에 놓이므로 산은 옅게, 글자는 먹색 */
+@media screen {
+  .footer { position: relative; overflow: hidden; margin: 32px -20px 0; padding: 34px 16px 30px; border-top: 0; color: var(--ink); background: linear-gradient(transparent, var(--surface-soft)); }
+  .footer-info { position: relative; }
+  .footer-art { position: absolute; display: block; inset: 0; overflow: hidden; }
+  /* 그림 아래쪽 평평한 띠와 위쪽 빈 하늘은 칸 밖으로 */
+  .footer-art img { position: absolute; left: 0; bottom: -6.6%; width: max(100%, 640px); height: 152%; max-width: none; opacity: .3; }
+  .footer-art i { position: absolute; left: 78%; top: 22px; width: 44px; height: 44px; border-radius: 50%; background: var(--highlight); opacity: .8; }
+}
+@media screen and (max-width: 640px) { /* 아래 고정 메뉴 높이(66px)만큼 비움 */
+  .footer { margin: 24px -10px 0; padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  .footer-art { bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+  .footer-art i { left: 84%; top: 14px; width: 34px; height: 34px; }
+}
 
 /* ── 명시적 페이지 나누기 ── */
 .pb { page-break-before: always; }
@@ -1448,14 +1460,16 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 </section>
 </div>
-<section class="bv-module bx-card bx-tint" aria-labelledby="bxSpecTitle">
-<h2 id="bxSpecTitle">한눈에 보는 소주 도수</h2>
-<div class="bx-legend" id="bxSpecLegend"></div>
-<div class="bx-plot" id="bxSpecPlot"></div>
-<div class="bx-axis" id="bxSpecAxis" aria-hidden="true"></div>
-<div class="bx-pick" id="bxPick">
-<div class="bx-pick-head"><button type="button" id="bxPickPrev" aria-label="더 낮은 도수">‹</button><div id="bxPickTitle" aria-live="polite"></div><button type="button" id="bxPickNext" aria-label="더 높은 도수">›</button></div>
-<div class="bx-pick-list" id="bxPickList"></div>
+<section class="bv-module bx-card bx-tint av" id="abvRoot" aria-labelledby="abvHead">
+<h2 id="abvHead">한눈에 보는 소주 도수</h2>
+<div class="bx-legend" id="abvLegend"></div>
+<div class="av-body">
+<div id="abvView"></div>
+<div>
+<div class="av-head"><button type="button" id="abvPrev" aria-label="더 낮은 도수">‹</button><div class="av-title" id="abvTitle" aria-live="polite"></div><button type="button" id="abvNext" aria-label="더 높은 도수">›</button></div>
+<div class="av-list" id="abvList"></div>
+<button type="button" class="bx-btn av-more" id="abvMore" hidden></button>
+</div>
 </div>
 </section>
 </div>
@@ -8481,6 +8495,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 </div>
 <div class="footer">
+  <div class="footer-art" aria-hidden="true"><img src="brand/hills.svg" alt="" loading="lazy"><i></i></div>
   <div class="footer-info">
     <button type="button" class="fb-foot" id="feedbackFoot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>정보 제보하기</button>
     <span>소주도감<i class="footer-divider"></i>26.12 Edition</span>
@@ -8612,7 +8627,7 @@ var TAB_LABELS = {
 };
 var LIB_TABS = ['timeline', 'companies', 'method']; // 상단 "소주 백과" 메뉴 하나에 묶인 하위 탭
 // 화면을 떠날 때 지금 보이던 등장 효과를 끝난 것으로 표시(아직 안 나온 것은 그대로 두어 처음 볼 때 나옴)
-var FX_IN = '.bv-fade-in, .fx-brush, .rise, .kr-count, .bh-hero-txt > *, .news-grid > *, .bx-plot, .bx-opts .bx-btn, .rv-card, .rv-bar span, .rv-bar em, .bv-highlight-phrase.play';
+var FX_IN = '.bv-fade-in, .fx-brush, .rise, .kr-count, .bh-hero-txt > *, .news-grid > *, .bx-opts .bx-btn, .rv-card, .rv-bar span, .rv-bar em, .bv-highlight-phrase.play';
 function fxDone(root) {
   if (root) root.querySelectorAll(FX_IN).forEach(function (el) { if (el.getClientRects().length) el.classList.add('fx-done'); });
 }
@@ -9251,124 +9266,104 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
   function open(b) { if (window.openBrandInfo) window.openBrandInfo(b.name); }
   function photoHtml(b, ph) { return b.photo ? '<img src="' + escHtml(b.photo) + '" alt="' + escHtml(b.alt || b.name) + '" loading="lazy">' : (ph || ''); }
 
-  // ③ 도수 스펙트럼 — 1도 단위 칸에 점을 쌓음. 너비가 정해진 뒤(탭이 보일 때)·바뀔 때마다 다시 그림
-  var MIN = 5, MAX = 60;
-  var off = {};
-  var plot = $('bxSpecPlot'), axis = $('bxSpecAxis'), tip = document.createElement('div');
-  tip.className = 'bx-tip';
-  document.body.appendChild(tip);
+  // ③ 한눈에 보는 소주 도수 — 병 속 술 높이로 도수를 고르면 그 도수의 소주를 사진으로 보여 줌(도수는 1도 단위로 묶음)
+  var MIN = 5, MAX = 60, KS = Object.keys(CAT), off = {}, groups = {}, K = 16; // 가장 많이 마시는 16도부터
+  var root = $('abvRoot'), box = $('abvView'), list = $('abvList'), more = $('abvMore'), small = matchMedia('(max-width: 640px)'), step, listTimer;
   var specBase = live.filter(function (b) { return !isNaN(b.abv); });
-  // '25·40도'처럼 도수가 여럿인 카드는 도수마다 점 하나(같은 브랜드를 이어받아 도수만 바꿈). '54.1~58.6도' 같은 범위는 첫 값만
-  var specData = [];
+  // '25·40도'처럼 도수가 여럿인 카드는 도수마다 한 번씩. '54.1~58.6도' 같은 범위는 첫 값만
   specBase.forEach(function (b) {
     var vs = b.abvText.indexOf('~') < 0 ? b.abvText.split('·').map(parseFloat).filter(function (v) { return !isNaN(v); }) : [];
-    if (vs.length < 2) { specData.push(b); return; }
-    vs.forEach(function (v) { var p = Object.create(b); p.abv = v; specData.push(p); });
-  });
-  specData.sort(function (a, b) { return a.cat < b.cat ? -1 : a.cat > b.cat ? 1 : 0; });
-  Object.keys(CAT).forEach(function (k) {
-    var n = specBase.filter(function (b) { return b.cat === k; }).length; // 칩 숫자는 브랜드 수
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'bx-chip';
-    btn.setAttribute('aria-pressed', 'true');
-    btn.innerHTML = '<i class="bx-dot bx-c-' + k + '"></i>' + CAT[k] + ' <small>' + n + '</small>';
-    btn.addEventListener('click', function () {
-      off[k] = !off[k];
-      btn.setAttribute('aria-pressed', off[k] ? 'false' : 'true');
-      plot.querySelectorAll('.bx-pt').forEach(function (d) { d.classList.toggle('dim', !!off[d.dataset.cat]); });
-      pick(picked);
+    (vs.length < 2 ? [b.abv] : vs).forEach(function (v) {
+      var p = Object.create(b), k = Math.max(MIN, Math.min(MAX, Math.round(v)));
+      p.abv = v;
+      (groups[k] = groups[k] || []).push(p);
     });
-    $('bxSpecLegend').appendChild(btn);
   });
-  // 단종·수출용·기타를 빼고 그리므로 다른 메뉴의 전체 종 수와 다름 → 기준을 같이 표시
-  $('bxSpecLegend').insertAdjacentHTML('beforeend', '<span class="bx-legend-note">판매 중 ' + specBase.length + '종</span>');
-  function showTip(b, el) {
-    var r = el.getBoundingClientRect();
-    tip.innerHTML = (b.photo ? '<img src="' + escHtml(b.photo) + '" alt="">' : '') + '<div><b>' + escHtml(b.name) + '</b><span>' + b.abv + '도 · ' + escHtml(b.co) + '</span></div>';
-    tip.style.display = 'flex';
-    tip.style.left = Math.max(8, Math.min(innerWidth - 270, r.left - 20)) + 'px';
-    tip.style.top = Math.max(8, r.top - 90) + 'px';
+  Object.keys(groups).forEach(function (k) { groups[k].sort(function (a, b) { return KS.indexOf(a.cat) - KS.indexOf(b.cat); }); });
+  var most = Math.max.apply(null, Object.keys(groups).map(function (k) { return groups[k].length; }));
+  function at(k) { return groups[k].filter(function (b) { return !off[b.cat]; }); }
+  function ks() { return Object.keys(groups).map(Number).filter(function (k) { return at(k).length; }); }
+  function yOf(k) { return 58 + (MAX - k) * step; }
+
+  // 산 능선: 봉우리 [가로 위치, 높이, 너비]를 더한 곡선. HILLS = [술 표면에서 깊이, 위 진하기 %, 아래 진하기 %, 봉우리들]
+  var HILLS = [[52, 36, 14, [[52, 30, 9], [112, 40, 11], [80, 10, 16]]], [70, 66, 33, [[84, 42, 10], [38, 16, 12], [130, 14, 10]]], [88, 100, 72, [[48, 34, 11], [104, 22, 13]]]];
+  function ridge(ps) {
+    var d = 'M0 700';
+    for (var x = 0; x <= 160; x += 4) d += 'L' + x + ' ' + (-ps.reduce(function (s, p) { return s + p[1] * Math.exp(-Math.pow((x - p[0]) / p[2], 2) / 2); }, 0)).toFixed(1);
+    return d + 'V700Z';
   }
-  function hideTip() { tip.style.display = 'none'; }
-  // 터치 화면용 도수 고르기(PC는 점에 마우스를 올리므로 CSS로 숨김)
-  var touch = matchMedia('(hover: none), (max-width: 640px)');
-  var picked = 16 - MIN, shown = null, groups = {}; // 가장 많이 마시는 16도 줄부터
-  function inCol(k) { return (groups[k] || []).filter(function (b) { return !off[b.cat]; }); }
-  function cols() { return Object.keys(groups).map(Number).filter(function (k) { return inCol(k).length; }).sort(function (a, b) { return a - b; }); }
-  function pick(k) {
-    if (!touch.matches) return;
-    var ks = cols(), band = plot.querySelector('.bx-band');
-    if (ks.length) k = ks.reduce(function (a, b) { return Math.abs(b - k) < Math.abs(a - k) ? b : a; }); // 빈 줄이면 가장 가까운 줄
-    var list = ks.length ? inCol(k) : [], i = ks.indexOf(k), key = k + JSON.stringify(off);
-    if (ks.length) picked = k;
-    if (band) { band.hidden = !ks.length; band.style.left = (picked + .5) * plot.clientWidth / (MAX - MIN + 1) + 'px'; }
-    if (key === shown) return;
-    shown = key;
-    $('bxPickTitle').innerHTML = ks.length ? '<b>' + (k + MIN) + '도' + (k + MIN === MAX ? ' 이상' : '') + '</b><span>' + list.length + '종</span>' : '<span>위에서 종류를 골라 주세요</span>';
-    $('bxPickPrev').disabled = i < 1;
-    $('bxPickNext').disabled = i < 0 || i === ks.length - 1;
-    $('bxPickList').innerHTML = list.map(function (b) { return qxTile(b, b.abv + '도', escHtml(b.name), b.cat); }).join('');
-    $('bxPickList').scrollLeft = 0;
-  }
-  function stepCol(n) { var ks = cols(); pick(ks[ks.indexOf(picked) + n]); }
-  function pickAt(e) { var r = plot.getBoundingClientRect(); pick(Math.floor((e.clientX - r.left) / r.width * (MAX - MIN + 1))); }
-  $('bxPickPrev').addEventListener('click', function () { stepCol(-1); });
-  $('bxPickNext').addEventListener('click', function () { stepCol(1); });
-  $('bxPickList').addEventListener('click', function (e) { var t = e.target.closest('.qx-tile'); if (t) open(t.dataset); });
-  var dragX = null;
-  plot.addEventListener('pointerdown', function (e) { if (touch.matches) { dragX = e.clientX; e.preventDefault(); } });
-  plot.addEventListener('pointermove', function (e) { if (dragX !== null && Math.abs(e.clientX - dragX) > 6) { dragX = Infinity; pickAt(e); } });
-  ['pointerup', 'pointercancel'].forEach(function (t) { window.addEventListener(t, function () { dragX = null; }); });
-  plot.addEventListener('click', function (e) { if (touch.matches) pickAt(e); });
-  var lastW = 0;
-  function renderSpec() {
-    var W = plot.clientWidth;
-    if (!W || W === lastW) return;
-    lastW = W;
-    plot.innerHTML = '';
-    axis.innerHTML = '';
-    var bins = MAX - MIN + 1, colW = W / bins;
-    var D = Math.max(4, Math.min(8, Math.floor(colW) - 1)), G = 1;
-    var perRow = Math.max(1, Math.floor(colW / (D + G)));
-    function x(a) { return (Math.min(a, MAX) - MIN) * colW; }
-    var maxRows = 0;
-    groups = {};
-    specData.forEach(function (b) {
-      var k = Math.round(Math.min(b.abv, MAX) - MIN);
-      (groups[k] = groups[k] || []).push(b);
+  function draw() {
+    step = small.matches ? 5.1 : 7.2; // 휴대폰은 병을 낮춰 사진 목록까지 한 화면에
+    var bot = yOf(MIN) + 12, H = bot + 8, h = step * .74, neck = small.matches ? 56 : 84, sc = step / 7.2, grad = '', hills = '';
+    var bottle = 'M62 22h36v' + neck + 'c0 22 34 36 34 76V' + (bot - 18) + 'c0 12-8 18-18 18H46c-10 0-18-6-18-18V' + (98 + neck) + 'c0-40 34-54 34-76z';
+    HILLS.forEach(function (r, i) {
+      function tone(p) { return 'color-mix(in srgb, var(--brand) ' + p + '%, var(--av-mist))'; }
+      grad += '<linearGradient id="avHill' + i + '" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-40" y2="' + (i === 2 ? 260 : 50) + '"><stop offset="0" style="stop-color:' + tone(r[1]) + '"/><stop offset="1" style="stop-color:' + tone(r[2]) + '"/></linearGradient>';
+      hills += '<path d="' + ridge(r[3]) + '" transform="translate(0 ' + r[0] * sc + ') scale(1 ' + sc + ')" fill="url(#avHill' + i + ')"/>';
     });
-    Object.keys(groups).forEach(function (k) { maxRows = Math.max(maxRows, Math.ceil(groups[k].length / perRow)); });
-    plot.style.height = Math.max(160, maxRows * (D + G) + (touch.matches ? 8 : 44)) + 'px'; // PC는 말풍선 자리
-    Object.keys(groups).forEach(function (k) {
-      groups[k].forEach(function (b, i) {
-        var d = document.createElement('button');
-        d.type = 'button';
-        d.className = 'bx-pt bx-c-' + b.cat + (off[b.cat] ? ' dim' : '');
-        d.dataset.cat = b.cat;
-        if (touch.matches) { d.tabIndex = -1; d.setAttribute('aria-hidden', 'true'); } // 아래 목록이 대신함
-        d.setAttribute('aria-label', b.name + ' ' + b.abv + '도');
-        d.style.width = d.style.height = D + 'px';
-        d.style.left = (k * colW + (i % perRow) * (D + G)) + 'px';
-        d.style.bottom = (2 + Math.floor(i / perRow) * (D + G)) + 'px';
-        d.addEventListener('mouseenter', function () { showTip(b, d); });
-        d.addEventListener('focus', function () { showTip(b, d); });
-        d.addEventListener('mouseleave', hideTip);
-        d.addEventListener('blur', hideTip);
-        d.addEventListener('click', function () { hideTip(); open(b); });
-        plot.appendChild(d);
+    var rows = ks().map(function (k) {
+      var x = 196, s = '';
+      KS.forEach(function (c) {
+        var w = at(k).filter(function (b) { return b.cat === c; }).length / most * 188;
+        if (w) s += '<rect class="av-' + c + '" x="' + x + '" y="' + (yOf(k) - h / 2) + '" width="' + w + '" height="' + h + '" rx="1"/>';
+        x += w;
       });
-    });
-    var step = W < 500 ? 10 : 5;
-    for (var a = 10; a <= MAX; a += step) {
-      axis.insertAdjacentHTML('beforeend', '<span style="left:' + (x(a) + colW / 2) + 'px">' + (a === MAX ? '60+' : a) + '도</span>');
-    }
-    plot.insertAdjacentHTML('afterbegin', '<i class="bx-band"></i>');
-    pick(picked);
+      return '<g class="av-row" data-k="' + k + '">' + s + '<text x="' + (x + 6) + '" y="' + (yOf(k) + 4.5) + '">' + at(k).length + '종</text></g>';
+    }).join('');
+    box.innerHTML = '<svg class="av-svg" viewBox="0 0 420 ' + H + '" role="img" aria-label="도수별 소주 수"><defs><clipPath id="avClip"><path d="' + bottle + '"/></clipPath>' + grad + '</defs>' +
+      '<g class="av-move"><rect class="av-band" x="192" y="' + -(h / 2 + 5) + '" width="228" height="' + (h + 10) + '" rx="5"/></g>' +
+      '<path class="av-glass" d="' + bottle + '"/><g clip-path="url(#avClip)"><g class="av-move"><rect class="av-wash" width="170" height="700"/>' + hills + '<path class="av-line" d="M0 0h170"/></g>' +
+      '<path class="av-shine" d="M43 ' + (112 + neck) + 'V' + (bot - 36) + '"/></g><path class="av-line av-edge" d="' + bottle + '"/><rect class="av-cap" x="58" y="10" width="44" height="22" rx="4"/>' +
+      [10, 20, 30, 40, 50, 60].map(function (k) { return '<path class="av-tick" d="M142 ' + yOf(k) + 'h8"/><text class="av-deg" x="156" y="' + (yOf(k) + 4) + '">' + (k === MAX ? '60+' : k + '도') + '</text>'; }).join('') + rows +
+      '<g class="av-move av-moon"><circle cx="80" r="21"/><text x="80" y="4.5"></text><path d="M75 -11.5l5-4 5 4M75 11.5l5 4 5-4"/></g>' +
+      '<rect class="av-grab" width="142" height="' + H + '"/><rect class="av-tap" x="142" width="278" height="' + H + '"/></svg>';
+    var svg = box.firstChild, grab = svg.querySelector('.av-grab');
+    function pickAt(e) { var r = svg.getBoundingClientRect(); pick(MAX - Math.round(((e.clientY - r.top) / r.height * H - 58) / step)); }
+    // 병은 위아래로 끌고(이 자리만 화면 스크롤을 막음), 막대 쪽은 누르기만
+    grab.addEventListener('pointerdown', function (e) { e.preventDefault(); grab.setPointerCapture(e.pointerId); svg.classList.add('dragging'); });
+    grab.addEventListener('pointermove', function (e) { if (svg.classList.contains('dragging')) pickAt(e); });
+    grab.addEventListener('lostpointercapture', function () { svg.classList.remove('dragging'); });
+    svg.addEventListener('click', pickAt);
+    pick(K, true);
   }
-  if (window.ResizeObserver) new ResizeObserver(renderSpec).observe(plot);
-  else { renderSpec(); window.addEventListener('resize', renderSpec); }
-  window.addEventListener('scroll', hideTip, { passive: true });
+  function pick(k, force) {
+    var a = ks(), L, i;
+    k = a.reduce(function (x, y) { return Math.abs(y - k) < Math.abs(x - k) ? y : x; }); // 소주가 없는 도수면 가장 가까운 도수
+    if (k === K && !force) return;
+    K = k; L = at(k); i = a.indexOf(k);
+    $('abvTitle').innerHTML = '<b>' + k + '도' + (k === MAX ? ' 이상' : '') + '</b>' + L.length + '종';
+    $('abvPrev').disabled = !i;
+    $('abvNext').disabled = i === a.length - 1;
+    box.querySelectorAll('.av-move').forEach(function (g) { g.style.transform = 'translateY(' + yOf(k) + 'px)'; });
+    box.querySelectorAll('.av-row').forEach(function (g) { g.classList.toggle('on', +g.dataset.k === k); });
+    box.querySelector('.av-moon text').textContent = k === MAX ? '60+' : k + '도';
+    clearTimeout(listTimer);
+    listTimer = setTimeout(function () { // 끄는 동안 지나가는 도수마다 사진을 새로 그리지 않음
+      list.classList.remove('all');
+      list.scrollLeft = 0;
+      list.innerHTML = L.map(function (b) { return qxTile(b, b.abv + '도', escHtml(b.name), b.cat); }).join('');
+      more.hidden = L.length < 9;
+      more.textContent = L.length + '종 모두 보기';
+    }, 90);
+  }
+  function move(d) { var a = ks(); pick(a[a.indexOf(K) + d]); }
+  $('abvPrev').addEventListener('click', function () { move(-1); });
+  $('abvNext').addEventListener('click', function () { move(1); });
+  more.addEventListener('click', function () { list.classList.add('all'); more.hidden = true; });
+  list.addEventListener('click', function (e) { var t = e.target.closest('.qx-tile'); if (t) open(t.dataset); });
+  $('abvLegend').innerHTML = KS.map(function (c) {
+    return '<button type="button" class="bx-chip" aria-pressed="true" data-cat="' + c + '"><i class="bx-dot bx-c-' + c + '"></i>' + CAT[c] + ' <small>' + specBase.filter(function (b) { return b.cat === c; }).length + '</small></button>';
+  }).join('') + '<span class="bx-legend-note">판매 중 ' + specBase.length + '종</span>'; // 단종·수출용·기타를 빼므로 다른 메뉴의 전체 종 수와 다름
+  $('abvLegend').addEventListener('click', function (e) {
+    var b = e.target.closest('button'), c = b && b.dataset.cat;
+    if (!b) return;
+    off[c] = !off[c];
+    if (!ks().length) { off[c] = false; return; } // 마지막 하나는 끄지 않음
+    b.setAttribute('aria-pressed', off[c] ? 'false' : 'true');
+    draw();
+  });
+  small.addEventListener('change', draw);
+  draw();
 
   // ④ 이름 유래 퀴즈 (소식·퀴즈 탭) — 유래 문장 속 브랜드 이름을 ○○로 가리고 같은 분류에서 보기 4개
   var quizPool = live.filter(function (b) { return b.ety.length > 30; });
