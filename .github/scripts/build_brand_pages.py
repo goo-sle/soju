@@ -331,7 +331,7 @@ def render(b, siblings, edition, neighbors=()):
 *{{box-sizing:border-box}}
 :focus-visible{{outline:2px solid var(--brand-2);outline-offset:2px}}
 body{{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",'Noto Sans KR',sans-serif;line-height:1.7}}
-main{{max-width:760px;margin:0 auto;padding:8px 16px 64px}}
+main{{max-width:760px;margin:0 auto;padding:8px 16px 0}}
 /* index.html .gnav와 같은 상단 메뉴 — 검색으로 바로 들어온 방문자도 같은 사이트로 인식하게 */
 .gnav{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px 20px;padding:16px 20px;margin-bottom:20px;border-bottom:1px solid var(--line)}}
 .gnav-brand{{justify-self:start;font-family:"Hahmlet","Pretendard Variable",serif;font-weight:700;font-size:24px;letter-spacing:-.01em;color:var(--brand);text-decoration:none;white-space:nowrap}} @media (max-width:640px){{.gnav-brand{{font-size:21px}}}}
@@ -378,7 +378,7 @@ html{{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAmCAYAAAA1
 .all{{margin-top:12px}} .all summary{{cursor:pointer;font-weight:700;color:var(--brand-2);font-size:14px;margin-bottom:10px}}
 @media (max-width:640px){{.tiles{{grid-template-columns:repeat(3,1fr);gap:8px}} .photo{{width:100%;max-width:240px}}}}
 /* 메인과 같은 푸터 */
-.footer{{position:relative;overflow:hidden;margin:32px 0 0;padding:34px 16px 30px;color:var(--ink);background:linear-gradient(transparent,#EEF2F7);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}} .footer span{{position:relative}}
+.footer{{position:relative;overflow:hidden;margin:10px 0 0;padding:34px 16px 30px;color:var(--ink);background:linear-gradient(transparent,#EEF2F7);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}} .footer span{{position:relative}}
 .fa{{position:absolute;inset:0;overflow:hidden}} .fa img{{position:absolute;left:0;bottom:-6.6%;width:max(100%,640px);height:152%;max-width:none;opacity:.3}} .footer .fa i{{position:absolute;left:78%;top:22px;width:44px;height:44px;margin:0;border-radius:50%;background:#ffd873;opacity:.8}}
 @media (max-width:640px){{.footer{{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}} .fa{{bottom:calc(66px + env(safe-area-inset-bottom,0px))}} .footer .fa i{{left:84%;top:14px;width:34px;height:34px}}}}
 .footer i{{display:inline-block;width:1px;height:10px;background:var(--line);margin:0 8px;vertical-align:middle}}
