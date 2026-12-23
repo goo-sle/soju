@@ -33,7 +33,8 @@ main{max-width:760px;margin:0 auto;padding:8px 16px 64px}
 .gnav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px 20px;padding:16px 20px;margin-bottom:20px;border-bottom:1px solid var(--line)}
 .gnav-brand{justify-self:start;font-family:"Hahmlet","Pretendard Variable",serif;font-weight:700;font-size:24px;letter-spacing:-.01em;color:var(--brand);text-decoration:none;white-space:nowrap} @media (max-width:640px){.gnav-brand{font-size:21px}}
 .gnav-links{display:flex;flex-wrap:wrap;gap:6px 22px} .gnav-links a{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;padding:11px 2px;margin:-7px 0} @media (hover:hover){.gnav-links a:hover{color:var(--brand)}}
-@media (max-width:640px){.gnav{padding:16px 10px;grid-template-columns:1fr} .gnav-links{justify-content:space-between;gap:4px 8px} .gnav-links a{font-size:13px}}
+.nav-ic{display:none}
+@media screen and (max-width:640px){.gnav{padding:16px 10px;grid-template-columns:1fr} .gnav-links{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)} .gnav-links a{display:flex;flex-direction:column;align-items:center;gap:5px;margin:0;padding:5px 0 4px;font-size:12px;line-height:1.3} .nav-ic{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round} body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}}
 h1,h2{font-family:"Hahmlet","Pretendard Variable",serif}
 h1{text-wrap:balance;font-size:clamp(26px,5vw,36px);font-weight:300;color:var(--brand);margin:0 0 4px;letter-spacing:-.02em}
 .kw{color:var(--muted);margin:0 0 20px}
@@ -76,7 +77,7 @@ html{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAmCAYAAAA1M
 <body>
 <header class="gnav">
 <a class="gnav-brand" href="../">소주도감</a>
-<nav class="gnav-links"><a href="../#browse">둘러보기</a><a href="../#region">소주 찾기</a><a href="../#timeline">소주 백과</a><a href="../#news">소주 라운지</a></nav>
+<nav class="gnav-links"><a href="../#browse"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>둘러보기</a><a href="../#region"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.500-4.600 6.500-8 6.500-11a6.500 6.500 0 0 0-13 0c0 3 2 6.400 6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg>소주 찾기</a><a href="../#timeline"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg>소주 백과</a><a href="../#news"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 5h13l-1.700 13a2 2 0 0 1-2 1.700H9.200a2 2 0 0 1-2-1.700zM6.300 10.500c2-1 3.800-1 5.700 0s3.700 1 5.700 0"/></svg>소주 라운지</a></nav>
 </header>
 <main>
 <h1>버지니아</h1>
