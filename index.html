@@ -154,11 +154,14 @@ tr             { page-break-inside: avoid; break-inside: avoid; }
 .bv-cheers:active { transform: scale(.96); }
 .bv-glasses { width: 72px; height: 44px; margin: -9px 0; flex-shrink: 0; }
 .bv-glasses svg { display: block; overflow: visible; }
-.bv-cheers-word { transform-origin: 0 80%; white-space: nowrap; }
+.bv-cheers-word { display: grid; justify-items: center; gap: 3px; margin: -9px 0; transform-origin: 50% 80%; white-space: nowrap; }
 .bv-cheers-hint { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; padding: 6px 11px; border-radius: 999px; background: var(--brand); color: var(--on-brand); font-size: 12px; white-space: nowrap; }
 .bv-cheers-hint:empty { display: none; }
-.bv-cheers-label { font-size: 12px; font-weight: 700; color: var(--ink); }
-.bv-cheers-count { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; color: var(--brand); }
+.bv-cheers-label { font-family: "Hahmlet", serif; font-size: 19px; font-weight: 700; line-height: 1; letter-spacing: -.02em; color: var(--brand); }
+/* 숫자 이름표는 헤더의 노란 달과 같은 색. 서버 답이 오기 전(빈칸)엔 자리만 지킴 */
+.bv-cheers-count { min-width: 34px; padding: 3px 8px; border-radius: 999px; background: var(--highlight); font-size: 11.5px; font-weight: 700; line-height: 1.15; text-align: center; font-variant-numeric: tabular-nums; color: var(--brand); }
+.bv-cheers-count::after { content: '잔'; margin-left: 1px; }
+.bv-cheers-count:empty { visibility: hidden; }
 /* 숫자 페이지 버튼 — 브랜드 팝업 사진 넘기기(.brandinfo-photo-pager)가 씀 */
 .bv-update-page {
   flex: 0 1 28px; min-width: 0; aspect-ratio: 1; padding: 0; border-radius: 50%; border: 1px solid var(--line);
@@ -1253,7 +1256,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 </div>
 <div class="bv-cheers" id="bvCheersBtn" role="button" tabindex="0" aria-label="짠 카운터 누르기" title="하루에 한 번 짠! 모두가 누른 횟수가 쌓여요">
 <div class="bv-glasses" id="bvGlasses"></div>
-<div class="bv-cheers-word"><span class="bv-cheers-label">짠</span> <span class="bv-cheers-count" id="bvCheersCount"></span></div>
+<div class="bv-cheers-word"><span class="bv-cheers-label">짠!</span> <span class="bv-cheers-count" id="bvCheersCount"></span></div>
 <span class="bv-cheers-hint" id="bvCheersHint" role="status"></span>
 </div>
 </header>
