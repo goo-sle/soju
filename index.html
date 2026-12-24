@@ -108,6 +108,11 @@ tr             { page-break-inside: avoid; break-inside: avoid; }
   gap: 20px; padding: 16px 20px; margin-bottom: 20px; border-bottom: 1px solid var(--line);
 }
 .gnav-brand { font-weight: 700; font-size: 24px; letter-spacing: -0.01em; color: var(--brand); text-decoration: none; justify-self: start; }
+/* 로고 옆 청화 산수(brand/hills.svg) — 메뉴·짠 버튼 앞에서 옅어지게 폭을 정함. 404.html·build_brand_pages.py도 같은 모양 */
+.gnav{position:relative} .gnav-brand,.gnav-links{position:relative}
+.gnav-art{--w:640px;position:absolute;left:60px;top:0;bottom:0;width:min(435px,calc(50% - 220px));overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 60%,transparent);mask-image:linear-gradient(90deg,#000 60%,transparent)}
+.gnav-art img{position:absolute;left:0;bottom:-7%;width:var(--w);height:135%;max-width:none;opacity:.55} .gnav-art i{position:absolute;left:calc(var(--w)*.23);top:10px;width:32px;height:32px;border-radius:50%;background:var(--highlight)}
+@media (max-width:1000px){.gnav-art{--w:400px}} @media (max-width:640px){.gnav-art{--w:440px;left:34px;width:min(300px,calc(100% - 164px))}} @media print{.gnav-art{display:none}}
 .gnav-links { display: flex; gap: 22px; flex-wrap: wrap; justify-self: center; }
 /* 누르는 자리는 높이 약 40px, 음수 여백으로 줄 높이는 그대로 */
 .gnav-links button.tab-btn { font-size: 14px; color: var(--ink-muted); font-weight: 600; padding: 11px 2px; margin: -7px 0; }
@@ -1238,6 +1243,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 <body>
 <!-- ══════════════════ HEADER ══════════════════ -->
 <header class="gnav">
+<div class="gnav-art" aria-hidden="true"><i></i><img src="brand/hills.svg" alt=""></div>
 <a class="gnav-brand" href="./" onclick="showTab('browse'); return false">소주도감</a>
 <div class="gnav-links tab-nav">
 <button class="tab-btn active" data-tab="browse" onclick="showTab('browse')"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>둘러보기</button>

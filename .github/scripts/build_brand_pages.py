@@ -335,6 +335,11 @@ main{{max-width:760px;margin:0 auto;padding:8px 16px 0}}
 /* index.html .gnav와 같은 상단 메뉴 — 검색으로 바로 들어온 방문자도 같은 사이트로 인식하게 */
 .gnav{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px 20px;padding:16px 20px;margin-bottom:20px;border-bottom:1px solid var(--line)}}
 .gnav-brand{{justify-self:start;font-family:"Hahmlet","Pretendard Variable",serif;font-weight:700;font-size:24px;letter-spacing:-.01em;color:var(--brand);text-decoration:none;white-space:nowrap}} @media (max-width:640px){{.gnav-brand{{font-size:21px}}}}
+/* 로고 옆 청화 산수(brand/hills.svg) — 메뉴·짠 버튼 앞에서 옅어지게 폭을 정함. index.html과 같은 모양 */
+.gnav{{position:relative}} .gnav-brand,.gnav-links{{position:relative}}
+.gnav-art{{--w:640px;position:absolute;left:60px;top:0;bottom:0;width:min(435px,calc(50% - 220px));overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 60%,transparent);mask-image:linear-gradient(90deg,#000 60%,transparent)}}
+.gnav-art img{{position:absolute;left:0;bottom:-7%;width:var(--w);height:135%;max-width:none;opacity:.55}} .gnav-art i{{position:absolute;left:calc(var(--w)*.23);top:10px;width:32px;height:32px;border-radius:50%;background:#ffd873}}
+@media (max-width:1000px){{.gnav-art{{--w:400px}}}} @media (max-width:640px){{.gnav-art{{--w:440px;left:34px;width:min(300px,calc(100% - 164px))}}}} @media print{{.gnav-art{{display:none}}}}
 .gnav-links{{display:flex;flex-wrap:wrap;gap:6px 22px}} .gnav-links a{{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;padding:11px 2px;margin:-7px 0}} @media (hover:hover){{.gnav-links a:hover{{color:var(--brand)}}}}
 .nav-ic{{display:none}}
 @media screen and (max-width:640px){{.gnav{{padding:16px 10px;grid-template-columns:1fr}} .gnav-links{{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)}} .gnav-links a{{display:flex;flex-direction:column;align-items:center;gap:5px;margin:0;padding:5px 0 4px;font-size:12px;line-height:1.3}} .nav-ic{{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}} }}
@@ -386,6 +391,7 @@ html{{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAmCAYAAAA1
 </head>
 <body>
 <header class="gnav">
+<div class="gnav-art" aria-hidden="true"><i></i><img src="hills.svg" alt=""></div>
 <a class="gnav-brand" href="../">소주도감</a>
 <nav class="gnav-links"><a href="../#browse"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>둘러보기</a><a href="../#region"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.500-4.600 6.500-8 6.500-11a6.500 6.500 0 0 0-13 0c0 3 2 6.400 6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg>소주 찾기</a><a href="../#timeline"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg>소주 백과</a><a href="../#news"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 5h13l-1.700 13a2 2 0 0 1-2 1.700H9.200a2 2 0 0 1-2-1.700zM6.300 10.500c2-1 3.800-1 5.700 0s3.700 1 5.700 0"/></svg>소주 라운지</a></nav>
 </header>
