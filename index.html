@@ -296,9 +296,6 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 }
 @media (hover: hover) { .bx-btn:hover { border-color: var(--brand-2); color: var(--brand); } }
 .bx-btn:focus-visible { border-color: var(--brand-2); color: var(--brand); }
-.bx-btn-pri { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
-@media (hover: hover) { .bx-btn-pri:hover { background: var(--brand-2); color: var(--on-brand); } }
-.bx-btn-pri:focus-visible { background: var(--brand-2); color: var(--on-brand); }
 .bx-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
 .bx-c-diluted { background: var(--cat-diluted); }
 .bx-c-flavor { background: var(--cat-flavor); }
@@ -942,7 +939,9 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .brandinfo-title { font-family: "Hahmlet", serif; font-weight: 500; font-size: 26px; line-height: 1.25; color: var(--brand); padding-right: 40px; }
 .brandinfo-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 18px; }
 .brandinfo-meta:empty { display: none; }
-.bi-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+.bi-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--ink); white-space: nowrap; }
+/* 누르는 것이 아니라서 상자·먹선 없이 글자만, 사이는 가는 세로선 */
+.bi-tag + .bi-tag::before { content: ''; width: 1px; height: 11px; margin: 0 5px 0 4px; background: var(--line); }
 .bi-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
 .bi-sec + .bi-sec { margin-top: 14px; }
 .bi-lbl { font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-bottom: 4px; }
@@ -1272,9 +1271,9 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .bh-more button::after, .av-more::after { content: ""; flex: none; width: 8px; height: 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .25s var(--ease-ink); }
 .bh-more button + button::after, .av-list.all + .av-more::after { transform: translateY(2px) rotate(225deg); }
 @media (min-width: 641px) { .av-more:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 14px auto 0; } .av-more::before { display: none; } }
-/* 전체 보기·다음 문제 */
+/* 전체 보기·다음 문제·팝업의 상세 페이지 */
 .bh-all-btn, .bx-btns .bx-btn, .rv-head .bh-all-btn { font-family: "Hahmlet", "Pretendard Variable", serif; font-size: 15.5px; font-weight: 500; color: var(--brand); padding: 4px 9px 8px; } .bh-all-btn::after, .bx-btns .bx-btn::after { background: var(--brand); opacity: .8; }
-@media (hover: hover) { .bh-all-btn:hover { background: none; } }
+.bh-all-btn { text-decoration: none; } a.bh-all-btn { margin-left: -9px; } @media (hover: hover) { .bh-all-btn:hover { background: none; } }
 @media (max-width: 640px) {
   .bh-search input, .bh-search-line input { font-size: 17px; padding: 10px 6px 14px 34px; } .bh-search svg { left: 2px; width: 21px; height: 21px; }
   #bhMain .bh-bar { flex-wrap: nowrap; } #bhMain .bh-bar > .bh-chips { flex: 1; width: auto; min-width: 0; gap: 0; } #bhMain .bh-chip { padding-inline: 7px; font-size: 14.5px; } #bhMain .bh-chips { margin-left: -7px; } #bhMain .bh-chip::after { left: 7px; right: 7px; } #bhMain .bh-chip::before { left: 4px; right: 4px; }
@@ -9276,7 +9275,7 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
     var detHtml = (info && info.det) || (kwText ? escHtml(kwText) : '');
     if (detHtml) rows += sec('<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>상세 연혁', detHtml);
     if (info && info.ing) rows += sec('<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M12 13c-3.5 0-5-2-5-4.5 3.5 0 5 2 5 4.5zM12 13c3.5 0 5-2 5-4.5-3.5 0-5 2-5 4.5zM12 18c-3.5 0-5-2-5-4.5 3.5 0 5 2 5 4.5zM12 18c3.5 0 5-2 5-4.5-3.5 0-5 2-5 4.5zM12 9c-1.8-1.8-1.8-4 0-6 1.8 2 1.8 4.2 0 6z"/></svg>원재료', info.ing);
-    actsEl.innerHTML = info && info.href ? '<a class="bx-btn bx-btn-pri" href="' + escHtml(info.href) + '" target="_blank" rel="noopener">상세 페이지 →</a>' : '';
+    actsEl.innerHTML = info && info.href ? '<a class="bh-all-btn" href="' + escHtml(info.href) + '" target="_blank" rel="noopener">상세 페이지 →</a>' : '';
 
     currentPhotos = (info && info.photos) || [];
     if (!currentPhotos.length) {
