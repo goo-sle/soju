@@ -272,12 +272,27 @@ def redirect_page(new_slug):
             '<body>\n<a href="%s">%s 페이지로 이동</a>\n</body>\n</html>\n') % (url, new_slug, new_slug, html.escape(new_slug))
 
 
+# 제목 시험: 검색 상위인데 클릭이 없는 브랜드만 제목·설명에 도수 변화와 지역을 넣음(값 = 어느 지역 소주인지).
+# 다른 브랜드와 클릭률을 비교하는 용도라 대상을 늘리기 전에 결과부터 확인할 것
+TITLE_TEST = {'화이트': '경남 소주', '좋은데이': '경남 대표 소주', '잎새주': '광주·전남 대표 소주'}
+
+
+def title_test(b, summary):
+    pts = abv_points(b)
+    steps = ['%s년 %g도' % (p[1][:4], p[2]) for p in pts]
+    path = ' → '.join(steps) if len(steps) <= 4 else '%s → %s(%d번 변경)' % (steps[0], steps[-1], len(steps) - 1)
+    return ('%s 도수 %s · 연도별 도수 변화와 지역 | 소주도감' % (b['name'], b['abv']),
+            '%s(%s) — %s. 도수 변화 %s. %s' % (b['name'], b['company'], TITLE_TEST[b['name']], path, summary))
+
+
 def render(b, siblings, edition, neighbors=()):
     e = html.escape
     abv = b['abv']
     title = '%s%s · %s | 소주도감' % (b['name'], ' 도수 ' + abv if abv else '', b['company'])
     summary = strip_tags(b['det']) or b['kw']
     desc = '%s(%s) — %s%s. %s' % (b['name'], b['company'], b['cat'], ', ' + abv if abv else '', summary)
+    if b['name'] in TITLE_TEST and abv_points(b):
+        title, desc = title_test(b, summary)
     desc = desc[:155]
     url = '%s/brand/%s' % (SITE, b['slug'])
 
@@ -384,8 +399,8 @@ html{{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAmCAYAAAA1
 @media (max-width:640px){{.tiles{{grid-template-columns:repeat(3,1fr);gap:8px}} .photo{{width:100%;max-width:240px}}}}
 /* 메인과 같은 푸터 */
 .footer{{position:relative;overflow:hidden;margin:10px 0 0;padding:34px 16px 30px;color:var(--ink);background:linear-gradient(transparent,#EEF2F7);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}} .footer span{{position:relative}}
-.fa{{position:absolute;inset:0;overflow:hidden}} .fa img{{position:absolute;left:0;bottom:-6.6%;width:max(100%,640px);height:152%;max-width:none;opacity:.3}} .footer .fa i{{position:absolute;left:78%;top:22px;width:44px;height:44px;margin:0;border-radius:50%;background:#ffd873;opacity:.8}}
-@media (max-width:640px){{.footer{{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}} .fa{{bottom:calc(66px + env(safe-area-inset-bottom,0px))}} .footer .fa i{{left:84%;top:14px;width:34px;height:34px}}}}
+.fa{{--w:max(100%,900px);--x:0px;position:absolute;inset:0;overflow:hidden}} .fa img{{position:absolute;left:var(--x);bottom:-10px;width:var(--w);height:190px;max-width:none;opacity:.3}} .footer .fa i{{position:absolute;left:calc(var(--x) + var(--w)*.255 - 20px);bottom:80px;width:40px;height:40px;margin:0;border-radius:50%;background:#ffd873;opacity:.85}}
+@media (max-width:640px){{.footer{{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}} .fa{{bottom:calc(66px + env(safe-area-inset-bottom,0px))}} .footer{{padding-top:48px}} .fa{{--w:860px;--x:-100px}} .fa img{{height:200px}} .footer .fa i{{bottom:89px;width:34px;height:34px}}}}
 .footer i{{display:inline-block;width:1px;height:10px;background:var(--line);margin:0 8px;vertical-align:middle}}
 </style>
 </head>
@@ -403,7 +418,7 @@ html{{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAmCAYAAAA1
 {ety}</div></div>{more}
 {sections}
 </main>
-<footer class="footer"><div class="fa" aria-hidden="true"><img src="hills.svg" alt="" loading="lazy"><i></i></div><span>소주도감<i></i>{edition} Edition</span><span><b>출처</b><i></i>나무위키·위키백과·한국경제매거진·브랜딩리드·각사 보도자료 종합</span><span>© GooSle 2026 소주도감</span></footer>
+<footer class="footer"><div class="fa" aria-hidden="true"><i></i><img src="hills.svg" alt="" loading="lazy"></div><span>소주도감<i></i>{edition} Edition</span><span><b>출처</b><i></i>나무위키·위키백과·한국경제매거진·브랜딩리드·각사 보도자료 종합</span><span>© GooSle 2026 소주도감</span></footer>
 </body>
 </html>
 '''.format(title=e(title), url=url, desc=e(desc), breadcrumb=breadcrumb, cat_cls=b['cat_cls'],

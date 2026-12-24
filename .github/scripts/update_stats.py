@@ -22,9 +22,10 @@ def users(session, start):
         f"https://analyticsdata.googleapis.com/v1beta/properties/{GA4_PROPERTY_ID}:runReport",
         json={"dateRanges": [{"startDate": start, "endDate": "yesterday"}],
               "metrics": [{"name": "totalUsers"}],
-              # 실제 도메인만 — 로컬 서버(localhost) 미리보기 제외
-              "dimensionFilter": {"filter": {"fieldName": "hostName",
-                                             "stringFilter": {"matchType": "ENDS_WITH", "value": "kro.kr"}}}},
+              # 실제 도메인만(로컬 미리보기 제외), 한국만(여러 나라에서 0초 머무는 봇 제외)
+              "dimensionFilter": {"andGroup": {"expressions": [
+                  {"filter": {"fieldName": "hostName", "stringFilter": {"matchType": "ENDS_WITH", "value": "kro.kr"}}},
+                  {"filter": {"fieldName": "countryId", "stringFilter": {"value": "KR"}}}]}}},
     )
     resp.raise_for_status()
     rows = resp.json().get("rows", [])

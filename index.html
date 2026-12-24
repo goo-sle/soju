@@ -809,14 +809,19 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
   .footer { position: relative; overflow: hidden; margin: 32px -20px 0; padding: 34px 16px 30px; border-top: 0; color: var(--ink); background: linear-gradient(transparent, var(--surface-soft)); }
   .footer-info { position: relative; }
   .footer-art { position: absolute; display: block; inset: 0; overflow: hidden; }
-  /* 그림 아래쪽 평평한 띠와 위쪽 빈 하늘은 칸 밖으로 */
-  .footer-art img { position: absolute; left: 0; bottom: -6.6%; width: max(100%, 640px); height: 152%; max-width: none; opacity: .3; }
-  .footer-art i { position: absolute; left: 78%; top: 22px; width: 44px; height: 44px; border-radius: 50%; background: var(--highlight); opacity: .8; }
+  /* 헤더와 같은 구도: 달은 진한 산(그림의 21%)과 높은 봉우리(36%) 사이 25.5% 자리에 붙임 — 화면 폭이 아니라 그림 폭(--w) 기준 */
+  .footer-art { --w: max(100%, 900px); --x: 0px; }
+  .footer-art img { position: absolute; left: var(--x); bottom: -10px; width: var(--w); height: 215px; max-width: none; opacity: .3; }
+  .footer-art i { position: absolute; left: calc(var(--x) + var(--w) * .255 - 20px); bottom: 95px; width: 40px; height: 40px; border-radius: 50%; background: var(--highlight); opacity: .85; }
 }
 @media screen and (max-width: 640px) { /* 아래 고정 메뉴 높이(66px)만큼 비움 */
   .footer { margin: 24px -10px 0; padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
   .footer-art { bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
-  .footer-art i { left: 84%; top: 14px; width: 34px; height: 34px; }
+  /* 산이 버튼·글자 위로 올라오게 크게(폭과 높이를 같이 키워 뾰족해지지 않게) */
+  .footer { padding-top: 93px; }
+  .footer-art { --w: 1600px; --x: -250px; }
+  .footer-art img { bottom: -16px; height: 400px; }
+  .footer-art i { left: calc(var(--x) + var(--w) * .255 - 19px); bottom: 197px; width: 38px; height: 38px; }
 }
 
 /* ── 명시적 페이지 나누기 ── */
@@ -8535,7 +8540,7 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
 </div>
 </div>
 <div class="footer">
-  <div class="footer-art" aria-hidden="true"><img src="brand/hills.svg" alt="" loading="lazy"><i></i></div>
+  <div class="footer-art" aria-hidden="true"><i></i><img src="brand/hills.svg" alt="" loading="lazy"></div>
   <div class="footer-info">
     <button type="button" class="fb-foot" id="feedbackFoot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>정보 제보하기</button>
     <span>소주도감<i class="footer-divider"></i>26.12 Edition</span>
