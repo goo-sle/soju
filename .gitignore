@@ -2,7 +2,6 @@ design/
 soju.png
 report/*
 !report/images/
-team.md
 .claude/
 skills-lock.json
 __pycache__/
