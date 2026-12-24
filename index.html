@@ -1188,7 +1188,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .bh-nm small { display: block; font-size: 12px; font-weight: 500; color: var(--ink-muted); overflow: hidden; text-overflow: ellipsis; }
 .bh-stat { flex: none; display: flex; flex-direction: column; align-items: flex-end; font-size: 12px; color: var(--ink-muted); line-height: 1.4; }
 .bh-stat span:first-child { font-weight: 700; color: var(--ink); }
-.bh-more { text-align: center; margin-top: 28px; }
+.bh-more { display: flex; justify-content: center; gap: 8px; margin-top: 28px; }
 .bh-empty { grid-column: 1 / -1; }
 /* 인쇄: 전광판·대문 병 사진·검색 줄·더 보기 같은 조작용 요소는 빼고 내용만 */
 @media print { .bh-news, .bh-hero-bg, .bh-search, .bh-pop, .bh-bar, .bh-more, .bh-rsearch, .bh-all-wrap { display: none !important; } .bh-hero { background: none; color: var(--ink); padding: 0; min-height: 0; display: block; } .bh-hero-title { color: var(--brand); } .bh-hero-sub { color: var(--ink-muted); } }
@@ -1201,7 +1201,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .bh-rsearch { display: none; margin: 0 0 8px; }
 #tab-region.bh-in-region .bh-rsearch { display: block; }
 #tab-region .bh-rsearch .bh-grid, #tab-region .bh-rsearch .bh-more { display: none; }
-#tab-region.bh-searching .bh-rsearch .bh-grid { display: block; } #tab-region.bh-searching .bh-rsearch .bh-more { display: block; }
+#tab-region.bh-searching .bh-rsearch .bh-grid { display: block; } #tab-region.bh-searching .bh-rsearch .bh-more { display: flex; }
 .bh-rx-head { margin-bottom: 16px; }
 /* 지도 화면 '전국 전체 보기' 버튼 — 지역 화면·검색 중엔 숨김 */
 .bh-all-wrap { text-align: center; margin: 4px 0 18px; }
@@ -1466,7 +1466,7 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
 </select></label>
 </div>
 <div class="bh-grid" data-f="grid"></div>
-<div class="bh-more"><button type="button" data-f="more">더 보기</button></div>
+<div class="bh-more"><button type="button" data-f="more">더 보기</button><button type="button" data-f="fold" hidden>접기</button></div>
 </section>
 </div>
 </div>
@@ -2325,7 +2325,7 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
 </select></label>
 </div>
 <div class="bh-grid" data-f="grid"></div>
-<div class="bh-more"><button type="button" data-f="more">더 보기</button></div>
+<div class="bh-more"><button type="button" data-f="more">더 보기</button><button type="button" data-f="fold" hidden>접기</button></div>
 </div>
 <div class="rv-head">
 <h2 class="section-header sh-blue" id="regionTitle">소주 찾기</h2>
@@ -8640,6 +8640,14 @@ function tickNumber(el, from, to, dur) {
 }
 // 목록 등장: 클래스를 바로 붙여 그려지는 순간(숨은 탭이면 탭을 열 때) 한 번만 재생, 앞 8개만 차례로
 // 스크롤해서 들어올 때 붙이면 보이던 카드가 사라졌다 다시 나타나 깜빡이고, 내릴 때마다 다시 불러오는 것처럼 보임
+// 더 보기로 펼친 목록 접기: 처음 개수만 남기고, 누른 버튼 줄이 화면의 같은 자리에 있게 스크롤을 맞춤(안 맞추면 목록 아래 엉뚱한 곳이 보임)
+function foldList(grid, keep, more, redraw) {
+  var row = more.parentNode, y = row.getBoundingClientRect().top;
+  while (grid.children.length > keep) grid.lastElementChild.remove();
+  redraw();
+  window.scrollBy({ top: row.getBoundingClientRect().top - y, behavior: 'instant' });
+  more.focus({ preventScroll: true }); // 접기 버튼이 사라지므로 키보드 위치를 더 보기로
+}
 function revealList(selector, addClass, stagger) {
   document.querySelectorAll(selector).forEach(function (el, i) {
     el.style.animationDelay = Math.min(i, 8) * (stagger || 0.05) + 's';
@@ -9009,18 +9017,23 @@ revealOnView('.bv-highlight-phrase', 'play', 0.6);
         (x.thumbs.length ? '<div class="mx-thumbs">' + x.thumbs.map(function (n) { return '<button type="button" data-name="' + escHtml(n) + '" aria-label="' + escHtml(n) + ' 보기"><img src="' + escHtml(photo[n]) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' : '') +
         (x.note ? '<div class="mx-note">' + escHtml(x.note) + '</div>' : '') + '</article>';
     });
-    list.innerHTML = '<p class="mx-n"><b>' + m.length + '</b>곳 · 창업 순</p>' + (m.length ? '<div class="mx-grid"></div><div class="bh-more"><button type="button"></button></div>' : '<p class="qx-empty">이 조건에 맞는 제조사가 없어요.</p>');
+    list.innerHTML = '<p class="mx-n"><b>' + m.length + '</b>곳 · 창업 순</p>' + (m.length ? '<div class="mx-grid"></div><div class="bh-more"><button type="button"></button><button type="button" hidden>접기</button></div>' : '<p class="qx-empty">이 조건에 맞는 제조사가 없어요.</p>');
     if (!m.length) return;
-    var grid = list.querySelector('.mx-grid'), more = list.querySelector('.bh-more'), shown = 0;
+    var grid = list.querySelector('.mx-grid'), more = list.querySelector('.bh-more').firstChild, fold = more.nextSibling, shown = 0;
     // 이미 보이는 카드는 두고 새 카드만 덧붙임(다시 그리면 사진이 깜빡임)
     function add(n) {
       grid.insertAdjacentHTML('beforeend', html.slice(shown, shown + n).join(''));
       revealList('#tab-companies .mx-card:nth-child(n+' + (shown + 1) + ')', 'bv-fade-in', 0.06);
       shown += n;
-      more.hidden = shown >= m.length;
-      more.firstChild.textContent = '더 보기 (' + (m.length - shown) + ')';
+      btns();
     }
-    more.firstChild.addEventListener('click', function () { add(24); });
+    function btns() {
+      more.hidden = shown >= m.length;
+      more.textContent = '더 보기 (' + (m.length - shown) + ')';
+      fold.hidden = shown <= 12;
+    }
+    more.addEventListener('click', function () { add(24); });
+    fold.addEventListener('click', function () { shown = 12; foldList(grid, shown, more, btns); });
     add(12);
   }
   box.addEventListener('click', function (e) {
@@ -9388,13 +9401,18 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
       list.scrollLeft = 0;
       list.innerHTML = L.map(function (b) { return qxTile(b, b.abv + '도', escHtml(b.name), b.cat); }).join('');
       more.hidden = L.length < 9;
-      more.textContent = L.length + '종 모두 보기';
+      moreText();
     }, 90);
   }
   function move(d) { var a = ks(); pick(a[a.indexOf(K) + d]); }
   $('abvPrev').addEventListener('click', function () { move(-1); });
   $('abvNext').addEventListener('click', function () { move(1); });
-  more.addEventListener('click', function () { list.classList.add('all'); more.hidden = true; });
+  function moreText() { more.textContent = list.classList.contains('all') ? '접기' : '더 보기 (' + (list.children.length - 8) + ')'; }
+  more.addEventListener('click', function () {
+    var y = more.getBoundingClientRect().top;
+    if (!list.classList.toggle('all')) window.scrollBy({ top: more.getBoundingClientRect().top - y, behavior: 'instant' }); // 접을 때 버튼이 화면의 같은 자리에 있게
+    moreText();
+  });
   list.addEventListener('click', function (e) { var t = e.target.closest('.qx-tile'); if (t) open(t.dataset); });
   $('abvLegend').innerHTML = KS.map(function (c) {
     return '<button type="button" class="bx-chip" aria-pressed="true" data-cat="' + c + '"><i class="bx-dot bx-c-' + c + '"></i>' + CAT[c] + ' <small>' + specBase.filter(function (b) { return b.cat === c; }).length + '</small></button>';
@@ -9522,7 +9540,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // 빠른 찾기 — 검색창·칩·정렬·그리드를 root 안의 data-f로 찾음(메인·지역별 브랜드 공용)
   function finder(root, onState, regionNav) {
     var $ = function (k) { return root.querySelector('[data-f="' + k + '"]'); };
-    var grid = $('grid'), more = $('more'), qIn = $('q'), items = [];
+    var grid = $('grid'), more = $('more'), fold = $('fold'), qIn = $('q'), items = [];
     var st = { cat: 'all', reg: 'all', sort: 'pick', q: '' };
     // 한 번에 보여 줄 수: 열 수 × 3줄(2열 이하면 4줄). 숨은 상태(폭 0)에선 계산이 틀리므로 마지막 값 사용
     var lastCols = 0;
@@ -9584,7 +9602,7 @@ document.addEventListener('DOMContentLoaded', function () {
       // 지역 안에서 '전체'를 고른 경우만 검색 중(지도 화면에선 cur가 'all'이라 아님)
       var on = !!(st.q || st.cat !== 'all' || (regionNav && (cur !== 'all' || allView) && st.reg === 'all'));
       if (onState) onState(on);
-      if (regionNav && cur === 'all' && !allView) { grid.innerHTML = ''; more.hidden = true; return; } // 지도 화면에선 검색 결과가 숨어 있으므로 그리지 않음(지역에 들어가거나 전체 보기 때 그림)
+      if (regionNav && cur === 'all' && !allView) { grid.innerHTML = ''; more.hidden = fold.hidden = true; return; } // 지도 화면에선 검색 결과가 숨어 있으므로 그리지 않음(지역에 들어가거나 전체 보기 때 그림)
       shown = shown || pageSize();
       items = brands.filter(function (b) {
         if (st.cat === 'disc' ? !b.disc : st.cat !== 'all' && b.cat !== st.cat) return false;
@@ -9604,7 +9622,7 @@ document.addEventListener('DOMContentLoaded', function () {
           if (!(co.name in openCo)) openCo[co.name] = auto; // 처음엔 검색 중이면 펼침, 이후엔 누른 대로
           return qxCoCard(co, escHtml(co.name), openCo[co.name], coTile);
         }).join('') + '</div>' + (items.length ? '' : '<p class="qx-empty">찾는 소주가 없어요. 띄어쓰기나 다른 이름으로 찾아보세요.</p>');
-        more.hidden = true;
+        more.hidden = fold.hidden = true;
         fade();
         return;
       }
@@ -9615,7 +9633,9 @@ document.addEventListener('DOMContentLoaded', function () {
     function moreBtn() {
       more.hidden = shown >= items.length;
       more.textContent = '더 보기 (' + Math.max(0, items.length - shown) + ')';
+      fold.hidden = shown <= pageSize();
     }
+    fold.addEventListener('click', function () { shown = pageSize(); foldList(grid, shown, more, moreBtn); });
     // 더 보기: 이미 보이는 카드는 그대로 두고 새 카드만 덧붙임(전체를 다시 그리면 사진이 다시 떠서 깜빡임)
     more.addEventListener('click', function () {
       var from = shown; shown += cols() * 6; // 첫 화면보다 크게(430종을 몇 번 만에 훑도록)
