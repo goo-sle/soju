@@ -143,37 +143,15 @@ tr             { page-break-inside: avoid; break-inside: avoid; }
 .gnav .bv-cheers { justify-self: end; }
 .bv-cheers {
   display: flex; align-items: center; gap: 6px; background: none;
-  border: none; padding: 4px 2px;
+  border: none; padding: 4px 2px; position: relative; touch-action: manipulation; /* 연달아 눌러도 휴대폰이 확대하지 않게 */
   cursor: var(--cur-p), pointer; user-select: none; transition: transform .15s ease;
 }
 .bv-cheers:active { transform: scale(.96); }
-.bv-cheers-bottle { width: 22px; height: 31px; margin: -6px -5px -5px; flex-shrink: 0; background: var(--bottle-img) center / contain no-repeat; transform: rotate(25deg); }
-.bv-glasses { width: 43px; height: 20px; flex-shrink: 0; }
+.bv-glasses { width: 72px; height: 44px; margin: -9px 0; flex-shrink: 0; }
 .bv-glasses svg { display: block; overflow: visible; }
-.bv-glasses .glass-left, .bv-glasses .glass-right { will-change: transform; }
-.bv-glasses .glass-left { transform-origin: 100px 140px; }
-.bv-glasses .glass-right { transform-origin: 196px 140px; }
-.bv-glasses.clink .glass-left { animation: bv-cheer-left .6s cubic-bezier(.25,1,.5,1); }
-.bv-glasses.clink .glass-right { animation: bv-cheer-right .6s cubic-bezier(.25,1,.5,1); }
-.bv-glasses .spark-group { opacity: 0; transform: scale(.2); transform-origin: 148px 60px; }
-.bv-glasses.clink .spark-group { animation: bv-spark-pop .4s ease-out; animation-delay: .26s; }
-@keyframes bv-cheer-left {
-  0% { transform: translate(0,0) rotate(0deg); }
-  45% { transform: translate(20px,-14px) rotate(15deg); }
-  70% { transform: translate(17px,-11px) rotate(11deg); }
-  100% { transform: translate(0,0) rotate(0deg); }
-}
-@keyframes bv-cheer-right {
-  0% { transform: translate(0,0) rotate(0deg); }
-  45% { transform: translate(-20px,-14px) rotate(-15deg); }
-  70% { transform: translate(-17px,-11px) rotate(-11deg); }
-  100% { transform: translate(0,0) rotate(0deg); }
-}
-@keyframes bv-spark-pop {
-  0% { opacity: 0; transform: scale(.3) rotate(0deg); }
-  50% { opacity: 1; transform: scale(1.25) rotate(15deg); }
-  100% { opacity: 0; transform: scale(1) rotate(30deg); }
-}
+.bv-cheers-word { transform-origin: 0 80%; white-space: nowrap; }
+.bv-cheers-hint { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; padding: 6px 11px; border-radius: 999px; background: var(--brand); color: var(--on-brand); font-size: 12px; white-space: nowrap; }
+.bv-cheers-hint:empty { display: none; }
 .bv-cheers-label { font-size: 12px; font-weight: 700; color: var(--ink); }
 .bv-cheers-count { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; color: var(--brand); }
 /* 숫자 페이지 버튼 — 브랜드 팝업 사진 넘기기(.brandinfo-photo-pager)가 씀 */
@@ -1267,69 +1245,122 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 <button class="tab-btn" data-tab="timeline" onclick="showTab('timeline')"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg>소주 백과</button>
 <button class="tab-btn" data-tab="news" onclick="showTab('news')"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 5h13l-1.700 13a2 2 0 0 1-2 1.700H9.200a2 2 0 0 1-2-1.700zM6.300 10.500c2-1 3.800-1 5.700 0s3.700 1 5.700 0"/></svg>소주 라운지</button>
 </div>
-<div class="bv-cheers" id="bvCheersBtn" role="button" tabindex="0" aria-label="짠 카운터 누르기" title="누를 때마다 짠!">
-<span class="bv-cheers-bottle" aria-hidden="true"></span>
-<div class="bv-glasses" id="bvGlasses">
-<svg viewBox="56 60 184 85" width="100%" height="100%">
-<defs>
-<linearGradient id="bvGlassBody" x1="0" x2="1"><stop offset="0" stop-color="#e6edf2" /><stop offset=".45" stop-color="#ffffff" /><stop offset="1" stop-color="#d3dde6" /></linearGradient>
-<linearGradient id="bvSoju" x1="0" x2="1"><stop offset="0" stop-color="#b9def0" /><stop offset=".5" stop-color="#e3f4fb" /><stop offset="1" stop-color="#9fcde3" /></linearGradient>
-<clipPath id="bvClipGlassLeft"><path d="M 72 74 L 128 74 L 122.5 127 Q 121.5 131 117 131 L 83 131 Q 78.5 131 77.5 127 Z" /></clipPath>
-<clipPath id="bvClipGlassRight"><path d="M 192 74 L 248 74 L 242.5 127 Q 241.5 131 237 131 L 203 131 Q 198.5 131 197.5 127 Z" /></clipPath>
-</defs>
-<g class="glass-left">
-<path d="M 70 72 L 130 72 L 124 127 Q 123 133 117 133 L 83 133 Q 77 133 76 127 Z" fill="url(#bvGlassBody)" stroke="#7d93a6" stroke-width="3.5" stroke-linejoin="round" />
-<g clip-path="url(#bvClipGlassLeft)">
-<path d="M 55 85 Q 85 80 100 85 T 145 84 L 145 140 L 55 140 Z" fill="url(#bvSoju)" />
-<path d="M 55 85 Q 85 80 100 85 T 145 84" fill="none" stroke="#6fb8d8" stroke-width="3" stroke-linecap="round" />
-<path d="M 60 121 L 140 121 L 140 140 L 60 140 Z" fill="#aebfcd" opacity=".85" />
-</g>
-<path d="M 80 78 L 84 116" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".9" />
-<path d="M 118 80 L 116 96" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".7" />
-<path d="M 70 72 L 130 72" stroke="#c6d2dc" stroke-width="3" stroke-linecap="round" />
-</g>
-<g class="glass-right"><g transform="translate(-24 0)">
-<path d="M 190 72 L 250 72 L 244 127 Q 243 133 237 133 L 203 133 Q 197 133 196 127 Z" fill="url(#bvGlassBody)" stroke="#7d93a6" stroke-width="3.5" stroke-linejoin="round" />
-<g clip-path="url(#bvClipGlassRight)">
-<path d="M 55 84 Q 205 88 220 85 T 265 84 L 265 140 L 55 140 Z" fill="url(#bvSoju)" />
-<path d="M 55 84 Q 205 88 220 85 T 265 84" fill="none" stroke="#6fb8d8" stroke-width="3" stroke-linecap="round" />
-<path d="M 180 121 L 260 121 L 260 140 L 180 140 Z" fill="#aebfcd" opacity=".85" />
-</g>
-<path d="M 200 78 L 204 116" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".9" />
-<path d="M 238 80 L 236 96" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".7" />
-<path d="M 190 72 L 250 72" stroke="#c6d2dc" stroke-width="3" stroke-linecap="round" />
-</g></g>
-<g class="spark-group"><g transform="translate(-12 0)">
-<line x1="160" y1="48" x2="160" y2="33" stroke="#ffd100" stroke-width="5" stroke-linecap="round" />
-<line x1="160" y1="78" x2="160" y2="93" stroke="#ffd100" stroke-width="5" stroke-linecap="round" />
-<line x1="145" y1="63" x2="130" y2="63" stroke="#ffd100" stroke-width="5" stroke-linecap="round" />
-<line x1="175" y1="63" x2="190" y2="63" stroke="#ffd100" stroke-width="5" stroke-linecap="round" />
-<line x1="148" y1="51" x2="138" y2="41" stroke="#ff9800" stroke-width="4" stroke-linecap="round" />
-<line x1="172" y1="51" x2="182" y2="41" stroke="#ff9800" stroke-width="4" stroke-linecap="round" />
-</g></g>
-</svg>
-</div>
-<div><span class="bv-cheers-label">짠</span> <span class="bv-cheers-count" id="bvCheersCount">0</span></div>
+<div class="bv-cheers" id="bvCheersBtn" role="button" tabindex="0" aria-label="짠 카운터 누르기" title="하루에 한 번 짠! 모두가 누른 횟수가 쌓여요">
+<div class="bv-glasses" id="bvGlasses"></div>
+<div class="bv-cheers-word"><span class="bv-cheers-label">짠</span> <span class="bv-cheers-count" id="bvCheersCount"></span></div>
+<span class="bv-cheers-hint" id="bvCheersHint" role="status"></span>
 </div>
 </header>
 <script>
-document.addEventListener('DOMContentLoaded', function(){
-  var btn = document.getElementById('bvCheersBtn');
-  var count = document.getElementById('bvCheersCount');
-  var glasses = document.getElementById('bvGlasses');
-  var n = 0;
-  function cheer(){
-    n++;
-    tickNumber(count, n - 1, n, 260);
-    glasses.classList.remove('clink');
-    void glasses.offsetWidth; // restart animation
-    glasses.classList.add('clink');
+// feedback-gas 웹앱 주소 — 짠 누적과 제보 폼이 같이 씀
+window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXtvClh29CsT59PdaVaw-2Pj5rEuur9jNqrtqM0yksEF2Sf4IlKpr/exec';
+// 짠 버튼 그림과 움직임: 누른 뒤 시각(ms) 하나로 잔 자세를 정하고, 술은 잔의 속도 변화에 밀리는 용수철로 출렁임
+(function () {
+  var btn = document.getElementById('bvCheersBtn'), host = document.getElementById('bvGlasses'), word = btn.querySelector('.bv-cheers-word');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SIDE = 'M7 10L13 58Q13.800 66 32 66Q50.200 66 51 58L57 10', IN = 'M9.600 11L15 53Q16 57.500 32 57.500Q48 57.500 49 53L54.400 11Z', FOOT = [78, 162];
+  // [시각, 가운데로, 기울기, 높이, 눌림, 다가가는 방식]
+  var HIT = 300, KEY = [[0, 0, 0, 0, 1], [130, -5, -6, 1, .94, 'io'], [HIT, 8.5, 10, -9, 1.04, 'in'], [345, 8, 9.200, -9, .98, 'io'], [560, -3.500, -4, -4, 1.02, 'out'], [700, -1, 1.500, 0, .92, 'in'], [850, 0, -.8, 0, 1.02, 'out'], [1000, 0, 0, 0, 1, 'io']];
+  var NOD = [[0, 0, 0, 0, 1], [260, 2.500, 3, -1.500, 1.010, 'io'], [520, -.6, -1, 0, .985, 'io'], [760, 0, 0, 0, 1, 'io']];
+  var EASE = { io: function (u) { return u * u * (3 - 2 * u); }, 'in': function (u) { return u * u; }, out: function (u) { return 1 - (1 - u) * (1 - u); } };
+  // 술방울 [옆 속도, 위 속도, 크기] · 붓 자국 각도
+  var DROPS = [[-62, -92, 2.600], [-34, -128, 3.300], [-10, -150, 2.300], [16, -136, 3.500], [40, -112, 2.500], [68, -84, 2.100], [-84, -56, 1.700], [88, -50, 1.600]], RAYS = [-152, -122, -90, -58, -28];
+  function stops(a) { return a.map(function (s) { return '<stop offset="' + s[0] + '" stop-color="' + s[1] + '"' + (s[2] == null ? '' : ' stop-opacity="' + s[2] + '"') + '/>'; }).join(''); }
+  var GLASS = '<path d="' + SIDE + 'A25 6.500 0 0 1 7 10Z" fill="url(#bvGg)"/><path d="M13.800 55Q20 59 32 59T50.200 55L51 58Q50.200 66 32 66T13 58Z" fill="url(#bvGb)"/>' +
+    '<path d="M21 59.500L22.500 65M28.500 60.500L29 66M36 60.500L35.500 66M43 59.500L41.500 65" stroke="#4b72b0" stroke-width=".9" opacity=".55"/>' +
+    '<g clip-path="url(#bvGi)"><g data-p="liq"><path d="M-14 24H78V74H-14Z" fill="url(#bvGs)"/><ellipse cx="32" cy="24" rx="23.500" ry="5" fill="#f0f8ff"/><path d="M8.500 24A23.500 5 0 0 0 55.500 24" fill="none" stroke="#3f6fbb" stroke-width="1.500"/><path d="M17 22.600Q24 20.600 33 20.800" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/></g></g>' +
+    '<path d="M14.200 17L18.600 52" stroke="#fff" stroke-width="3.800" stroke-linecap="round" opacity=".95"/><path d="M49.300 18L46.600 42" stroke="#fff" stroke-width="1.800" stroke-linecap="round" opacity=".9"/>' +
+    '<g data-p="face"><path d="M19.500 41.400a4 2.600 0 1 0 .1 0zM44.500 41.400a4 2.600 0 1 0 .1 0z" fill="#ff8fa0" opacity=".75"/><g data-p="eyes" fill="#1b2f63"><ellipse cx="24" cy="37.500" rx="3" ry="3.800"/><ellipse cx="40" cy="37.500" rx="3" ry="3.800"/><circle cx="25" cy="36" r="1.100" fill="#fff"/><circle cx="41" cy="36" r="1.100" fill="#fff"/></g><path data-p="calm" d="M27.500 43.500Q32 48.500 36.500 43.500" fill="none" stroke="#1b2f63" stroke-width="2.200" stroke-linecap="round"/>' +
+    '<g data-p="joy" stroke="#1b2f63" opacity="0"><path d="M20 39Q24 33 28 39M36 39Q40 33 44 39" fill="none" stroke-width="2.500" stroke-linecap="round"/><path d="M26.500 43H37.500Q36.500 51.500 32 51.500T26.500 43Z" fill="#c8405a" stroke-width="1.500" stroke-linejoin="round"/></g></g>' +
+    '<g clip-path="url(#bvGo)"><path data-p="glint" d="M-40 0L-28 0L-44 80L-56 80Z" fill="#fff" opacity=".75"/></g><path d="' + SIDE + '" fill="none" stroke="#4d6c9c" stroke-width="1.800"/>' +
+    '<ellipse cx="32" cy="10" rx="25" ry="6.500" fill="#dbe8f7" fill-opacity=".75" stroke="#4d6c9c" stroke-width="1.800"/><path d="M11.500 8.500Q18 5.800 30 5.700" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/>';
+  host.innerHTML = '<svg viewBox="46 4 148 90" width="100%" height="100%" aria-hidden="true"><defs>' +
+    '<linearGradient id="bvGg">' + stops([[0, '#7f9dc6', .8], [.13, '#fff', .8], [.55, '#e6f0fa', .3], [.88, '#a9c0de', .55], [1, '#5f82b4', .85]]) + '</linearGradient>' +
+    '<linearGradient id="bvGs" x2="0" y2="1">' + stops([[0, '#c4dcf5', .9], [.55, '#8fb7e8', .9], [1, '#4f82cb', .95]]) + '</linearGradient>' +
+    '<linearGradient id="bvGb" x2="0" y2="1">' + stops([[0, '#3a62a6'], [.35, '#f2f8fe'], [.7, '#b7cde8'], [1, '#5f82b4']]) + '</linearGradient>' +
+    '<clipPath id="bvGi"><path d="' + IN + '"/></clipPath><clipPath id="bvGo"><path d="' + SIDE + 'Z"/></clipPath></defs>' +
+    FOOT.map(function (x) { return '<ellipse data-p="shadow" cx="' + x + '" cy="87" rx="20" ry="2.800" fill="#22408C"/><g data-p="glass">' + GLASS + '</g>'; }).join('') +
+    '<g fill="#22408C">' + RAYS.map(function () { return '<path data-p="ray" d="M0 0Q8 -2.600 14 0Q8 2.600 0 0Z" opacity="0"/>'; }).join('') + '</g>' +
+    '<g fill="#5b8fdc">' + DROPS.map(function () { return '<path data-p="drop" d="M0 -1.500C.8 -.4 1 0 1 .3A1 1 0 0 1 -1 .3C-1 0 -.8 -.4 0 -1.500Z" opacity="0"/>'; }).join('') + '</g></svg>';
+  var P = {};
+  host.querySelectorAll('[data-p]').forEach(function (e) { (P[e.dataset.p] = P[e.dataset.p] || []).push(e); });
+  var t = 9999, K = KEY, from = [0, 0, 0, 1], cur = [0, 0, 0, 1], th = 0, om = 0, lastV = 0, raf = 0, prev = 0; // th·om = 술 표면 각도와 그 속도
+  function clamp(v, m) { return Math.max(-m, Math.min(m, v)); }
+  function pose() {
+    for (var i = 1; i < K.length; i++) if (t < K[i][0]) {
+      var a = K[i - 1], b = K[i], u = EASE[b[5]]((t - a[0]) / (b[0] - a[0]));
+      return [1, 2, 3, 4].map(function (j) { return a[j] + (b[j] - a[j]) * u; });
+    }
+    return [0, 0, 0, 1];
   }
-  if (btn) {
-    btn.addEventListener('click', cheer);
-    btn.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); cheer(); } });
+  function step(dt) { // dt 초
+    var x0 = cur[0]; t += dt * 1000;
+    var m = Math.min(1, t / 90); // 연달아 눌러도 지금 자세에서 이어짐
+    cur = pose().map(function (v, j) { return from[j] + (v - from[j]) * m; });
+    var v = (cur[0] - x0) / dt, w = 19;
+    om = clamp(om + (-w * w * th - .3 * w * om) * dt + (v - lastV) * 1.250, 300); lastV = v; th = clamp(th + om * dt, 15);
   }
-});
+  function draw() {
+    var big = K === KEY, u = (t - HIT) / 1000, joy = big && t > 210 && t < 1500;
+    var bl = t - (big ? 1750 : 420), lid = bl > 0 && bl < 280 ? Math.max(.08, bl < 90 ? 1 - bl / 90 : (bl - 90) / 190) : 1; // 눈 깜빡임
+    FOOT.forEach(function (x, n) {
+      var s = n ? -1 : 1, q = cur[3], h = -Math.min(0, cur[2]) / 9, g = (t - (big ? 1050 : 150) - n * 90) / 620;
+      P.glass[n].setAttribute('transform', 'translate(' + (x + s * cur[0]) + ' ' + (86 + cur[2]) + ') rotate(' + s * cur[1] + ') scale(' + Math.pow(q, -.6) + ' ' + q + ') translate(-32 -66)');
+      P.shadow[n].setAttribute('cx', x + s * cur[0]); P.shadow[n].setAttribute('rx', 20 - 5 * h); P.shadow[n].setAttribute('opacity', .2 - .11 * h);
+      P.liq[n].setAttribute('transform', 'rotate(' + s * (th * (n ? .85 : 1) - cur[1] * .85) + ' 32 24)'); // 술 표면은 수평을 지키려 하고 출렁임이 더해짐
+      P.face[n].setAttribute('transform', 'translate(' + s * clamp(th * .12, 2) + ' ' + clamp(-cur[2] * .12, 1.200) + ')');
+      P.eyes[n].setAttribute('transform', 'translate(' + s * 1.200 + ' ' + 37.500 * (1 - lid) + ') scale(1 ' + lid + ')');
+      P.eyes[n].setAttribute('opacity', joy ? 0 : 1); P.calm[n].setAttribute('opacity', joy ? 0 : 1); P.joy[n].setAttribute('opacity', joy ? 1 : 0);
+      P.glint[n].setAttribute('transform', 'translate(' + (g > 0 && g < 1 ? g * 130 : 0) + ' 0)');
+    });
+    P.ray.forEach(function (e, n) {
+      var q = u / .42, on = big && q > 0 && q < 1; e.setAttribute('opacity', on ? 1 - q * q * q : 0);
+      if (on) e.setAttribute('transform', 'translate(120 26) rotate(' + RAYS[n] + ') translate(' + (7 + 17 * EASE.out(q)) + ' 0) scale(' + 1.150 * Math.sin(Math.PI * Math.min(1, q * .75 + .25)) + ' ' + (1.300 - q * .7) + ')');
+    });
+    P.drop.forEach(function (e, n) {
+      var d = DROPS[n], on = big && u > 0 && u < .62, f = u + .05; e.setAttribute('opacity', on ? Math.min(1, (.62 - u) * 6) : 0);
+      if (on) e.setAttribute('transform', 'translate(' + (120 + d[0] * f) + ' ' + (26 + d[1] * f + 215 * f * f) + ') rotate(' + (Math.atan2(d[1] + 430 * f, d[0]) * 57.300 + 270) + ') scale(' + d[2] + ')');
+    });
+    var z = big && u > .03 && u < .4 ? Math.sin((u - .03) / .37 * Math.PI) : 0;
+    word.style.transform = z ? 'translateY(' + -3 * z + 'px) scale(' + (1 + .14 * z) + ')' : '';
+  }
+  function run(ts) {
+    var left = Math.min(50, ts - (prev || ts - 16)); prev = ts;
+    for (; left > 0; left -= 4) step(Math.min(4, left) / 1000);
+    draw(); raf = t < (K === KEY ? 2100 : 1100) || Math.abs(th) + Math.abs(om) > .2 ? requestAnimationFrame(run) : 0;
+  }
+  function start(k) { if (calm) return; from = cur; t = 0; K = k; if (!raf) { prev = 0; raf = requestAnimationFrame(run); } }
+  draw();
+  // 쉬는 동작은 6초에 한 번만 — 늘 움직이면 대문 영상과 시선이 갈림
+  if (!calm) setInterval(function () { if (!raf && !document.hidden && btn.getBoundingClientRect().bottom > 0) start(NOD); }, 6000);
+
+  // 누적: 한 기기에서 하루(한국 시각)에 한 번만 더함. 같은 날 다시 누르면 짠만 하고 안내를 띄움
+  var count = document.getElementById('bvCheersCount'), hint = document.getElementById('bvCheersHint');
+  var live = location.hostname === 'xn--9l4b29k.kro.kr'; // 로컬 미리보기는 누적에 넣지 않고, 새로고침하면 다시 누를 수 있음
+  var shown = 0, day = '', hintTimer = 0;
+  function read(k) { try { return live && localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function save(k, v) { try { if (live) localStorage.setItem(k, v); } catch (e) {} }
+  function today() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+  function show(n, roll) { if (roll && n !== shown) tickNumber(count, shown, n, 260); else count.textContent = n; shown = n; }
+  function json(r) { return r.json(); }
+  function setTotal(n) { save('cheers', n); show(n, shown > 0); }
+  if (read('cheers') || !live) show(Number(read('cheers'))); // 처음 온 사람은 서버 답이 올 때까지 빈칸(0으로 보이지 않게)
+  if (live) fetch(window.FEEDBACK_GAS).then(json).then(function (d) { if (!day && d.cheers >= 0) setTotal(d.cheers); }).catch(function () { show(shown); });
+  function cheer() {
+    start(KEY);
+    if ((day || read('cheersDay')) === today()) {
+      hint.textContent = '오늘은 짠 했어요. 내일 또 짠!'; clearTimeout(hintTimer); hintTimer = setTimeout(function () { hint.textContent = ''; }, 2200);
+      return;
+    }
+    day = today(); save('cheersDay', day); show(shown + 1, true);
+    if (live) fetch(window.FEEDBACK_GAS, { method: 'POST', body: new URLSearchParams({ cheers: 1 }), keepalive: true }).then(json).then(function (d) { // keepalive: 누르자마자 나가도 전송됨
+      if (!d.ok) throw 0;
+      setTotal(d.cheers);
+    }).catch(function () { day = ''; save('cheersDay', ''); show(shown - 1, true); }); // 못 보냈으면 되돌려 오늘 다시 누를 수 있게 함
+  }
+  btn.addEventListener('click', cheer);
+  btn.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cheer(); } });
+})();
 </script>
 <div class="page">
 <div class="lib-tabs" id="libTabs" role="tablist" aria-label="소주 백과" hidden>
@@ -9027,7 +9058,7 @@ revealOnView('.bv-highlight-phrase', 'play', 0.6);
 </div>
 <script>
 (function(){
-  var endpoint = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXtvClh29CsT59PdaVaw-2Pj5rEuur9jNqrtqM0yksEF2Sf4IlKpr/exec'; // feedback-gas 웹앱 /exec 주소
+  var endpoint = window.FEEDBACK_GAS;
   var fab = document.getElementById('feedbackFab'), foot = document.getElementById('feedbackFoot'); // 넓은 화면은 떠 있는 버튼, 휴대폰은 푸터 버튼
   var panel = document.getElementById('feedbackPanel');
   var form = document.getElementById('feedbackForm');
