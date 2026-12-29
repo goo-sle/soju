@@ -865,12 +865,6 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
 .swatch.sw-red { background: var(--accent-red); }
 .proc-sub { opacity: .8; font-weight: 400; }
 .sh-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.method-help-btn {
-  background: var(--surface); color: var(--ink); border: 1px solid var(--line);
-  border-radius: 999px; padding: 6px 14px; font-family: "Pretendard Variable", sans-serif; font-size: 12px; font-weight: 700; cursor: var(--cur-p), pointer; white-space: nowrap;
-}
-@media (hover: hover) { .method-help-btn:hover { background: var(--ink); color: var(--on-brand); } }
-.method-help-btn:focus-visible { background: var(--ink); color: var(--on-brand); }
 .method-modal-overlay {
   display: none; position: fixed; inset: 0; background: color-mix(in srgb, var(--ink) 55%, transparent); z-index: 2000;
   align-items: center; justify-content: center; padding: 24px;
@@ -888,6 +882,9 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
   background: var(--surface-soft); border: none; width: 26px; height: 26px; border-radius: 50%;
   font-size: 14px; color: var(--ink-muted); cursor: var(--cur-p), pointer; line-height: 1; flex-shrink: 0;
 }
+/* 보이는 원보다 넓게 눌리게(휴대폰 32px → 44px) */
+.method-modal-close { position: relative; }
+.method-modal-close::after { content: ''; position: absolute; inset: -6px; }
 @media (hover: hover) { .method-modal-close:hover { background: var(--line); color: var(--ink); } }
 .method-modal-close:focus-visible { background: var(--line); color: var(--ink); }
 @media (pointer: coarse) { .method-modal-close { width: 36px; height: 36px; } }
@@ -933,6 +930,8 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
   .bi-grab::after { content: ''; position: absolute; left: calc(50% - 20px); top: 9px; width: 40px; height: 5px; border-radius: 9px; background: color-mix(in srgb, var(--ink) 28%, transparent); }
   .brandinfo-photo-wrap { min-height: 0; height: 320px; background: var(--surface); }
   .brandinfo-photo, .brandinfo-photo-wrap:has(.brandinfo-photo-pager) .brandinfo-photo { object-fit: contain; top: 28px; bottom: auto; height: calc(100% - 72px); }
+  .brandinfo-photo-wrap:not(:has(.brandinfo-photo-pager)) { height: 284px; } /* 사진 1장이면 점 자리(36px)를 비우지 않음 */
+  .brandinfo-photo-wrap:not(:has(.brandinfo-photo-pager)) .brandinfo-photo { height: calc(100% - 36px); }
   .brandinfo-photo-pager { height: 36px; gap: 0; }
   .brandinfo-photo-pager .bv-update-page { flex: 0 0 26px; height: 36px; aspect-ratio: auto; position: relative; border: 0; background: none; font-size: 0; }
   .bv-update-page::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 9px; background: var(--line); transition: width .25s, margin .25s, background .25s; }
@@ -947,7 +946,7 @@ button.tab-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset
   .method-modal .method-grid-stack .mc-head { border-right: none; padding-right: 0; }
 }
 @media print {
-  .method-help-btn { display: none !important; }
+  #methodHelpBtn { display: none !important; }
   .method-modal-overlay { display: flex !important; position: static !important; background: none !important; padding: 0 !important; z-index: auto; }
   .method-modal { transform: none !important; opacity: 1 !important; max-height: none !important; box-shadow: none !important; max-width: none; }
   .method-modal-close { display: none !important; }
@@ -1386,7 +1385,8 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
         '<b>미음넷증류소</b> 버추얼 아이돌 싸이코드 협업 <b>파주25 싸이코드 에디션</b> 한정 예약 판매',
         '<b>선양소주</b> 동네슈퍼 전용 640mL 페트 <b>착한소주 1990</b>(16도) 1990원 출시',
         '<b>화요</b> 365일 옹기 숙성 정미년 신년 한정판 <b>화요53 적양에디션</b>(53도) 판매',
-        '임창정의 증류식 소주 <b>소주한잔</b> 26도 이마트24 단독 판매'
+        '임창정의 증류식 소주 <b>소주한잔</b> 26도 이마트24 단독 판매',
+        '<b>화요</b> 헬리녹스 협업 보냉백에 화요17·19金·25를 담은 <b>파티팩</b> 코스트코 한정 판매'
     ]
   };
   window.BV_UPDATE = bvUpdate; // 메인 맨 위 전광판이 읽음
@@ -1477,7 +1477,6 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
 <li class="bv-news-item"><a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE51Z0RmV1kxMl8wTUNnYUpYMTJJZ19ISnh2MHhQbkhKNXdMcHd1SWl1SVg5eTFjSkM5WlRsd3U2dVdmdi1KOENoWndQYWFrMUZUa2IzeE9Ob1I3Q2RRNFpvT0JIdXJBQm5FblZkUHF3?oc=5" target="_blank" rel="noopener"><span class="bv-news-title">[술의 경제학③] 소주에 뛰어든 맥주 강자 오비맥주…‘찰랑’ 두 달여 만에 5900곳</span><span class="bv-news-meta"><span class="bv-news-source">뉴스인사이드</span><span class="bv-news-date">2026.12.28</span></span></a></li>
 <li class="bv-news-item"><a href="https://news.google.com/rss/articles/CBMibkFVX3lxTFAzNUFjd3NjZ1BOT3hTOFdodTktaTE3WXZCWXlTeko2eGlFV3l5b3NLcndyeTJaQkxIS0QzZDRRZjZCcERvQzRHa29qWXBiajlJRzhjR2MxZFpiM3NYTVNBNTdsUF95QWdBUlYxY25B?oc=5" target="_blank" rel="noopener"><span class="bv-news-title">김대석 셰프의 매운 국물닭발, 잡내 잡는 초벌 비결은 소주와 된장</span><span class="bv-news-meta"><span class="bv-news-source">팸타임스 FAM Times</span><span class="bv-news-date">2026.12.28</span></span></a></li>
 <li class="bv-news-item"><a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxQSzlBSWlWcU5tTE5JRVpLaklaTy1obGUzVkFKcW10d3RGVFpPUklReWh3RkdrOGRQTm1vUmltQjVVcDVnWnd4NmRhN2w4bkZNUnNsYWNCclRYU3FPdnZRY3Y1Nk0tRnE1eHpNSmczT1RHX1Vjb2dqM2cxemZsNEJkUWxB?oc=5" target="_blank" rel="noopener"><span class="bv-news-title">&quot;맥주도 소주도 덜 팔렸는데 돈을 더 벌었다고?&quot;…손익계산서 속 188억원의 비밀 [주末머니]</span><span class="bv-news-meta"><span class="bv-news-source">아시아경제</span><span class="bv-news-date">2026.12.28</span></span></a></li>
-<li class="bv-news-item"><a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE85WUFQdFBoZEl0VGx0RS1DMGVJVHEtN2lFUjZuUHdpYW5JOVI1MHJQbzRPMDBFNHF1QjNYaWkyQzVsQkZKYVh4NHNVZW4waHd0Zk5V?oc=5" target="_blank" rel="noopener"><span class="bv-news-title">음주 신고당하자 차에서 소주, 무슨 죄?</span><span class="bv-news-meta"><span class="bv-news-source">브런치</span><span class="bv-news-date">2026.12.28</span></span></a></li>
 <li class="bv-news-item"><a href="https://news.google.com/rss/articles/CBMiV0FVX3lxTE5IbWNMdGNnX0F2X0w3YlUxSHdLdkEyMEkzRGxGLTZDUFNIcVVOQWNPbVdQVUFMMTRuS1R6ZG5XeVR6QVFRQXlGTjJPblY3SkZ6WnRhSzkwTQ?oc=5" target="_blank" rel="noopener"><span class="bv-news-title">“요리할 때 쓰려고” 소주 넣어뒀다던 장윤정, 14년 뒤 냉장고만 5대…술 따로 안주 따로</span><span class="bv-news-meta"><span class="bv-news-source">매일경제</span><span class="bv-news-date">2026.12.27</span></span></a></li>
 <li class="bv-news-item"><a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE54TXNwckFCTE80SjU2MXpJanRvQjZHeEtQbkR1MTVIbmhfRHFWZXRpNkl1WHNNc00wd2tmRG1vRFFkTnh2XzNBdlpuY0tINGV5M3FsTm1JUFo?oc=5" target="_blank" rel="noopener"><span class="bv-news-title">‘투턱 변신’ 이희진, 소주에 막걸리까지…“우아함은 가릴 수 없어”</span><span class="bv-news-meta"><span class="bv-news-source">스포츠서울</span><span class="bv-news-date">2026.12.27</span></span></a></li>
 </ul>
@@ -2882,8 +2881,11 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
 <div class="rgH-right">
 <div class="lbl">🔤 이름 유래</div>
 <div class="ety">소주의 <b>燒(소)</b>자를 파자(破字): <b>火(화, 불)</b> + <b>堯(요, 높을·훌륭할)</b>. "불로 다스린 귀한 술"이라는 철학적 의미. 도자기 명가 광주요(廣州窯)에서 만들어 술+도자기 고급 컨셉 구현. 도수 <b>25</b>는 2005년 브랜드 출시 시점의 기본 라인임을 표기.</div>
-<div class="det">화요 브랜드 출시 초기(2005년, 광주요 그룹은 2003년 설립)부터 존재한 기본형. 쌀 본연의 풍미와 균형감이 특징인 화요 라인업의 기본형. 가장 대중적인 판매량. 출시 후 10년간 적자였으나 2015년 흑자 전환.</div>
+<div class="det">화요 브랜드 출시 초기(2005년, 광주요 그룹은 2003년 설립)부터 존재한 기본형. 쌀 본연의 풍미와 균형감이 특징인 화요 라인업의 기본형. 가장 대중적인 판매량. 출시 후 10년간 적자였으나 2015년 흑자 전환.<img class="det-img" src="/report/images/brands/hwayo-helinox-partypack.jpg" alt="화요 헬리녹스 파티팩 보냉백과 화요17·25·19金 (화요 제공 이미지)" loading="lazy"></div>
 <div class="ing">정제수, 증류원액(쌀)</div>
+<div class="spec tl-events">
+<div class="tl-event"><div class="tl-event-when">2026.12</div><div class="tl-event-what">'헬리녹스 파티팩' — 화요17·화요19金·화요25 각 2병과 헬리녹스 협업 보냉백을 묶은 코스트코 한정판</div></div>
+</div>
 </div>
 </div>
 <div class="rgH-card cat-distilled">
@@ -4608,6 +4610,8 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
 <div class="rgH-card cat-distilled">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/songroju-40.jpg" alt="보은 송로주 40도 도자기 병 (판매처 이미지)" loading="lazy"><div class="rgH-year">2013(이전)</div><div class="rgH-name"><a href="brand/보은-송로주">보은 송로주</a></div><div class="rgH-badges"><span class="abv-badge">25·40도</span></div></div>
 <div class="rgH-right">
+<div class="lbl">🔤 이름 유래</div>
+<div class="ety">소나무 <b>송(松)</b> + 이슬 <b>로(露)</b>.</div>
 <div class="det">소나무 관솔(옹이)을 넣어 빚는 충북 보은 속리산 구병리의 전통 증류주. 1994년 충청북도 무형문화재(현 무형유산)로 지정됐고, 기능보유자 임경순 명인이 빚음. 멥쌀·누룩에 솔옹이·복령을 넣어 발효해 증류. 40도 흰 도자기 병.</div>
 <div class="ing">정제수, 쌀, 누룩, 소나무가지, 복령균핵, 엿기름</div>
 </div>
@@ -5050,8 +5054,13 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
 <div class="rgH-card cat-distilled">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/yong-25.jpg" alt="용25 25도 375mL (판매처 이미지)" loading="lazy"><div class="rgH-year">2022.06(추정)</div><div class="rgH-name"><a href="brand/용소주">용소주</a></div><div class="rgH-badges"><span class="abv-badge">25·41도</span></div></div>
 <div class="rgH-right">
+<div class="lbl">🔤 이름 유래</div>
+<div class="ety">양조장을 세운 초기에 낮잠에서 꾼 <b>용꿈</b>에서 온 이름. 양조장이 있는 동네 이름(용포)에도 '용' 자가 들어 있음.</div>
 <div class="det">2014년 강원 홍천으로 귀농해 함께 양조학 석사를 딴 김경찬·구은경 부부의 두루양조가 만드는 증류식 소주. 쌀과 밀로 빚어 증류한 '용25'(흰 라벨)·'용41'(검은 라벨), 375mL. 용 그림 라벨.</div>
 <div class="ing">정제수, 쌀, 국, 밀, 효모</div>
+<div class="spec tl-events">
+<div class="tl-event"><div class="tl-event-when">2024</div><div class="tl-event-what">'용24' — 청룡의 해 한정판, 마가목 열매를 넣은 증류주. 2024 대한민국 주류대상 증류주 부문 대상</div></div>
+</div>
 </div>
 </div>
 <div class="rgH-card cat-distilled">
@@ -5320,6 +5329,8 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
 <div class="rgH-card cat-distilled">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/chuseong-tamiangs.jpg" alt="타미앙스 40도 1L 도자기 (판매처 술사랑)" loading="lazy"><div class="rgH-year">2013(이전)</div><div class="rgH-name"><a href="brand/타미앙스">타미앙스</a></div><div class="rgH-badges"><span class="abv-badge">40도</span></div></div>
 <div class="rgH-right">
+<div class="lbl">🔤 이름 유래</div>
+<div class="ety"><b>담양</b>을 프랑스어처럼 부른 이름.</div>
 <div class="det">전남 담양 (주)추성고을. 쌀·누룩에 식물복합추출물을 더한 40도 일반증류주, 1L 도자기 보자기 포장 선물용.</div>
 <div class="ing">정제수, 쌀, 누룩, 효모, 식물복합추출물</div>
 </div>
@@ -5717,6 +5728,8 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
 <div class="rgH-card cat-distilled">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/daejanggyeong-25.jpg" alt="해창 대장경 25 360mL (판매처 이미지)" loading="lazy"><div class="rgH-year">2025.01</div><div class="rgH-name"><a href="brand/해창-대장경">해창 대장경</a></div><div class="rgH-badges"><span class="abv-badge">25·45·82도</span></div></div>
 <div class="rgH-right">
+<div class="lbl">🔤 이름 유래</div>
+<div class="ety"><b>팔만대장경</b>에서 따온 이름. 외세로부터 자존심을 지키자는 뜻.</div>
 <div class="det">해창막걸리로 알려진 전남 해남 해창주조장이 해창 탁주 18도를 증류해 만든 증류식 소주. 2025년 1월 신세계백화점에서 82도 750mL(2,050만 원, 24K 금잔 세트 5,050만 원)로 처음 선보였고, 25도·45도 360mL가 일반 판매됨.</div>
 <div class="ing">정제수, 찹쌀, 입국, 멥쌀, 곡자, 효모</div>
 </div>
@@ -7157,6 +7170,8 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
 <div class="rgH-card cat-distilled">
 <div class="rgH-left"><img class="rgH-photo" src="report/images/brands/munhui-oak-40.jpg" alt="문희오크 40도 250mL (판매처 이미지)" loading="lazy"><div class="rgH-year">2022.12(추정)</div><div class="rgH-name"><a href="brand/문희오크">문희오크</a></div><div class="rgH-badges"><span class="abv-badge">25·40·72도</span></div></div>
 <div class="rgH-right">
+<div class="lbl">🔤 이름 유래</div>
+<div class="ety"><b>문희</b>는 문경의 옛 이름으로, '기쁜 소식을 듣는다'는 뜻.</div>
 <div class="det">15년간 전통주를 유통한 홍승희 대표의 경북 문경 문경주조가 쌀과 문경 오미자로 빚어 증류하고 숨쉬는 항아리와 오크통에서 숙성한 증류주. 25·40·72도, 40도는 250mL.</div>
 <div class="ing">쌀, 입국, 건조오미자, 정제효소제, 효모, 정제수</div>
 </div>
@@ -7637,11 +7652,41 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
 
 <div class="mfr-item">
 <span class="mfr-dot"></span>
+<span class="mfr-year">1990</span>
+<div class="mfr-card">
+<div class="mfr-head"><span class="mfr-name">문배주양조원</span><span class="mfr-region">경기 김포</span></div>
+<div class="mfr-brands">문배주</div>
+<div class="mfr-note">이경찬 명인이 1990년 제조 허가를 받아 문배주 생산을 시작. 서울 연희동에서 2007년 지금의 김포 통진읍으로 이전.</div>
+</div>
+</div>
+
+<div class="mfr-item">
+<span class="mfr-dot"></span>
+<span class="mfr-year">1990</span>
+<div class="mfr-card">
+<div class="mfr-head"><span class="mfr-name">민속주안동소주</span><span class="mfr-region">경북 안동</span></div>
+<div class="mfr-brands">민속주 안동소주</div>
+<div class="mfr-note">조옥화 명인의 안동소주를 잇는 양조장. 김연박 대표가 안동소주 박물관을 함께 운영. 2024년 농식품부 '찾아가는 양조장' 선정.</div>
+</div>
+</div>
+
+<div class="mfr-item">
+<span class="mfr-dot"></span>
 <span class="mfr-year">1991</span>
 <div class="mfr-card">
 <div class="mfr-head"><span class="mfr-name">전주이강주(주)</span><span class="mfr-region">전북 전주</span></div>
 <div class="mfr-brands">이강주</div>
 <div class="mfr-note">조정형 명인(식품명인 제9호)이 1987년 단절됐던 이강주를 복원(같은 해 무형문화재 지정), 1990년 11월 제조면허 취득 후 1991년 5월부터 시판·대중화. 조선 3대 명주 전통 계승. 19도·25도·38도 3종. 배·생강·계피·꿀 사용 증류식.</div>
+</div>
+</div>
+
+<div class="mfr-item">
+<span class="mfr-dot"></span>
+<span class="mfr-year">1992</span>
+<div class="mfr-card">
+<div class="mfr-head"><span class="mfr-name">명인안동소주</span><span class="mfr-region">경북 안동</span></div>
+<div class="mfr-brands">명인안동소주</div>
+<div class="mfr-note">박재서 명인이 공장을 세워 1992년부터 안동소주를 본격 생산. 안동 풍산읍 소재.</div>
 </div>
 </div>
 
@@ -7737,11 +7782,31 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
 
 <div class="mfr-item">
 <span class="mfr-dot"></span>
+<span class="mfr-year">1997</span>
+<div class="mfr-card">
+<div class="mfr-head"><span class="mfr-name">안동소주일품(주)</span><span class="mfr-region">경북 안동</span></div>
+<div class="mfr-brands">안동소주일품</div>
+<div class="mfr-note">1997년 4월 설립. 안동 풍산읍에서 소주를 만드는 회사로 이주흥 대표가 운영.</div>
+</div>
+</div>
+
+<div class="mfr-item">
+<span class="mfr-dot"></span>
 <span class="mfr-year">1998</span>
 <div class="mfr-card">
 <div class="mfr-head"><span class="mfr-name">배혜정도가</span><span class="mfr-region">경기 화성</span></div>
 <div class="mfr-brands">로아 레드·로아 옐로우</div>
 <div class="mfr-note">국순당 창업주 배상면의 장녀 배혜정이 1998년 설립. 생쌀 발효법으로 빚는 막걸리(우곡생주·부자 시리즈)가 주력이고, 증류주 로아를 함께 냄.</div>
+</div>
+</div>
+
+<div class="mfr-item">
+<span class="mfr-dot"></span>
+<span class="mfr-year">1999</span>
+<div class="mfr-card">
+<div class="mfr-head"><span class="mfr-name">죽향도가</span><span class="mfr-region">전남 담양</span></div>
+<div class="mfr-brands">대숲맑은 담양향</div>
+<div class="mfr-note">권재헌 대표가 1999년 겨울 월산합동주조장을 인수해 이름을 바꿔 시작. 2004년 4월 첫 술 '죽엽탁주'를 내놓음.</div>
 </div>
 </div>
 
@@ -7822,6 +7887,16 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
 <div class="mfr-head"><span class="mfr-name">오미나라(농업회사법인 ㈜제이엘)</span><span class="mfr-region">경북 문경</span></div>
 <div class="mfr-brands">고운달·문경바람·키소주</div>
 <div class="mfr-note">2008년 9월 세계 최초의 오미자 와이너리로 설립. OB씨그램·디아지오코리아에서 위스키를 만든 이종기 대표가 오미자 스파클링 와인 오미로제와 증류주 고운달(오미자)·문경바람(사과)을 빚고, 에바 차우의 키소주도 이곳에서 생산.</div>
+</div>
+</div>
+
+<div class="mfr-item">
+<span class="mfr-dot"></span>
+<span class="mfr-year">2008</span>
+<div class="mfr-card">
+<div class="mfr-head"><span class="mfr-name">문경주조</span><span class="mfr-region">경북 문경</span></div>
+<div class="mfr-brands">문희오크</div>
+<div class="mfr-note">막걸리를 유통하던 홍승희 대표가 2008년 문경 동로면에 설립. 같은 해 오미자 생막걸리를 내놓았고, '오희'는 2018 평창올림픽 만찬주로 쓰임.</div>
 </div>
 </div>
 
@@ -8107,6 +8182,16 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
 
 <div class="mfr-item">
 <span class="mfr-dot"></span>
+<span class="mfr-year">2015</span>
+<div class="mfr-card">
+<div class="mfr-head"><span class="mfr-name">두루양조</span><span class="mfr-region">강원 홍천</span></div>
+<div class="mfr-brands">용소주·엠24·홀리엠</div>
+<div class="mfr-note">2014년 퇴직한 김경찬·구은경 부부가 2015년 4월 홍천 내촌면에 설립. 2016년 메밀소주 출시. 이름은 '두루두루 건강하고 행복하게'라는 뜻.</div>
+</div>
+</div>
+
+<div class="mfr-item">
+<span class="mfr-dot"></span>
 <span class="mfr-year">2016(추정)</span>
 <div class="mfr-card">
 <div class="mfr-head"><span class="mfr-name">삼해소주가(주식회사 삼해소주)</span><span class="mfr-region">서울 마포</span></div>
@@ -8137,6 +8222,16 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
 
 <div class="mfr-item">
 <span class="mfr-dot"></span>
+<span class="mfr-year">2016</span>
+<div class="mfr-card">
+<div class="mfr-head"><span class="mfr-name">토끼소주코리아</span><span class="mfr-region">충북 충주</span></div>
+<div class="mfr-brands">토끼소주</div>
+<div class="mfr-note">미국인 브랜든 힐이 2016년 미국 뉴욕 브루클린에서 창업, 2020년 충북 충주로 생산지를 옮김. 찹쌀로 빚는 증류식 소주.</div>
+</div>
+</div>
+
+<div class="mfr-item">
+<span class="mfr-dot"></span>
 <span class="mfr-year">2017</span>
 <div class="mfr-card">
 <div class="mfr-head"><span class="mfr-name">강산주조</span><span class="mfr-region">충남 서천</span></div>
@@ -8162,6 +8257,16 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
 <div class="mfr-head"><span class="mfr-name">다농바이오(농업회사법인)</span><span class="mfr-region">충북 충주</span></div>
 <div class="mfr-brands">가무치소주</div>
 <div class="mfr-note">2017년 10월 법인 설립. 2020년 6월 충주 메가폴리스산업단지에 공장을 완공하고 2021년 7월 주류제조면허를 받음. 충주 쌀 100% 증류식 소주 가무치 — CJ제일제당 '자리 가무치24'의 원액.</div>
+</div>
+</div>
+
+<div class="mfr-item">
+<span class="mfr-dot"></span>
+<span class="mfr-year">2017</span>
+<div class="mfr-card">
+<div class="mfr-head"><span class="mfr-name">맹개술도가(㈜밀과노닐다)</span><span class="mfr-region">경북 안동</span></div>
+<div class="mfr-brands">진맥소주</div>
+<div class="mfr-note">2017년 안동 도산면에 설립, 2018년 술 제조 면허를 받아 2019년 진맥소주를 처음 출시. 팜스테이를 함께 운영.</div>
 </div>
 </div>
 
@@ -8369,7 +8474,7 @@ window.FEEDBACK_GAS = 'https://script.google.com/macros/s/AKfycby74MgcwEKVXplpXt
 <div class="tab-panel" id="tab-method">
 <h2 class="section-header sh-teal sh-row">
 <span>소주 제조 방법</span>
-<button class="method-help-btn" id="methodHelpBtn" type="button">보관·음용 방법</button>
+<button class="bh-all-btn" id="methodHelpBtn" type="button">보관·음용 방법</button>
 </h2>
 <div class="method-grid method-grid-num">
 <div class="method-card mc-b mc-num"><span class="mc-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.600 4.3 5.5 7.3 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 10.8 8.400 7.8 12 3.5zM9.5 14.5a2.7 2.7 0 0 0 2.5 2.5"/></svg>희석식</span><div class="mc-body"><b>정의</b>: <span class="bv-highlight-phrase"><b>타피오카·고구마 등</b></span>에서 뽑은 <span class="bv-highlight-phrase"><b>95도 이상</b></span> 주정(연속식 증류)을 물로 희석한 뒤 감미료·산도조절제를 넣어 맛을 맞춘 소주.<br/><b>원료/공정</b>: 주정 + 정제수 + 감미료(에리스리톨·자일리톨 등) 혼합 — 단식 증류 과정이 없어 곡물 풍미는 거의 남지 않음.<br/><b>도수</b>: 통상 15~25도(2026년 다수 브랜드 15.7도대로 표준화).<br/><b>대표</b>: 참이슬·처음처럼·새로·진로<br/><b>비유</b>: 주정 큐브를 물에 희석하는 레토르트 카레.</div></div>
@@ -9134,8 +9239,15 @@ function setModalInert(overlay, on) {
   }
 }
 // 팝업을 열 때 history에 한 칸 남겨 모바일 뒤로가기로 닫히게 함 — 닫기 버튼·Esc·배경 클릭도 그 칸을 되돌려 닫음
-function pushModalState() { history.pushState(Object.assign({}, history.state, { modal: true }), '', location.pathname); }
-function requestModalClose(close) { if ((history.state || {}).modal) history.back(); else close(); }
+var modalClosing = false; // 뒤로가기는 바로 끝나지 않음 — 끝나기 전에 또 닫으면 한 화면 더 뒤로 가거나 사이트를 나감
+window.addEventListener('popstate', function () { modalClosing = false; });
+function pushModalState() { modalClosing = false; history.pushState(Object.assign({}, history.state, { modal: true }), '', location.pathname); }
+function requestModalClose(close) {
+  if (modalClosing) return;
+  if ((history.state || {}).modal) { modalClosing = true; history.back(); } else close();
+}
+// 카드를 더블클릭하면 두 번째 클릭이 방금 뜬 팝업 배경에 닿으므로 연속 클릭(detail 2 이상)은 닫기로 보지 않음
+function isBackdropClick(e, overlay) { return e.target === overlay && e.detail < 2; }
 (function(){
   var openBtn = document.getElementById('methodHelpBtn');
   var closeBtn = document.getElementById('methodHelpClose');
@@ -9152,7 +9264,7 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
   function requestClose(){ if (overlay.classList.contains('open')) requestModalClose(close); }
   openBtn.addEventListener('click', open);
   closeBtn.addEventListener('click', requestClose);
-  overlay.addEventListener('click', function(e){ if (e.target === overlay) requestClose(); });
+  overlay.addEventListener('click', function(e){ if (isBackdropClick(e, overlay)) requestClose(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') requestClose(); });
   window.addEventListener('popstate', close);
 })();
@@ -9299,7 +9411,7 @@ function requestModalClose(close) { if ((history.state || {}).modal) history.bac
     grab.addEventListener('pointerup', drop);
     grab.addEventListener('pointercancel', drop);
   })();
-  overlay.addEventListener('click', function (e) { if (e.target === overlay) requestClose(); });
+  overlay.addEventListener('click', function (e) { if (isBackdropClick(e, overlay)) requestClose(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') requestClose(); });
   window.addEventListener('popstate', close);
 })();
@@ -9499,7 +9611,7 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('.region-detail').forEach(function (r) { var t = r.querySelector('.region-label-title'); REGION_TITLE[r.id.replace('region-', '')] = t ? t.textContent.trim() : ''; });
   var CATN = { diluted: '희석식', flavor: '과일·맛', distilled: '증류식', etc: '기타' };
   var brands = rgBrands();
-  // 검색용: 이름+회사+빠른 찾기 키워드(원료·지역), 띄어쓰기·영문 대소문자 무시
+  // 검색용: 이름+회사+빠른 찾기 키워드(원료·지역), 띄어 쓴 낱말이 모두 든 것만, 영문 대소문자 무시
   var kwOf = {};
   document.querySelectorAll('#tab-quickindex .idx-brand').forEach(function (el) {
     var n = el.querySelector('.idx-brand-name'), k = el.querySelector('.idx-brand-kw');
@@ -9568,7 +9680,7 @@ document.addEventListener('DOMContentLoaded', function () {
     chips('cat', CAT);
     chips('reg', regionNav ? [['all', '전체']].concat(REG.slice(1)) : REG);
     $('sort').addEventListener('change', function () { st.sort = this.value; render(true); });
-    qIn.addEventListener('input', function () { st.q = qIn.value.replace(/\s/g, '').toLowerCase(); render(true); });
+    qIn.addEventListener('input', function () { st.q = qIn.value.trim().toLowerCase(); render(true); });
     $('form').addEventListener('submit', function (e) {
       e.preventDefault(); qIn.blur();
       var hit = items.length === 1 ? items[0] : byName[qIn.value.trim()];
@@ -9605,7 +9717,7 @@ document.addEventListener('DOMContentLoaded', function () {
       items = brands.filter(function (b) {
         if (st.cat === 'disc' ? !b.disc : st.cat !== 'all' && b.cat !== st.cat) return false;
         if (st.reg !== 'all' && b.region !== st.reg) return false;
-        return !st.q || b.key.indexOf(st.q) >= 0;
+        return !st.q || st.q.split(/\s+/).every(function (w) { return b.key.indexOf(w) >= 0; });
       }).sort(SORT[st.sort]);
       if (regionNav) {
         var cos = [];
